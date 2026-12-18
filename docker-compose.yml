@@ -1,0 +1,58 @@
+# Local development stack for the DealHarbor business marketplace.
+#
+#   docker compose up -d                 # start WordPress + MariaDB on http://localhost:8080
+#   docker compose run --rm cli setup    # install WordPress, activate theme & plugin, load demo data
+#
+# The theme and plugin are mounted from this repository, so edits show up immediately.
+
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: rootpass
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/themes/dealharbor:/var/www/html/wp-content/themes/dealharbor
+      - ./wp-content/plugins/bizmarket-core:/var/www/html/wp-content/plugins/bizmarket-core
+
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: ["tools"]
+    user: "33:33"
+    depends_on:
+      - db
+      - wordpress
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/themes/dealharbor:/var/www/html/wp-content/themes/dealharbor
+      - ./wp-content/plugins/bizmarket-core:/var/www/html/wp-content/plugins/bizmarket-core
+      - ./bin/setup.sh:/usr/local/bin/setup:ro
+    entrypoint: ["sh", "/usr/local/bin/setup"]
+
+volumes:
+  db_data:
+  wp_data:
