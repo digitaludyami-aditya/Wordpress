@@ -21,6 +21,7 @@ $note = $note ? $note : __( 'Indicative only. This range uses typical industry m
 $buy  = syl_valuation_report_url();
 ?>
 <div class="syl syl-valuation">
+	<?php echo syl_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in function. ?>
 	<form method="get" action="<?php echo esc_url( strtok( syl_current_url(), '?' ) ); ?>#syl-estimate" class="syl-form syl-card">
 		<input type="hidden" name="syl_val" value="1">
 		<div class="syl-cols">

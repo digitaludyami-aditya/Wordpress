@@ -1,9 +1,11 @@
-# Local development stack for the DealHarbor business marketplace.
+# Local development stack for the Settle Y Lyf business marketplace.
 #
-#   docker compose up -d                 # start WordPress + MariaDB on http://localhost:8080
-#   docker compose run --rm cli setup    # install WordPress, activate theme & plugin, load demo data
+#   docker compose up -d                          # start WordPress + MariaDB on http://localhost:8080
+#   docker compose run --rm cli                   # install WordPress, Hello Elementor, Elementor,
+#                                                 # WooCommerce, Razorpay and Settle Y Lyf Core
+#   docker compose run --rm -e SEED=1 cli         # same, plus demo staff, members and listings
 #
-# The theme and plugin are mounted from this repository, so edits show up immediately.
+# The plugin is mounted from this repository, so edits show up immediately.
 
 services:
   db:
@@ -31,8 +33,7 @@ services:
       WORDPRESS_DB_NAME: wordpress
     volumes:
       - wp_data:/var/www/html
-      - ./wp-content/themes/dealharbor:/var/www/html/wp-content/themes/dealharbor
-      - ./wp-content/plugins/bizmarket-core:/var/www/html/wp-content/plugins/bizmarket-core
+      - ./wp-content/plugins/settle-y-lyf-core:/var/www/html/wp-content/plugins/settle-y-lyf-core
 
   cli:
     image: wordpress:cli-php8.3
@@ -46,10 +47,10 @@ services:
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
+      SEED: ${SEED:-0}
     volumes:
       - wp_data:/var/www/html
-      - ./wp-content/themes/dealharbor:/var/www/html/wp-content/themes/dealharbor
-      - ./wp-content/plugins/bizmarket-core:/var/www/html/wp-content/plugins/bizmarket-core
+      - ./wp-content/plugins/settle-y-lyf-core:/var/www/html/wp-content/plugins/settle-y-lyf-core
       - ./bin/setup.sh:/usr/local/bin/setup:ro
     entrypoint: ["sh", "/usr/local/bin/setup"]
 

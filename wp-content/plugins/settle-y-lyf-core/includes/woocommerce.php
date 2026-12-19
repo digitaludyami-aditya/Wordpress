@@ -37,6 +37,19 @@ function syl_wc_product( $setting ) {
 }
 
 /**
+ * Whether WooCommerce is in "Coming soon" mode for this visitor: it then shows its coming-soon page
+ * instead of the cart and checkout (new stores start this way until set to Live).
+ *
+ * @return bool
+ */
+function syl_wc_store_closed() {
+	if ( ! syl_wc_active() || 'yes' !== get_option( 'woocommerce_coming_soon' ) ) {
+		return false;
+	}
+	return ! current_user_can( 'manage_woocommerce' );
+}
+
+/**
  * Whether new listings must pay the listing fee.
  *
  * @return bool
@@ -111,6 +124,9 @@ function syl_wc_handle_buy() {
 		if ( $problem ) {
 			syl_redirect( syl_dashboard_url( 'listings' ), $problem );
 		}
+	}
+	if ( syl_wc_store_closed() ) {
+		syl_redirect( 'valuation' === $purpose ? syl_page_url( 'valuation' ) : syl_dashboard_url( 'listings' ), 'payments_closed' );
 	}
 	if ( null === WC()->cart && function_exists( 'wc_load_cart' ) ) {
 		wc_load_cart();

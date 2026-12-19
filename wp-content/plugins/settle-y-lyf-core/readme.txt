@@ -1,0 +1,56 @@
+=== Settle Y Lyf Core ===
+Contributors: settleylyf
+Requires at least: 6.2
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 2.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Business-for-sale marketplace: anonymous listings, NDA e-sign, private deal rooms, buyer alerts, valuation estimator and a leads CRM. Payments run through WooCommerce.
+
+== Description ==
+
+* One sign-up with a role pick (seller, buyer or investor, startup or company, partner); works with OTP and Google sign-in plugins.
+* Every account is assigned to a staff advisor and gets a welcome email; events let your WhatsApp or SMS plugin send messages.
+* Anonymous listings, staff approval, seller ownership confirmation, featured listings, search and filters, industry and city pages.
+* NDA request → approval → e-signature (name, date, time, IP and text fingerprint stored) → private deal room.
+* Deal room: encrypted documents (view-only and watermarked by default), messages, offers and counter-offers, activity log.
+* Saved listings, saved searches with email alerts, valuation estimator ("indicative only") and paid valuation report.
+* Leads CRM with UTM tracking, statuses, notes, follow-ups and spreadsheet export; Elementor Pro forms and a REST API feed it.
+* DPDP: unticked consent boxes, consent withdrawal, data export and erasure, grievance officer details.
+* WooCommerce bridge for the listing fee, featured upgrade and valuation report (Razorpay or any gateway). Buyers and sellers pay each other directly for the business.
+
+== Installation ==
+
+1. Install WooCommerce and a payment gateway such as Razorpay for WooCommerce (optional: without WooCommerce, listing is free).
+2. Upload and activate this plugin. It creates its pages: Buy a business, Sell your business, Business valuation, My dashboard (/dashboard/), Sign up, Log in and Contact.
+3. Settle Y Lyf → Settings → Company: company details and grievance officer.
+4. Settings → Payments: click "Create the missing products", then set prices and GST in WooCommerce.
+5. WooCommerce → Settings → Site visibility: choose Live, or visitors cannot reach the checkout.
+6. Users → Add New: give each advisor the role "Settle Y Lyf staff".
+7. Design the pages in Elementor with the Shortcode widget and the shortcodes below.
+
+Do not enable Cash on Delivery for these products: orders in "Processing" are treated as paid.
+
+If you set SYL_ENCRYPTION_KEY in wp-config.php, do it before the first document is uploaded and never change it.
+
+== Shortcodes ==
+
+* [syl_search_bar] hero search
+* [syl_listing_grid count="6" featured="no"] listing cards for the home page
+* [syl_listings] full search page with filters
+* [syl_industries] and [syl_cities] tiles (counts="yes" empty="yes")
+* [syl_stats] live numbers
+* [syl_valuation_estimator] estimator with the paid report button
+* [syl_pricing] prices of the three products
+* [syl_lead_form type="enquiry" title="" fields="city,message"] call-back form (creates a lead)
+* [syl_register role=""], [syl_login], [syl_sell], [syl_dashboard]
+* [syl_company_details] footer block, [syl_account_links] header links
+
+Copy any file from templates/ to your-theme/settle-y-lyf/ to change it.
+
+== Changelog ==
+
+= 2.0.0 =
+* First release of the full marketplace.

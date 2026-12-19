@@ -621,6 +621,7 @@ function syl_notice_messages() {
 			'fee_paid'            => array( 'info', __( 'The listing fee for this listing is already paid.', 'settle-y-lyf' ) ),
 			'feature_unavailable' => array( 'info', __( 'This listing is already featured, or it is not live yet.', 'settle-y-lyf' ) ),
 			'checkout_error'      => array( 'error', __( 'We could not start the payment. Please try again or contact your advisor.', 'settle-y-lyf' ) ),
+			'payments_closed'     => array( 'info', __( 'Online payment is not open yet. Your advisor will contact you to complete it.', 'settle-y-lyf' ) ),
 			'denied'          => array( 'error', __( 'You do not have access to that.', 'settle-y-lyf' ) ),
 			'role_added'      => array( 'success', __( 'Profile added to your account.', 'settle-y-lyf' ) ),
 		)

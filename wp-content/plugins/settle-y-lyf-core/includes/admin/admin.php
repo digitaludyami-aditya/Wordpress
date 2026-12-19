@@ -430,7 +430,7 @@ function syl_plugin_links( $links ) {
 add_filter( 'plugin_action_links_' . plugin_basename( SYL_FILE ), 'syl_plugin_links' );
 
 /**
- * Warn when the private documents folder could be served by Nginx (no .htaccess support).
+ * Set-up warnings: missing sodium, WooCommerce still in "Coming soon" mode, Nginx and the private folder.
  */
 function syl_admin_notices() {
 	if ( ! current_user_can( 'syl_manage_settings' ) ) {
@@ -438,6 +438,11 @@ function syl_admin_notices() {
 	}
 	if ( ! function_exists( 'sodium_crypto_secretbox' ) ) {
 		echo '<div class="notice notice-error"><p>' . esc_html__( 'Settle Y Lyf: the PHP sodium extension is missing, so documents cannot be encrypted. Ask your host to enable it.', 'settle-y-lyf' ) . '</p></div>';
+	}
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	$ours   = $screen && ( false !== strpos( $screen->id, 'syl' ) || 'dashboard' === $screen->id );
+	if ( $ours && syl_wc_active() && 'yes' === get_option( 'woocommerce_coming_soon' ) && count( syl_wc_missing_products() ) < 3 ) {
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Settle Y Lyf: WooCommerce is in "Coming soon" mode, so visitors cannot reach the checkout to pay the listing fee or buy a valuation report.', 'settle-y-lyf' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=site-visibility' ) ) . '">' . esc_html__( 'When you are ready, set Site visibility to Live.', 'settle-y-lyf' ) . '</a></p></div>';
 	}
 	$server = isset( $_SERVER['SERVER_SOFTWARE'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) ) : '';
 	if ( false !== strpos( $server, 'nginx' ) && ! defined( 'SYL_PRIVATE_DIR' ) && ! get_option( 'syl_nginx_notice_dismissed' ) ) {

@@ -1,117 +1,209 @@
-# DealHarbor — Business Marketplace on WordPress
+# Settle Y Lyf Core
 
-A WordPress website where people can **buy, sell and invest in businesses**. It is set up for India by default: prices in ₹ shown as lakh and crore, Indian cities and sectors. Both can be changed in settings.
+One WordPress plugin that runs the Settle Y Lyf business-for-sale marketplace: sellers list a business anonymously, staff approve it, buyers sign an NDA to see the full details, and both sides work in a private deal room. Buyers and sellers pay each other directly for the business. The site only charges for the listing fee, the featured upgrade and the valuation report, through WooCommerce and Razorpay.
 
-It has two parts:
+The plugin works with any theme. It was built and tested with **Hello Elementor + Elementor (Pro)**, so every page can be designed in Elementor with the plugin's shortcodes.
 
-| Folder | What it is |
-| --- | --- |
-| `wp-content/plugins/bizmarket-core/` | **BizMarket Core plugin.** All marketplace features: listings, buyer requests, search filters, forms, dashboard and emails. It works with any theme. |
-| `wp-content/themes/dealharbor/` | **DealHarbor theme.** The design: homepage, search results, listing pages and the member area. It is responsive and accessible. |
+Everything that a store plugin already does well (payments, GST invoices, OTP, WhatsApp, SEO, caching, backups…) is left to those plugins. The list of three or more options for each one is [below](#plugins-to-install-from-the-wordpress-store).
 
-## Features
+- Plugin folder: `wp-content/plugins/settle-y-lyf-core`
+- Upload zip: run `bin/build-zips.sh` → `dist/settle-y-lyf-core.zip`
+- Needs: WordPress 6.2 or newer for this plugin (tested on 6.2.6 and 7.2). Current WooCommerce needs WordPress 7.1 and Elementor needs 6.8, so run the latest WordPress. PHP 7.4 or newer with the `sodium` extension (standard on most hosts), MySQL or MariaDB (tested on MariaDB 10.11 in strict mode)
 
-**For buyers and investors**
-- Search businesses by keyword, industry, city, **deal type**, price range, minimum net profit and availability. Results can be sorted by price, profit, turnover or date.
-- **Deal types:** full acquisition, majority stake, minority stake / investment, franchise resale, and asset sale, with "% stake offered".
-- Every listing shows the asking price, turnover, net profit, EBITDA, inventory, plant & equipment, and the **price-to-profit multiple**.
-- Send an **expression of interest** under NDA. It goes straight to the seller by email and appears in their dashboard.
-- **Save** businesses to a shortlist.
-- **Post an acquisition request** with a budget, industry, city and buyer type (individual, strategic acquirer, HNI / family office, PE / VC). Sellers can then contact them.
+---
 
-**For sellers**
-- A 4-step **"Sell Your Business"** form covering basics, deal type, financials, details and a cover photo. Listings can stay confidential.
-- **Browse active buyers** and pitch your business to the ones that match.
-- A **dashboard** to see your listings, edit them, mark them "Under offer" or "Sold", and read messages.
-- A free **valuation estimator** on the homepage.
+## What the plugin does
 
-**For the site owner (admin)**
-- New listings and buyer requests wait for **your approval** before going live. You get an email when one arrives.
-- Mark listings as **Featured** (shown on the homepage) or **Verified** (shows a ✓ badge once you have checked the seller).
-- All buyer messages and advisor requests are kept under **Listings → Inquiries**.
-- A **"Talk to an Advisor"** lead form for people who want help.
-- **Settings** under Listings → Settings: currency symbol, Indian or international number format, notification email, approval on/off, and listings per page.
-- Anti-spam protection on forms: a hidden trap field, plus a limit of one message per minute per person.
-- Listing data is also available through the WordPress REST API.
+**Accounts and roles**
+- One sign-up form. The person picks a role: Seller, Buyer or investor, Startup or company, or Partner (CA, CS, lawyer, valuer, broker). Only the questions for that role are shown. People can add another role later from their profile.
+- Works with OTP and Google sign-in plugins: anyone who signs up through another plugin is asked to pick a role on their first visit.
+- Every new account is assigned to a staff member (in turn, or always to one person) and gets a welcome email naming their advisor. The same event can send a WhatsApp message through your WhatsApp plugin.
+- Members never see wp-admin. Staff (role "Settle Y Lyf staff") get wp-admin for listings and leads but not for site settings.
 
-## Pages created automatically
+**Listings**
+- Sellers list a business from the "Sell your business" page; a guest creates their account in the same form. The seller must tick three statements: they own the business or are authorised to sell it, it is not a listed company, and the details are true. The confirmation is stored with the date, time and IP address, and staff see it when they review the listing.
+- The public listing is anonymous: industry, city, figures as ranges, and a reference like `SYL-1011`. The business name, exact figures, website and documents stay hidden until an NDA is signed.
+- Every new listing, and every change to a live one, waits for staff approval. If a listing fee is set, the listing waits for payment first.
+- Sellers mark a listing available, under offer or sold. Featured listings are shown first for 30 days (you can change the number of days).
+- Search and filters (keyword, industry, city, budget, deal type), industry and city pages (`/businesses-for-sale-in/pune/`), and pagination.
 
-Activating the plugin creates these pages:
+**NDA and deal room**
+- A buyer asks for full details. The seller or staff approves (you choose who), then the buyer reads and e-signs the NDA. The signed record keeps the name, date, time, IP address and a fingerprint (SHA-256) of the exact NDA text.
+- The deal room opens for that buyer only. It holds documents, messages, offers with counter-offers (accept, reject, withdraw), and an activity log for the seller and staff.
+- Documents are encrypted on the server and served only to the seller, staff and buyers with a signed NDA. They are view-only by default, and images carry a watermark with the viewer's name and email. You can allow downloads in Settings.
 
-| Page | URL | Shortcode |
-| --- | --- | --- |
-| Businesses for sale | `/businesses/` | (archive) |
-| Buyers & investors | `/buyers/` | (archive) |
-| Sell Your Business | `/sell-your-business/` | `[bizmarket_submit_listing]` |
-| Post an Acquisition Request | `/post-an-acquisition-request/` | `[bizmarket_submit_buyer]` |
-| My Dashboard | `/my-dashboard/` | `[bizmarket_dashboard]` |
-| Talk to an Advisor | `/talk-to-an-advisor/` | `[bizmarket_advisor_form]` |
+**Buyers**
+- Save listings, save searches, and get an email when a new listing matches a saved search.
+- Valuation estimator that shows a range marked "indicative only", with a button to buy the full report prepared by an IBBI-registered valuer.
 
-Industry and city pages are also created automatically, e.g. `/industry/manufacturing/` and `/location/pune/`.
+**Leads CRM (wp-admin → Settle Y Lyf → Leads)**
+- Every sign-up, contact form, valuation request, Elementor form and API lead becomes a lead. Each lead records the page it came from and its UTM source, medium and campaign.
+- Statuses: New, Contacted, Qualified, Not qualified, Signed up, Closed. Notes, follow-up dates with a daily reminder email, filters, and export to a spreadsheet (CSV that opens in Excel).
 
-## Option A: run it on your computer with Docker
+**Dashboards**
+- Members get one dashboard with tabs for each role: overview, my listings, NDA requests, deal rooms, saved and matched listings, search alerts, documents, payments and invoices, profile and privacy.
 
-You need [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+**Privacy and legal (DPDP Act)**
+- Consent boxes start unticked, and each consent is stored with a timestamp. Members can withdraw consent, download their data and ask for deletion from their dashboard. Requests use WordPress's own export and erase tools.
+- Grievance officer details in the footer and on the privacy tab. Wording: "indicative only" on valuations, "IBBI-registered valuer" on the paid report, and "shares of listed companies are not offered" on listings.
 
-```bash
-docker compose up -d                          # start WordPress + database
-docker compose run --rm cli setup             # install, activate, add demo content
+---
+
+## Plugins to install from the WordPress store
+
+Every plugin below is on WordPress.org. Each was checked on 19 December 2026: it exists, it is maintained, and it works with WordPress 7.x. You need one plugin from each row. The first one is the recommendation.
+
+How they connect to Settle Y Lyf Core:
+- Payments and invoices work on WooCommerce orders. The plugin only waits for an order to be paid.
+- OTP and Google sign-in create normal WordPress users. The plugin then asks those people to pick a role.
+- WhatsApp and SMS plugins listen to the plugin's events (see [Events](#events-for-whatsapp-sms-and-automation)).
+
+| Need | Options (WordPress.org slug) | Notes |
+|---|---|---|
+| **Shop engine** | WooCommerce (`woocommerce`) | Required for paid listings and reports. Without it, listing is free. |
+| **Payment gateway** | Razorpay for WooCommerce (`woo-razorpay`) · Cashfree for WooCommerce (`cashfree`) · PayU India (`payu-india`) · PhonePe Payment Solutions (`phonepe-payment-solutions`) | Any WooCommerce gateway works. |
+| **GST invoices** | PDF Invoices & Packing Slips for WooCommerce (`woocommerce-pdf-invoices-packing-slips`) · GST Invoice for WooCommerce (`woo-gst`) · WebPlanex: GST Invoice India (`webplanex-gst-invoice-india`) | Set the 18% GST rate in WooCommerce → Settings → Tax. The plugin's products are already marked taxable. |
+| **OTP sign-up / SMS** | OTP Login With Phone Number (`login-with-phone-number`) · OTP Login & Register WooCommerce (`mobile-login-woocommerce`) · miniOrange OTP Verification (`miniorange-otp-verification`) · WSMS, formerly WP SMS (`wp-sms`) | Paste the plugin's sign-up shortcode into Settle Y Lyf → Settings → Sign-up and integrations. |
+| **WhatsApp messages** (welcome message, alerts) | Bit Flows (`bit-pi`) · Uncanny Automator (`uncanny-automator`) · WANotifier (`notifier`) | Use the "WordPress action hook" trigger with `syl_event_account_created`, and so on. You need a WhatsApp Business API account (Meta, or a provider such as Interakt, AiSensy or Gupshup). |
+| **WhatsApp chat button** | Click to Chat (`click-to-chat-for-whatsapp`) · Joinchat (`creame-whatsapp-me`) · WP Chat App (`wp-whatsapp`) | |
+| **Google sign-in** | Nextend Social Login (`nextend-facebook-connect`) · miniOrange Social Login (`miniorange-login-openid`) · Log in with Google (`login-with-google`) | Put its button shortcode in Settings → Sign-up and integrations. |
+| **SEO** | Rank Math (`seo-by-rank-math`) · Yoast SEO (`wordpress-seo`) · All in One SEO (`all-in-one-seo-pack`) · SEOPress (`wp-seopress`) | Listings, industries and cities are public and indexable. Dashboards and deal rooms send `noindex`. |
+| **Analytics / ads pixel** | Site Kit by Google (`google-site-kit`) · PixelYourSite (`pixelyoursite`) · Meta pixel for WordPress (`official-facebook-pixel`) | |
+| **Email delivery (SMTP)** | WP Mail SMTP (`wp-mail-smtp`) · FluentSMTP (`fluent-smtp`) · Post SMTP (`post-smtp`) | Strongly recommended: welcome, NDA, alert and follow-up emails all go through `wp_mail`. |
+| **Cache** | LiteSpeed Cache (`litespeed-cache`, if your host runs LiteSpeed) · WP Super Cache (`wp-super-cache`) · W3 Total Cache (`w3-total-cache`) | Private pages already tell caches not to store them. Also exclude `/dashboard/`, `/sign-up/`, `/log-in/`, `/cart/`, `/checkout/` and `/my-account/`. |
+| **Image optimisation** | Converter for Media (`webp-converter-for-media`) · EWWW Image Optimizer (`ewww-image-optimizer`) · Smush (`wp-smushit`) | Deal-room documents are encrypted and never touched by these. |
+| **Backups** | UpdraftPlus (`updraftplus`) · BackWPup (`backwpup`) · Duplicator (`duplicator`) | Include `wp-content/uploads/syl-private/` and the database. See [the encryption key](#important-notes). |
+| **Security** | Wordfence (`wordfence`) · Kadence Security (`better-wp-security`) · All-In-One Security (`all-in-one-wp-security-and-firewall`) | |
+| **Hindi / other languages** | Polylang (`polylang`) · TranslatePress (`translatepress-multilingual`) · GTranslate (`gtranslate`) | All plugin text is translatable (text domain `settle-y-lyf`). |
+| **Cookie consent** | Complianz (`complianz-gdpr`) · CookieYes (`cookie-law-info`) · Cookie Compliance by Hu-manity.co (`cookie-notice`) | |
+| **Meta / Google lead ads → CRM** | Uncanny Automator · Bit Flows · or Zapier / Make / Pabbly calling the leads API | See [Leads from other places](#leads-from-other-places). |
+
+### Compatibility test
+
+Each plugin above was installed and activated, one at a time, next to Settle Y Lyf Core, WooCommerce 11.4.1, Razorpay 4.9.1, Elementor 4.4.3 and Hello Elementor 3.5.2 on WordPress 7.2 with MariaDB 10.11. With it active, these checks ran:
+- the home, listings, listing, sign-up and valuation pages
+- the contact form, which creates a lead and sends email
+- a seller logging in and opening the dashboard
+- the PHP error log, checked for errors from Settle Y Lyf Core and for fatal errors
+
+All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerce` and `webplanex-gst-invoice-india`) log PHP warnings from their own code before they are set up; these do not affect Settle Y Lyf Core. Results are in [`docs/compatibility.md`](docs/compatibility.md). This test proves the plugins run together without errors. It cannot send real SMS or WhatsApp messages or take real payments, because those need your accounts with the providers. Test those once on your site after adding your keys.
+
+---
+
+## Install on your site
+
+1. **Theme and builder.** Install and activate Hello Elementor, Elementor and Elementor Pro.
+2. **WooCommerce.** Install WooCommerce and Razorpay for WooCommerce, or another gateway. Install and activate WooCommerce *before* Elementor if you use WP-CLI. Skip WooCommerce's set-up wizard or fill it in for India and INR.
+3. **Settle Y Lyf Core.** Go to Plugins → Add New Plugin → Upload Plugin, choose `settle-y-lyf-core.zip`, then Activate. This creates the pages, roles, database tables, and the default industries and cities.
+
+   | Page | Address | Shortcode on it |
+   |---|---|---|
+   | Buy a business | `/buy-a-business/` | `[syl_listings]` |
+   | Sell your business | `/sell-your-business/` | `[syl_sell]` |
+   | Business valuation | `/business-valuation/` | `[syl_valuation_estimator]` |
+   | My dashboard | `/dashboard/` | `[syl_dashboard]` |
+   | Sign up | `/sign-up/` | `[syl_register]` |
+   | Log in | `/log-in/` | `[syl_login]` |
+   | Contact | `/contact/` | `[syl_lead_form type="enquiry" title="Talk to an advisor"]` |
+
+   The dashboard is at `/dashboard/` because WooCommerce uses `/my-account/` for orders and invoices. You can redesign these pages in Elementor; keep the shortcode on each.
+4. **Settle Y Lyf → Settings → Company.** Fill in the company name, CIN, GSTIN, registered office, phone, WhatsApp, email and grievance officer. These appear in the footer block `[syl_company_details]` and on the privacy tab.
+5. **Settings → Payments.** Click **Create the missing products**. It creates the listing fee (₹4,999), the featured upgrade (₹2,999) and the valuation report (₹9,999) as virtual, hidden, taxable WooCommerce products, and selects them. Change the prices in WooCommerce → Products. To keep listing free, set "Listing fee product" to None.
+6. **WooCommerce → Settings → Payments → Razorpay.** Add your Key ID and Key Secret.
+7. **WooCommerce → Settings → Site visibility → Live.** A new WooCommerce store starts in "Coming soon" mode, which hides the checkout from visitors. Settle Y Lyf shows a warning in wp-admin until the store is live.
+8. **Staff.** Go to Users → Add New and give each advisor the role **Settle Y Lyf staff** with their phone number. In Settings → Marketplace, choose how new accounts are assigned and who approves NDA requests.
+9. **Sign-up and integrations.** Paste your OTP plugin's sign-up shortcode and your Google button shortcode. Note the API key for lead ads. Optionally set a webhook URL.
+10. **Legal.** Go to Settings → Legal and paste your lawyer-approved NDA text (it may use placeholders), and set the WordPress privacy policy page (Settings → Privacy).
+11. **Design.** Build the home page and header in Elementor using the shortcodes below. Set the main and accent colours in Settings → Look.
+12. **Cron.** WordPress runs scheduled jobs (search alerts, follow-up reminders, featured expiry) when people visit the site. On a live site, ask your host for a real cron job that calls `wp-cron.php` every 5–15 minutes.
+
+---
+
+## Shortcodes for Elementor
+
+Use Elementor's **Shortcode** widget.
+
+| Shortcode | What it shows |
+|---|---|
+| `[syl_search_bar]` | Compact search for the hero section; it opens the listings page with the filters. |
+| `[syl_listing_grid count="6" featured="no" industry="" city=""]` | A grid of listing cards for the home page. |
+| `[syl_listings per_page="12" industry="" city="" search="yes"]` | Full search page with filters, results, pagination and "save this search". |
+| `[syl_industries count="12" counts="yes" empty="yes"]` | Industry tiles linking to each industry page. |
+| `[syl_cities count="12" counts="yes" empty="yes"]` | City tiles ("Businesses for sale in Pune"). |
+| `[syl_stats]` | Live numbers: businesses for sale, registered buyers, NDAs signed. Deals closed and businesses valued are added if you enter them in Settings. |
+| `[syl_valuation_estimator]` | The valuation estimator with the button to buy the full report. |
+| `[syl_pricing]` | Cards with the current prices of the listing fee, featured upgrade and valuation report. |
+| `[syl_lead_form type="enquiry" title="" intro="" button="" fields="city,message" redirect=""]` | Call-back form that creates a lead. `type` is stored on the lead, for example `seller`, `buyer` or `startup`. |
+| `[syl_register role=""]` | Sign-up. `role="syl_seller"` (or `syl_buyer`, `syl_founder`, `syl_partner`) preselects a role. |
+| `[syl_login]` | Log-in form. |
+| `[syl_sell]` | Listing form (guests create their account in it). |
+| `[syl_dashboard]` | Member dashboard. |
+| `[syl_company_details show="name,cin,address,phone,email,gstin,grievance"]` | Company block for the footer. |
+| `[syl_account_links]` | "Log in · Sign up", or "My account · Log out", for the header. |
+
+Templates can be changed without editing the plugin. Copy a file from `settle-y-lyf-core/templates/` to `your-theme/settle-y-lyf/` and edit the copy, for example `listing-card.php`.
+
+---
+
+## Events for WhatsApp, SMS and automation
+
+Each event fires the WordPress action `syl_event` (arguments: name, data) and `syl_event_{name}` (argument: data). It is also POSTed as JSON to the webhook URL if you set one. The body is signed with `X-SYL-Signature: sha256=…` using the webhook secret. Settings → **Events for WhatsApp / SMS** lists them all with the data each one carries. The data includes the member's name, phone and email, `whatsapp_opt_in` (yes/no), and the advisor's name and phone.
+
+`account_created`, `lead_created`, `lead_status_changed`, `listing_submitted`, `listing_published`, `listing_status_changed`, `nda_requested`, `nda_approved`, `nda_rejected`, `nda_signed`, `nda_revoked`, `message_posted`, `document_uploaded`, `offer_made`, `offer_accepted`, `offer_rejected`, `search_alert`, `valuation_requested`, `payment_received`, `follow_ups_due`
+
+Example (Bit Flows): trigger **WP Action Hook** → hook `syl_event_account_created` → action **WhatsApp: send template** to `user_phone`, with the advisor's name as a template variable. Send marketing messages only when `user_whatsapp_opt_in` is `yes`.
+
+---
+
+## Leads from other places
+
+- **Elementor Pro forms** become leads automatically, with the page address and UTM tags. Give the fields these IDs: `name`, `email`, `phone` (or `mobile`), `city`, `message`. An optional hidden field `lead_type` (for example `seller`) sets the lead type. Other fields are kept with the lead. The form name becomes the lead source (`elementor:home-hero-sell-enquiry`).
+- **Leads API** for Meta lead ads, Google lead forms, Zapier, Make or Pabbly: `POST /wp-json/syl/v1/leads` with header `X-SYL-Key: <API key from Settings>` and a JSON body: `name`, `email`, `phone`, `city`, `type`, `source`, `message`, `utm_source`, `utm_medium`, `utm_campaign`. It replies `201` with the lead ID.
+- **UTM tags** from ads are remembered for 90 days in a cookie, so they are attached to the lead even if the person signs up later.
+
+---
+
+## Important notes
+
+- **Do not enable Cash on Delivery** for these products. The plugin treats an order in "Processing" as paid, and Cash on Delivery orders start in "Processing". If you allow bank transfer, those orders wait "On hold" until staff mark them "Processing" once the money arrives.
+- **Encryption key.** Documents are encrypted with a key stored in the database, or in wp-config.php if you add `define( 'SYL_ENCRYPTION_KEY', '<base64 of 32 random bytes>' );`. Add it **before** the first document is uploaded and never change it, because documents uploaded under one key cannot be opened with another. Keep a copy of the key with your backups: losing it means losing the documents.
+- **Nginx hosting.** Apache obeys the `.htaccess` file that protects `wp-content/uploads/syl-private/`; Nginx ignores it. The files are encrypted either way. On Nginx, also add `location ~* /wp-content/uploads/syl-private/ { deny all; }`, or define `SYL_PRIVATE_DIR` as a folder outside the web root. wp-admin shows a reminder.
+- **Real IP behind Cloudflare.** NDA records use the `CF-Connecting-IP` header when present. If you are not behind Cloudflare, add `add_filter( 'syl_trust_proxy_headers', '__return_false' );` to a small mu-plugin.
+- **Valuation wording.** The estimator always shows "indicative only". The paid report must be prepared and signed by an IBBI-registered valuer; the plugin only records the request.
+
+## Not in this plugin
+
+- Listed shares (out of scope by design). Listings carry a note that shares of listed companies are not offered.
+- Holding or moving money between buyer and seller (no escrow): they pay each other directly.
+- A compliance desk for filings, and a partner portal. Startup and partner sign-ups are captured as leads with their role for staff to follow up.
+- Sending SMS or WhatsApp messages itself. The plugin emits events and your chosen plugin sends them.
+
+---
+
+## For developers
+
+**Local stack (Docker)**
+
+```sh
+docker compose up -d                    # WordPress + MariaDB on http://localhost:8080
+docker compose run --rm cli             # installs WordPress, Hello Elementor, WooCommerce, Razorpay,
+                                        # Elementor, activates the plugin, creates pages and products
+docker compose run --rm -e SEED=1 cli   # the same, plus demo staff, members and listings
 ```
 
-Open http://localhost:8080. The admin panel is at http://localhost:8080/wp-admin (user `admin`, password `admin`).
+The plugin folder is mounted from this repository. `bin/setup.sh` is safe to run again. `bin/build-zips.sh` builds `dist/settle-y-lyf-core.zip`.
 
-## Option B: install on your hosting (Hostinger, GoDaddy, Bluehost, etc.)
+**WP-CLI**
 
-1. Build the upload files: `sh bin/build-zips.sh`. This creates `dist/dealharbor.zip` and `dist/bizmarket-core.zip`.
-   (Or zip the two folders yourself.)
-2. In WordPress admin, go to **Plugins → Add New → Upload Plugin**, upload `bizmarket-core.zip` and **Activate** it.
-3. Go to **Appearance → Themes → Add New → Upload Theme**, upload `dealharbor.zip` and **Activate** it.
-4. Go to **Settings → Permalinks**, choose **Post name** and click **Save**.
-5. Go to **Settings → General** and set your site title and tagline.
-6. Go to **Listings → Settings** and check the currency, number format and notification email.
-7. (Optional) Load demo content with WP-CLI: `wp bizmarket seed`. Delete it before launch.
+| Command | Does |
+|---|---|
+| `wp syl install` | Creates tables, roles, pages and default terms again (safe to repeat). |
+| `wp syl products` | Creates any missing WooCommerce product and selects it in Settings. |
+| `wp syl daily` | Runs the daily job now (follow-up reminders, featured expiry). |
+| `wp syl seed [--password=…]` | Demo staff, members and listings. Never on the live site. |
 
-**Email:** make sure your site can send email so inquiries reach sellers. Most hosts need an SMTP plugin such as *WP Mail SMTP*.
+**Filters**: `syl_listing_fields`, `syl_profile_fields`, `syl_dashboard_views`, `syl_dashboard_content`, `syl_listing_query_args`, `syl_event_payload`, `syl_new_lead`, `syl_email_staff_on_lead`, `syl_advisor_pool`, `syl_capture_elementor_form`, `syl_nda_signing_url`, `syl_consent_version`, `syl_listing_slug`, `syl_industry_slug`, `syl_location_slug`, `syl_load_assets`, `syl_trust_proxy_headers`.
 
-## Daily admin work
+**Constants**: `SYL_ENCRYPTION_KEY`, `SYL_PRIVATE_DIR`.
 
-- **Approve listings:** Listings → All Listings → filter by *Pending*. Open one, check it, then click **Publish**.
-- **Feature or verify a listing:** open it and tick *Featured listing* or *Verified by our team* in the "Promotion & verification" box.
-- **Read inquiries and advisor requests:** Listings → Inquiries.
-- **Add or rename industries and cities:** Listings → Industries / Locations.
-- **Menus:** Appearance → Menus, then assign to "Primary menu". Until you do, a sensible default menu is shown.
-- **Logo:** Appearance → Customize → Site Identity.
-
-## Customising
-
-- **Colours and fonts:** the tokens at the top of `wp-content/themes/dealharbor/style.css` (`--primary`, `--accent`, `--ink`, …).
-- **Listing fields:** `bm_fields()` in `wp-content/plugins/bizmarket-core/includes/fields.php`. Fields added there appear automatically in the admin, the seller form and the REST API.
-- **Deal types and buyer types:** `bm_deal_types()` / `bm_buyer_types()` in `includes/helpers.php`.
-
-## Project structure
-
-```
-wp-content/
-├── plugins/bizmarket-core/
-│   ├── bizmarket-core.php        # bootstrap, activation (pages, terms, registration)
-│   └── includes/
-│       ├── post-types.php        # business_listing, buyer_request, bm_inquiry + taxonomies
-│       ├── fields.php            # field definitions, sanitising, REST meta
-│       ├── admin.php             # meta boxes, list columns, pending notices
-│       ├── settings.php          # Listings → Settings
-│       ├── search.php            # archive filters & sorting
-│       ├── forms.php             # submit / inquiry / save / status / advisor handlers
-│       ├── shortcodes.php        # front-end forms & dashboard
-│       ├── helpers.php           # ₹ lakh/crore formatting, template helpers
-│       ├── cli.php               # wp bizmarket seed
-│       └── views/                # form & dashboard templates
-└── themes/dealharbor/
-    ├── front-page.php            # homepage
-    ├── archive-business_listing.php, single-business_listing.php
-    ├── archive-buyer_request.php, single-buyer_request.php
-    ├── template-parts/           # listing card, buyer card, filters
-    ├── style.css, assets/js/main.js
-docker-compose.yml, bin/setup.sh, bin/build-zips.sh
-```
-
-Requires WordPress 6.2+ and PHP 7.4+.
+**Data**: post type `business_listing` (not exposed in the REST API), taxonomies `industry` and `business_location`, and tables `wp_syl_leads`, `wp_syl_notes`, `wp_syl_ndas`, `wp_syl_docs`, `wp_syl_activity`, `wp_syl_messages`, `wp_syl_offers` and `wp_syl_searches`.
