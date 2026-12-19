@@ -1,0 +1,28 @@
+/* Settle Y Lyf Core – admin screens. */
+.syl-admin .syl-admin-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+.syl-admin .syl-admin-card, .syl-card-admin { background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 14px 16px; }
+.syl-admin .syl-admin-card h3, .syl-card-admin h2, .syl-card-admin h3 { margin-top: 0; }
+.syl-admin .syl-admin-card strong { display: block; font-size: 26px; line-height: 1.2; color: #0b3d6e; }
+.syl-admin .syl-admin-card a { text-decoration: none; }
+.syl-lead-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 12px; }
+@media (min-width: 1100px) { .syl-lead-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.syl-lead-grid .form-table th { width: 160px; }
+.syl-notes { list-style: none; margin: 0; padding: 0; }
+.syl-notes li { border-bottom: 1px solid #f0f0f1; padding: 8px 0; }
+.syl-notes li small { color: #646970; display: block; }
+.syl-late, .syl-late a { color: #b32d2e; font-weight: 600; }
+.syl-import { background: #fff; border: 1px dashed #c3c4c7; padding: 12px; margin: 12px 0; }
+.syl-admin-fields .syl-field { margin-bottom: 10px; }
+.syl-admin-fields label { display: block; font-weight: 600; margin-bottom: 3px; }
+.syl-admin-fields input[type="text"], .syl-admin-fields input[type="number"], .syl-admin-fields select, .syl-admin-fields textarea { width: 100%; max-width: 100%; }
+.syl-admin-fields .syl-help { color: #646970; display: block; }
+.syl-admin-fields .syl-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 2px 12px; }
+.syl-admin-fields fieldset { margin: 0 0 10px; }
+.syl-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #f0f0f1; color: #50575e; white-space: nowrap; }
+.syl-pill--new, .syl-pill--requested, .syl-pill--warning, .syl-pill--open { background: #fcf0d6; color: #8a5300; }
+.syl-pill--contacted, .syl-pill--approved, .syl-pill--info, .syl-pill--countered { background: #e5effa; color: #1f5f99; }
+.syl-pill--qualified, .syl-pill--signed_up, .syl-pill--signed, .syl-pill--closed, .syl-pill--success, .syl-pill--accepted { background: #e3f4ea; color: #1d7a4a; }
+.syl-pill--not_qualified, .syl-pill--rejected, .syl-pill--revoked { background: #fbe7e5; color: #b32d2e; }
+.syl-settings .form-table td .description { max-width: 70ch; }
+.syl-admin .tablenav .actions select { max-width: 180px; }
+.column-syl_status, .column-status { width: 120px; }
