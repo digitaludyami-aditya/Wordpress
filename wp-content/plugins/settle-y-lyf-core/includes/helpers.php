@@ -69,6 +69,18 @@ function syl_setting( $key, $default = null ) {
 }
 
 /**
+ * Save some settings from code (not from the settings form), keeping the rest.
+ *
+ * @param array $changes key => value.
+ */
+function syl_save_settings( array $changes ) {
+	$GLOBALS['syl_saving_settings'] = true;
+	update_option( 'syl_settings', array_merge( (array) get_option( 'syl_settings', array() ), $changes ) );
+	unset( $GLOBALS['syl_saving_settings'] );
+	syl_settings( true );
+}
+
+/**
  * All settings merged with defaults (cached per request).
  *
  * @param bool $reset Forget the cache (after saving).
@@ -606,6 +618,9 @@ function syl_notice_messages() {
 			'consent_saved'   => array( 'success', __( 'Your communication preferences were saved.', 'settle-y-lyf' ) ),
 			'erase_requested' => array( 'success', __( 'Your deletion request was received. Please confirm it from the email we just sent you.', 'settle-y-lyf' ) ),
 			'export_requested' => array( 'success', __( 'Please confirm your request from the email we just sent you. We will then email you a copy of your data.', 'settle-y-lyf' ) ),
+			'fee_paid'            => array( 'info', __( 'The listing fee for this listing is already paid.', 'settle-y-lyf' ) ),
+			'feature_unavailable' => array( 'info', __( 'This listing is already featured, or it is not live yet.', 'settle-y-lyf' ) ),
+			'checkout_error'      => array( 'error', __( 'We could not start the payment. Please try again or contact your advisor.', 'settle-y-lyf' ) ),
 			'denied'          => array( 'error', __( 'You do not have access to that.', 'settle-y-lyf' ) ),
 			'role_added'      => array( 'success', __( 'Profile added to your account.', 'settle-y-lyf' ) ),
 		)

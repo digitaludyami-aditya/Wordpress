@@ -27,7 +27,7 @@ function syl_enqueue_assets() {
 		wp_enqueue_style( 'syl' );
 	}
 }
-add_action( 'wp_enqueue_scripts', 'syl_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'syl_enqueue_assets', 20 ); // After the theme, so plugin styles win.
 
 /**
  * Whether the current page shows plugin output.

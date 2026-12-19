@@ -181,7 +181,7 @@ function syl_term_tiles( $taxonomy, $atts, $tag ) {
 	$html = '<ul class="syl syl-tiles">';
 	foreach ( $terms as $term ) {
 		$html .= '<li><a class="syl-tile" href="' . esc_url( get_term_link( $term ) ) . '"><span class="syl-tile__name">' . esc_html( $term->name ) . '</span>';
-		if ( 'yes' === $atts['counts'] ) {
+		if ( 'yes' === $atts['counts'] && $term->count > 0 ) {
 			/* translators: %d: number of listings */
 			$html .= '<span class="syl-tile__count">' . esc_html( sprintf( _n( '%d business', '%d businesses', $term->count, 'settle-y-lyf' ), $term->count ) ) . '</span>';
 		}

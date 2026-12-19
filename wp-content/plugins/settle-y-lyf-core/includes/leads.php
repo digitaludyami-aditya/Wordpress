@@ -445,7 +445,7 @@ function syl_consent_fields( $privacy_required = true ) {
 
 	$html  = '<div class="syl-consents">';
 	$html .= '<label class="syl-check"><input type="checkbox" name="syl_consent[privacy]" value="1"' . ( $privacy_required ? ' required' : '' ) . '> ' . wp_kses( $privacy, array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) ) ) . '</label>';
-	$html .= '<label class="syl-check"><input type="checkbox" name="syl_consent[whatsapp]" value="1" checked> ' . esc_html__( 'Send me updates on WhatsApp and SMS.', 'settle-y-lyf' ) . '</label>';
+	$html .= '<label class="syl-check"><input type="checkbox" name="syl_consent[whatsapp]" value="1"> ' . esc_html__( 'Send me updates on WhatsApp and SMS (optional).', 'settle-y-lyf' ) . '</label>';
 	$html .= '<label class="syl-check"><input type="checkbox" name="syl_consent[marketing]" value="1"> ' . esc_html__( 'Email me new businesses for sale and offers (optional).', 'settle-y-lyf' ) . '</label>';
 	$html .= '</div>';
 	return $html;

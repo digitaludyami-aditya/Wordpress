@@ -142,6 +142,9 @@ add_action( 'admin_init', 'syl_register_settings' );
  * @return array
  */
 function syl_sanitize_settings( $input ) {
+	if ( ! empty( $GLOBALS['syl_saving_settings'] ) ) {
+		return $input; // Saved by syl_save_settings() from trusted code.
+	}
 	$current = syl_settings();
 	$input   = is_array( $input ) ? $input : array();
 	$tab     = isset( $input['_tab'] ) ? sanitize_key( $input['_tab'] ) : '';
@@ -282,15 +285,33 @@ function syl_render_settings_page() {
 				<?php submit_button(); ?>
 			</form>
 		<?php else : ?>
+			<?php if ( 'payments' === $tab ) : ?>
+				<p><?php esc_html_e( 'The site charges for three things through WooCommerce (Razorpay or any other gateway): the listing fee, the featured upgrade and the full valuation report. Each is a simple, virtual WooCommerce product. Buyers and sellers pay each other directly for the business itself.', 'settle-y-lyf' ); ?></p>
+				<?php
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				$created = isset( $_GET['syl_created'] ) ? absint( $_GET['syl_created'] ) : -1;
+				?>
+				<?php if ( $created > 0 ) : ?>
+					<div class="notice notice-success inline"><p><?php echo esc_html( sprintf( /* translators: %d: number of products */ _n( 'Created %d product and chose it below. Check its price and GST tax class in WooCommerce → Products.', 'Created %d products and chose them below. Check their prices and GST tax class in WooCommerce → Products.', $created, 'settle-y-lyf' ), $created ) ); ?></p></div>
+				<?php endif; ?>
+				<?php if ( ! syl_wc_active() ) : ?>
+					<div class="notice notice-warning inline"><p><?php esc_html_e( 'WooCommerce is not active. Listings are free until it is.', 'settle-y-lyf' ); ?></p></div>
+				<?php elseif ( syl_wc_missing_products() ) : ?>
+					<?php $defs = syl_wc_product_definitions(); ?>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="syl-admin-card">
+						<input type="hidden" name="action" value="syl_wc_create_products">
+						<?php wp_nonce_field( 'syl_wc_create_products' ); ?>
+						<p><strong><?php esc_html_e( 'Quick set-up', 'settle-y-lyf' ); ?></strong> <?php esc_html_e( 'These products are not set up yet:', 'settle-y-lyf' ); ?>
+							<?php echo esc_html( implode( ', ', array_map( static function ( $setting ) use ( $defs ) { return $defs[ $setting ][0] . ' (' . wp_strip_all_tags( wc_price( $defs[ $setting ][1] ) ) . ')'; }, syl_wc_missing_products() ) ) ); ?>
+						</p>
+						<p class="description"><?php esc_html_e( 'The button creates them as virtual products, hidden from the shop, one per order, taxable for GST, and chooses them below. To keep listings free, set "Listing fee product" back to None afterwards.', 'settle-y-lyf' ); ?></p>
+						<?php submit_button( __( 'Create the missing products', 'settle-y-lyf' ), 'secondary', 'submit', false ); ?>
+					</form>
+				<?php endif; ?>
+			<?php endif; ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'syl_settings' ); ?>
 				<input type="hidden" name="syl_settings[_tab]" value="<?php echo esc_attr( $tab ); ?>">
-				<?php if ( 'payments' === $tab ) : ?>
-					<p><?php esc_html_e( 'Create simple, virtual WooCommerce products for these, set their price and GST class in WooCommerce, then choose them here. Buyers and sellers pay each other directly for the business itself.', 'settle-y-lyf' ); ?></p>
-					<?php if ( ! syl_wc_active() ) : ?>
-						<div class="notice notice-warning inline"><p><?php esc_html_e( 'WooCommerce is not active. Listings are free until it is.', 'settle-y-lyf' ); ?></p></div>
-					<?php endif; ?>
-				<?php endif; ?>
 				<table class="form-table" role="presentation">
 					<?php foreach ( $schema[ $tab ][1] as $key => $def ) : ?>
 						<?php $value = syl_setting( $key ); ?>

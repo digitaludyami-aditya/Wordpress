@@ -23,6 +23,21 @@ class SYL_CLI {
 	}
 
 	/**
+	 * Create the WooCommerce products for the listing fee, featured upgrade and valuation report
+	 * (only those not set up yet) and choose them in Settings → Payments.
+	 */
+	public function products() {
+		if ( ! syl_wc_active() ) {
+			WP_CLI::error( 'WooCommerce is not active.' );
+		}
+		$created = syl_wc_create_products();
+		foreach ( $created as $setting => $id ) {
+			WP_CLI::log( sprintf( '%s: product %d', $setting, $id ) );
+		}
+		WP_CLI::success( $created ? sprintf( 'Created %d product(s).', count( $created ) ) : 'All three products are already set up.' );
+	}
+
+	/**
 	 * Run the daily job now (follow-up emails, featured expiry).
 	 */
 	public function daily() {

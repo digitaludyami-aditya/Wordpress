@@ -46,23 +46,116 @@ function syl_listing_fee_required() {
 }
 
 /**
- * Checkout link that adds a product to the cart (with the listing it is for).
+ * Link that puts a product in the cart (with the listing it is for) and opens the checkout.
+ * It goes through syl_wc_handle_buy() rather than WooCommerce's ?add-to-cart=, so problems are
+ * shown on our pages and never left behind as WooCommerce notices (the block checkout refuses
+ * to place an order while an old error notice is in the session).
  *
  * @param string $setting    Product setting key.
  * @param int    $listing_id Listing ID (listing fee and featured upgrade).
  * @return string Empty when not available.
  */
 function syl_checkout_url( $setting, $listing_id = 0 ) {
-	$product = syl_wc_product( $setting );
-	if ( ! $product ) {
+	if ( ! syl_wc_product( $setting ) ) {
 		return '';
 	}
-	$args = array( 'add-to-cart' => $product->get_id() );
+	$args = array( 'syl_buy' => str_replace( 'product_', '', $setting ) );
 	if ( $listing_id ) {
 		$args['syl_listing'] = (int) $listing_id;
 	}
-	return add_query_arg( $args, wc_get_checkout_url() );
+	return add_query_arg( $args, home_url( '/' ) );
 }
+
+/**
+ * Why a listing product cannot be bought for a listing right now ('' when it can).
+ *
+ * @param string $purpose    listing|featured.
+ * @param int    $listing_id Listing ID.
+ * @param int    $user_id    Buyer.
+ * @return string Notice key.
+ */
+function syl_wc_listing_problem( $purpose, $listing_id, $user_id ) {
+	if ( ! $listing_id || 'business_listing' !== get_post_type( $listing_id ) || ! $user_id || syl_listing_seller( $listing_id ) !== (int) $user_id ) {
+		return 'denied';
+	}
+	if ( 'listing' === $purpose && ! get_post_meta( $listing_id, '_syl_payment_due', true ) ) {
+		return 'fee_paid';
+	}
+	if ( 'featured' === $purpose && ( 'publish' !== get_post_status( $listing_id ) || get_post_meta( $listing_id, '_syl_featured', true ) ) ) {
+		return 'feature_unavailable';
+	}
+	return '';
+}
+
+/**
+ * Handle ?syl_buy=listing|featured|valuation[&syl_listing=ID]: check, fill the cart, open the checkout.
+ */
+function syl_wc_handle_buy() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only adds the user's own item to their cart.
+	if ( empty( $_GET['syl_buy'] ) || ! syl_wc_active() || is_admin() ) {
+		return;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$purpose    = sanitize_key( wp_unslash( $_GET['syl_buy'] ) );
+	$listing_id = isset( $_GET['syl_listing'] ) ? absint( $_GET['syl_listing'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$product    = in_array( $purpose, array( 'listing', 'featured', 'valuation' ), true ) ? syl_wc_product( 'product_' . $purpose ) : null;
+	if ( ! $product ) {
+		syl_redirect( home_url( '/' ) );
+	}
+	syl_no_cache();
+	if ( 'valuation' !== $purpose ) {
+		if ( ! is_user_logged_in() ) {
+			syl_redirect( syl_login_url( syl_current_url() ) );
+		}
+		$problem = syl_wc_listing_problem( $purpose, $listing_id, get_current_user_id() );
+		if ( $problem ) {
+			syl_redirect( syl_dashboard_url( 'listings' ), $problem );
+		}
+	}
+	if ( null === WC()->cart && function_exists( 'wc_load_cart' ) ) {
+		wc_load_cart();
+	}
+	// Drop error notices from earlier attempts and any other copy of this product.
+	wc_clear_notices();
+	foreach ( WC()->cart->get_cart() as $key => $item ) {
+		if ( (int) $item['product_id'] === $product->get_id() ) {
+			WC()->cart->remove_cart_item( $key );
+		}
+	}
+	$GLOBALS['syl_wc_adding'] = $listing_id;
+	$added = WC()->cart->add_to_cart( $product->get_id(), 1, 0, array(), $listing_id ? array( 'syl_listing_id' => $listing_id ) : array() );
+	unset( $GLOBALS['syl_wc_adding'] );
+	wc_clear_notices();
+	if ( ! $added ) {
+		syl_redirect( 'valuation' === $purpose ? syl_page_url( 'valuation' ) : syl_dashboard_url( 'listings' ), 'checkout_error' );
+	}
+	wp_safe_redirect( wc_get_checkout_url() );
+	exit;
+}
+add_action( 'template_redirect', 'syl_wc_handle_buy', 5 );
+
+/**
+ * WooCommerce sends users who cannot edit posts away from wp-admin. Staff (advisors) need wp-admin
+ * for listings, leads and NDAs, so let them in. Members are still kept out (see accounts.php).
+ *
+ * @param bool $prevent Whether to block.
+ * @return bool
+ */
+function syl_wc_staff_admin_access( $prevent ) {
+	return syl_is_staff() ? false : $prevent;
+}
+add_filter( 'woocommerce_prevent_admin_access', 'syl_wc_staff_admin_access' );
+
+/**
+ * Keep the admin bar for staff when WooCommerce would hide it.
+ *
+ * @param bool $disable Whether to hide it.
+ * @return bool
+ */
+function syl_wc_staff_admin_bar( $disable ) {
+	return syl_is_staff() ? false : $disable;
+}
+add_filter( 'woocommerce_disable_admin_bar', 'syl_wc_staff_admin_bar' );
 
 /**
  * Purpose of a product.
@@ -96,20 +189,16 @@ function syl_wc_validate_add( $passed, $product_id ) {
 	if ( ! in_array( $purpose, array( 'listing', 'featured' ), true ) ) {
 		return $passed;
 	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the listing is checked for ownership.
-	$listing_id = isset( $_REQUEST['syl_listing'] ) ? absint( $_REQUEST['syl_listing'] ) : 0;
-	if ( ! $listing_id || ! is_user_logged_in() || syl_listing_seller( $listing_id ) !== get_current_user_id() ) {
-		wc_add_notice( __( 'Open this from your dashboard so we know which listing it is for.', 'settle-y-lyf' ), 'error' );
-		return false;
+	if ( isset( $GLOBALS['syl_wc_adding'] ) ) {
+		$listing_id = (int) $GLOBALS['syl_wc_adding'];
+	} else {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the listing is checked for ownership.
+		$listing_id = isset( $_REQUEST['syl_listing'] ) ? absint( $_REQUEST['syl_listing'] ) : 0;
 	}
-	if ( 'listing' === $purpose && ! get_post_meta( $listing_id, '_syl_payment_due', true ) ) {
-		wc_add_notice( __( 'The listing fee for this listing is already paid.', 'settle-y-lyf' ), 'notice' );
+	if ( syl_wc_listing_problem( $purpose, $listing_id, get_current_user_id() ) ) {
+		// A plain notice, not an error: an error left in the session would block the next checkout.
+		wc_add_notice( __( 'Open this from your dashboard so we know which listing it is for.', 'settle-y-lyf' ), 'notice' );
 		return false;
-	}
-	foreach ( WC()->cart->get_cart() as $item ) {
-		if ( (int) $item['product_id'] === (int) $product_id && isset( $item['syl_listing_id'] ) && (int) $item['syl_listing_id'] === $listing_id ) {
-			return false; // Already in the cart.
-		}
 	}
 	return $passed;
 }
@@ -124,8 +213,10 @@ add_filter( 'woocommerce_add_to_cart_validation', 'syl_wc_validate_add', 10, 2 )
  */
 function syl_wc_cart_item_data( $data, $product_id ) {
 	if ( in_array( syl_wc_purpose( $product_id ), array( 'listing', 'featured' ), true ) ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- validated in syl_wc_validate_add().
-		$data['syl_listing_id'] = isset( $_REQUEST['syl_listing'] ) ? absint( $_REQUEST['syl_listing'] ) : 0;
+		if ( empty( $data['syl_listing_id'] ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- validated in syl_wc_validate_add().
+			$data['syl_listing_id'] = isset( $_REQUEST['syl_listing'] ) ? absint( $_REQUEST['syl_listing'] ) : 0;
+		}
 	}
 	return $data;
 }
@@ -293,3 +384,74 @@ function syl_orders_url() {
 	$page = wc_get_page_permalink( 'myaccount' );
 	return $page ? wc_get_endpoint_url( 'orders', '', $page ) : '';
 }
+
+/**
+ * The three products the marketplace sells, with starting prices (change them in WooCommerce).
+ *
+ * @return array setting => [ name, price, short description ]
+ */
+function syl_wc_product_definitions() {
+	return array(
+		'product_listing'   => array( __( 'Business listing fee', 'settle-y-lyf' ), 4999, __( 'Publish one business on the marketplace after review by our team. Your name stays hidden until a buyer signs an NDA.', 'settle-y-lyf' ) ),
+		'product_featured'  => array( __( 'Featured listing upgrade', 'settle-y-lyf' ), 2999, __( 'Show one live listing first in search results and on the home page.', 'settle-y-lyf' ) ),
+		'product_valuation' => array( __( 'Full business valuation report', 'settle-y-lyf' ), 9999, __( 'A detailed valuation report prepared by an IBBI-registered valuer.', 'settle-y-lyf' ) ),
+	);
+}
+
+/**
+ * Settings that have no working product yet.
+ *
+ * @return string[]
+ */
+function syl_wc_missing_products() {
+	if ( ! syl_wc_active() ) {
+		return array();
+	}
+	return array_values( array_filter( array_keys( syl_wc_product_definitions() ), static function ( $setting ) {
+		return ! syl_wc_product( $setting );
+	} ) );
+}
+
+/**
+ * Create each product that is not set up yet (virtual, sold one at a time, hidden from the shop,
+ * taxable for GST) and choose it in Settings → Payments.
+ *
+ * @return array setting => new product ID.
+ */
+function syl_wc_create_products() {
+	$defs    = syl_wc_product_definitions();
+	$created = array();
+	foreach ( syl_wc_missing_products() as $setting ) {
+		$product = new WC_Product_Simple();
+		$product->set_name( $defs[ $setting ][0] );
+		$product->set_regular_price( (string) $defs[ $setting ][1] );
+		$product->set_short_description( $defs[ $setting ][2] );
+		$product->set_virtual( true );
+		$product->set_sold_individually( true );
+		$product->set_catalog_visibility( 'hidden' );
+		$product->set_tax_status( 'taxable' );
+		$product->set_status( 'publish' );
+		$id = $product->save();
+		if ( $id ) {
+			$created[ $setting ] = $id;
+		}
+	}
+	if ( $created ) {
+		syl_save_settings( $created );
+	}
+	return $created;
+}
+
+/**
+ * Settings → Payments → "Create the missing products".
+ */
+function syl_wc_handle_create_products() {
+	if ( ! current_user_can( 'syl_manage_settings' ) ) {
+		wp_die( esc_html__( 'You do not have access to that.', 'settle-y-lyf' ), 403 );
+	}
+	check_admin_referer( 'syl_wc_create_products' );
+	$created = syl_wc_active() ? syl_wc_create_products() : array();
+	wp_safe_redirect( add_query_arg( array( 'page' => 'syl-settings', 'tab' => 'payments', 'syl_created' => count( $created ) ), admin_url( 'admin.php' ) ) );
+	exit;
+}
+add_action( 'admin_post_syl_wc_create_products', 'syl_wc_handle_create_products' );
