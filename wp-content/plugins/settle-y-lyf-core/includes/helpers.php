@@ -701,13 +701,40 @@ function syl_verify_nonce( $action ) {
  */
 function syl_throttled( $key, $seconds = 60, $max = 1 ) {
 	$bucket = 'syl_rl_' . md5( $key . '|' . syl_client_ip() );
-	$hits   = (int) get_transient( $bucket );
-	if ( $hits >= $max ) {
+	$saved  = get_transient( $bucket );
+	$now    = time();
+	// The window starts at the first attempt and is not extended by later ones.
+	if ( ! is_array( $saved ) || $now >= $saved['until'] ) {
+		$saved = array(
+			'hits'  => 0,
+			'until' => $now + $seconds,
+		);
+	}
+	if ( $saved['hits'] >= $max ) {
 		return true;
 	}
-	// The window starts at the first attempt; later attempts keep the remaining time approximately.
-	set_transient( $bucket, $hits + 1, $seconds );
+	++$saved['hits'];
+	set_transient( $bucket, $saved, max( 1, $saved['until'] - $now ) );
 	return false;
+}
+
+/**
+ * Sign-up limit per network address. Mobile networks put many people behind one address, so the
+ * limit is generous: the hidden-field check stops simple bots and this only stops floods.
+ *
+ * @return bool True when sign-ups from this address should wait.
+ */
+function syl_signup_throttled() {
+	return syl_throttled( 'register', 10 * MINUTE_IN_SECONDS, max( 1, (int) apply_filters( 'syl_signup_limit', 60 ) ) );
+}
+
+/**
+ * Message when the sign-up limit is reached. The form keeps what was typed.
+ *
+ * @return string
+ */
+function syl_signup_wait_message() {
+	return __( 'Too many accounts are being created from your network right now. What you typed is kept below. Enter your password again and try in a few minutes.', 'settle-y-lyf' );
 }
 
 /**

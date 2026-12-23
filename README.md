@@ -14,6 +14,17 @@ Everything that a store plugin already does well (payments, GST invoices, OTP, W
 
 ## What the plugin does
 
+**Sign up and list a business: how a visitor does it**
+1. They press **List your business** in the header (or **Sign up**, then pick Seller).
+2. They describe the business. A guest creates the account in the same form.
+3. The listing waits "In review" in their dashboard. You get an email and a number beside **Settle Y Lyf** in wp-admin.
+4. You open **Settle Y Lyf → Listings**, read it and press **Publish**. It is now on the site, without the business name. The seller gets an email.
+
+**Header menu**
+- The plugin makes a menu called "Settle Y Lyf menu". Visitors see List your business, Log in and Sign up. Members see My dashboard and Log out. It is shown when your header has no menu yet, and never replaces a menu you chose.
+- If you have your own menu, go to Settle Y Lyf → Settings → Pages and press **Add these links to my menu**.
+- If you built your header in Elementor Pro, add the Nav Menu widget and choose "Settle Y Lyf menu".
+
 **Accounts and roles**
 - One sign-up form. The person picks a role: Seller, Buyer or investor, Startup or company, or Partner (CA, CS, lawyer, valuer, broker). Only the questions for that role are shown. People can add another role later from their profile.
 - Works with OTP and Google sign-in plugins: anyone who signs up through another plugin is asked to pick a role on their first visit.
@@ -121,7 +132,7 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
     4. WordPress Settings → Reading → **A static page** → Homepage: Home.
 
     Three sections are hidden until you have real content: numbers, testimonials and partner firms. Open the section in the Structure panel and switch off Hide under Advanced → Responsive. The page uses standard Elementor widgets and this plugin's shortcodes, and was tested on Elementor 3.28 and 4.4.
-12. **Design.** Build the header and footer in Elementor using the shortcodes below. Set the main and accent colours in Settings → Look.
+12. **Design.** Build the header and footer in Elementor. For the header, use the Nav Menu widget with "Settle Y Lyf menu"; for the rest, use the shortcodes below. Set the main and accent colours in Settings → Look.
 13. **Cron.** WordPress runs scheduled jobs (search alerts, follow-up reminders, featured expiry) when people visit the site. On a live site, ask your host for a real cron job that calls `wp-cron.php` every 5–15 minutes.
 
 ---

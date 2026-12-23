@@ -3,7 +3,7 @@ Contributors: settleylyf
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,13 @@ If you set SYL_ENCRYPTION_KEY in wp-config.php, do it before the first document 
 Copy any file from templates/ to your-theme/settle-y-lyf/ to change it.
 
 == Changelog ==
+
+= 2.0.2 =
+* New header menu: visitors see List your business, Log in and Sign up; members see My dashboard and Log out. It is shown when your header has no menu yet. If you have your own menu, add the links with one button in Settings, Pages.
+* A guest who fills in the listing form and already has an account no longer loses what they typed.
+* The listing form asks for a price or a valuation before it is sent, not after.
+* The sign-up limit no longer blocks people who share a mobile network address, and a blocked form keeps what was typed.
+* Form error messages also show on sites with a persistent object cache such as Redis.
 
 = 2.0.1 =
 * The valuation estimator works when it is placed on the front page.

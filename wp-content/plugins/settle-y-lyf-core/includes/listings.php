@@ -57,11 +57,15 @@ function syl_handle_listing_submit() {
 
 	$user_id = get_current_user_id();
 	if ( ! $user_id ) {
-		if ( syl_throttled( 'register', 10 * MINUTE_IN_SECONDS, 8 ) ) {
-			syl_redirect( $back, 'slow_down' );
+		if ( syl_signup_throttled() ) {
+			syl_form_error( syl_signup_wait_message(), array_merge( $input, array( '_account' => array_diff_key( $account, array( 'password' => 1 ) ) ) ) );
+			syl_redirect( $back );
 		}
 		$user_id = syl_create_account( $account, 'syl_seller' );
 		if ( is_wp_error( $user_id ) ) {
+			if ( 'syl_exists' === $user_id->get_error_code() ) {
+				syl_keep_draft( $input );
+			}
 			syl_form_error( $user_id->get_error_message(), array_merge( $input, array( '_account' => array_diff_key( $account, array( 'password' => 1 ) ) ) ) );
 			syl_redirect( $back );
 		}
@@ -98,6 +102,7 @@ function syl_handle_listing_submit() {
 	syl_save_listing_values( $listing_id, $values );
 
 	if ( $is_new ) {
+		syl_forget_draft();
 		update_post_meta( $listing_id, '_syl_confirmations', array( 'time' => gmdate( 'c' ), 'ip' => syl_client_ip(), 'items' => array_keys( syl_seller_confirmations() ) ) );
 		if ( syl_listing_fee_required() ) {
 			update_post_meta( $listing_id, '_syl_payment_due', 1 );

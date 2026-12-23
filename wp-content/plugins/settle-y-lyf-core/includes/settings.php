@@ -258,6 +258,7 @@ function syl_render_settings_page() {
 			<p><code>POST <?php echo esc_html( rest_url( 'syl/v1/leads' ) ); ?></code></p>
 			<p><?php esc_html_e( 'Header X-SYL-Key with the API key. JSON fields: name (or first_name, last_name), email, phone, city, type, source, message, utm_source, utm_medium, utm_campaign. Any other fields are kept with the lead.', 'settle-y-lyf' ); ?></p>
 		<?php elseif ( 'pages' === $tab ) : ?>
+			<?php syl_render_menu_card(); ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'syl_settings' ); ?>
 				<?php $pages = (array) get_option( 'syl_pages', array() ); ?>

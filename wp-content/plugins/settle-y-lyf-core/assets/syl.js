@@ -172,6 +172,23 @@
 		});
 	}
 
+	// Asking price: needed unless the seller asks for a valuation. Says so before sending, not after.
+	function setupPrice(root) {
+		var price = root.querySelector('.syl-sell [name="syl[price]"]');
+		var need = root.querySelector('.syl-sell [name="syl[need_valuation]"][type="checkbox"]');
+		if (!price || !need) {
+			return;
+		}
+		var help = document.getElementById(price.getAttribute('aria-describedby'));
+		function check() {
+			var missing = !need.checked && !price.value.trim();
+			price.setCustomValidity(missing && help ? help.textContent : '');
+		}
+		price.addEventListener('input', check);
+		need.addEventListener('change', check);
+		check();
+	}
+
 	function init() {
 		trackCampaign();
 		fillPageFields(document);
@@ -180,6 +197,7 @@
 		setupViewer(document);
 		setupMessages(document);
 		setupNotice(document);
+		setupPrice(document);
 	}
 
 	if (document.readyState === 'loading') {

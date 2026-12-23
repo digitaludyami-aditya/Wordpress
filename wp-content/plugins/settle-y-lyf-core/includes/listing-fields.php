@@ -128,7 +128,7 @@ function syl_listing_fields() {
 			'type'    => 'money',
 			'section' => 'money',
 			'public'  => true,
-			'help'    => __( 'Leave empty and tick the box below if you need a valuation first.', 'settle-y-lyf' ),
+			'help'    => __( 'Enter a price, or tick "I need a valuation before I set a price".', 'settle-y-lyf' ),
 		),
 		'need_valuation' => array(
 			'label'   => __( 'I need a valuation before I set a price', 'settle-y-lyf' ),

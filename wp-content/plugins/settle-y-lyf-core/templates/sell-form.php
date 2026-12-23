@@ -12,6 +12,8 @@ defined( 'ABSPATH' ) || exit;
 $old     = syl_old_input();
 $account = isset( $old['_account'] ) ? (array) $old['_account'] : array();
 $is_edit = $listing_id > 0;
+$draft   = ! $is_edit && $user_id && ! $old ? syl_draft() : array();
+$old     = $draft ? $draft : $old;
 $fee     = ! $is_edit ? syl_wc_product( 'product_listing' ) : null;
 $value   = function ( $key ) use ( $old, $listing_id ) {
 	if ( isset( $old[ $key ] ) ) {
@@ -27,6 +29,9 @@ $value   = function ( $key ) use ( $old, $listing_id ) {
 <div class="syl syl-sell">
 	<?php echo syl_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	<?php echo syl_form_error_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	<?php if ( $draft ) : ?>
+		<div class="syl-notice syl-notice--success" role="status"><?php esc_html_e( 'You are logged in and we kept what you typed. Add your photo and files again if you chose any, tick the confirmations and send it.', 'settle-y-lyf' ); ?></div>
+	<?php endif; ?>
 	<?php if ( ! $is_edit ) : ?>
 		<ol class="syl-steps">
 			<li><?php esc_html_e( 'Describe your business without naming it', 'settle-y-lyf' ); ?></li>

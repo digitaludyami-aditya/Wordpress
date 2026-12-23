@@ -27,6 +27,9 @@ function syl_activate() {
 	syl_register_post_types();
 	syl_install_terms();
 	syl_install_pages();
+	if ( add_option( 'syl_menu_id', 0 ) ) {
+		syl_install_menu();
+	}
 	syl_private_dir();
 	syl_secret_key();
 	if ( ! wp_next_scheduled( 'syl_daily' ) ) {

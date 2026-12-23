@@ -519,11 +519,12 @@ function syl_handle_register() {
 	if ( syl_is_bot() ) {
 		syl_redirect( $back );
 	}
-	if ( syl_throttled( 'register', 10 * MINUTE_IN_SECONDS, 8 ) ) {
-		syl_redirect( $back, 'slow_down' );
-	}
 	$input = isset( $_POST['syl_account'] ) ? (array) wp_unslash( $_POST['syl_account'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised per field.
 	$role  = isset( $_POST['syl_role'] ) ? sanitize_key( wp_unslash( $_POST['syl_role'] ) ) : '';
+	if ( syl_signup_throttled() ) {
+		syl_form_error( syl_signup_wait_message(), $input );
+		syl_redirect( add_query_arg( 'role', $role, $back ) );
+	}
 
 	$user_id = syl_create_account( $input, $role );
 	if ( is_wp_error( $user_id ) ) {
@@ -647,7 +648,7 @@ add_action( 'admin_post_syl_profile', 'syl_handle_profile' );
  */
 function syl_form_error( $message, $input = array() ) {
 	unset( $input['password'] );
-	$token = wp_generate_password( 12, false );
+	$token = strtolower( wp_generate_password( 20, false ) );
 	set_transient( 'syl_err_' . $token, array( 'message' => $message, 'input' => $input ), 10 * MINUTE_IN_SECONDS );
 	setcookie( 'syl_err', $token, time() + 10 * MINUTE_IN_SECONDS, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
 	$_COOKIE['syl_err'] = $token;
@@ -695,6 +696,41 @@ function syl_old_input() {
 	$error = syl_take_form_error();
 	return ( $error && isset( $error['input'] ) ) ? (array) $error['input'] : array();
 }
+
+/**
+ * Keep a guest's listing for an hour, so nothing is lost if they turn out to have an account and
+ * must log in first. Only the browser that typed it can get it back.
+ *
+ * @param array $input Entered listing values.
+ */
+function syl_keep_draft( $input ) {
+	unset( $input['_account'], $input['password'] );
+	$token = strtolower( wp_generate_password( 32, false ) );
+	set_transient( 'syl_draft_' . $token, $input, HOUR_IN_SECONDS );
+	setcookie( 'syl_draft', $token, time() + HOUR_IN_SECONDS, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+}
+
+/**
+ * The listing kept by syl_keep_draft().
+ *
+ * @return array
+ */
+function syl_draft() {
+	$token = isset( $_COOKIE['syl_draft'] ) ? sanitize_key( wp_unslash( $_COOKIE['syl_draft'] ) ) : '';
+	$draft = $token ? get_transient( 'syl_draft_' . $token ) : false;
+	return is_array( $draft ) ? $draft : array();
+}
+
+/**
+ * Forget the kept listing once it is sent.
+ */
+function syl_forget_draft() {
+	if ( ! empty( $_COOKIE['syl_draft'] ) ) {
+		delete_transient( 'syl_draft_' . sanitize_key( wp_unslash( $_COOKIE['syl_draft'] ) ) );
+		setcookie( 'syl_draft', '', time() - 3600, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+	}
+}
+add_action( 'wp_logout', 'syl_forget_draft' );
 
 /**
  * Members (not staff) land on their dashboard after logging in.
