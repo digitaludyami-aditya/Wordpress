@@ -96,6 +96,21 @@ function syl_estimator_input() {
 }
 
 /**
+ * Keep the estimator working on the front page. There, WordPress reads ?industry= as a request for the
+ * industry archive and leaves the page; the estimator reads its own fields from the URL instead.
+ *
+ * @param array $vars Main query variables.
+ * @return array
+ */
+function syl_estimator_request( $vars ) {
+	if ( ! empty( $_GET['syl_val'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only calculator.
+		unset( $vars['industry'] );
+	}
+	return $vars;
+}
+add_filter( 'request', 'syl_estimator_request' );
+
+/**
  * Link to buy or request a full valuation report.
  *
  * @return string

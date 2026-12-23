@@ -3,7 +3,7 @@ Contributors: settleylyf
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,12 @@ If you set SYL_ENCRYPTION_KEY in wp-config.php, do it before the first document 
 Copy any file from templates/ to your-theme/settle-y-lyf/ to change it.
 
 == Changelog ==
+
+= 2.0.1 =
+* The valuation estimator works when it is placed on the front page.
+* After a form is sent, the message scrolls into view on long pages.
+* Listing card pictures fill the full width of the card.
+* The valuation note no longer repeats "Indicative only".
 
 = 2.0.0 =
 * First release of the full marketplace.

@@ -156,7 +156,7 @@
 
 /* Listing grid and cards */
 .syl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--syl-gap); margin: 0 0 var(--syl-gap); }
-.syl-listing-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; margin: 0; }
+.syl-card.syl-listing-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; margin: 0; }
 .syl-listing-card.is-featured { border-color: var(--syl-accent); box-shadow: 0 0 0 1px var(--syl-accent), var(--syl-shadow); }
 .syl-cover, .syl-cover:hover { text-decoration: none !important; }
 .syl-cover { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--syl-bg); overflow: hidden; }

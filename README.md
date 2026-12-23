@@ -114,8 +114,15 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
 8. **Staff.** Go to Users → Add New and give each advisor the role **Settle Y Lyf staff** with their phone number. In Settings → Marketplace, choose how new accounts are assigned and who approves NDA requests.
 9. **Sign-up and integrations.** Paste your OTP plugin's sign-up shortcode and your Google button shortcode. Note the API key for lead ads. Optionally set a webhook URL.
 10. **Legal.** Go to Settings → Legal and paste your lawyer-approved NDA text (it may use placeholders), and set the WordPress privacy policy page (Settings → Privacy).
-11. **Design.** Build the home page and header in Elementor using the shortcodes below. Set the main and accent colours in Settings → Look.
-12. **Cron.** WordPress runs scheduled jobs (search alerts, follow-up reminders, featured expiry) when people visit the site. On a live site, ask your host for a real cron job that calls `wp-cron.php` every 5–15 minutes.
+11. **Home page.** Import the ready-made page `elementor/settle-y-lyf-home.json` as an Administrator (Elementor needs that to keep the page's custom HTML):
+    1. Elementor → Templates → Saved Templates → **Import Templates**. Choose the file, then **Import Now** → **Continue** → **Import Without Enabling**.
+    2. Pages → Add New, name it "Home", then **Edit with Elementor**. Click the folder icon → **Templates** → **Insert** next to "Settle Y Lyf – Home".
+    3. In Page Settings, turn on **Hide Title** and set Page Layout to **Elementor Full Width**. Publish.
+    4. WordPress Settings → Reading → **A static page** → Homepage: Home.
+
+    Three sections are hidden until you have real content: numbers, testimonials and partner firms. Open the section in the Structure panel and switch off Hide under Advanced → Responsive. The page uses standard Elementor widgets and this plugin's shortcodes, and was tested on Elementor 3.28 and 4.4.
+12. **Design.** Build the header and footer in Elementor using the shortcodes below. Set the main and accent colours in Settings → Look.
+13. **Cron.** WordPress runs scheduled jobs (search alerts, follow-up reminders, featured expiry) when people visit the site. On a live site, ask your host for a real cron job that calls `wp-cron.php` every 5–15 minutes.
 
 ---
 

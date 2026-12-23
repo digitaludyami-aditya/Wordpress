@@ -1,0 +1,3779 @@
+{
+	"content": [
+		{
+			"id": "9fefdc4",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Hero",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "56",
+					"right": "24",
+					"bottom": "60",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#0b3d6e",
+				"css_classes": "syl-home syl-home-hero"
+			},
+			"elements": [
+				{
+					"id": "4f44f8a",
+					"elType": "widget",
+					"isInner": false,
+					"widgetType": "html",
+					"settings": {
+						"html": "<!-- Page styles and hero line pattern. Keep this widget. -->\n<style>\n.syl-home-art{position:absolute!important;inset:0;overflow:hidden;pointer-events:none;z-index:0}\n.syl-home-art .elementor-widget-container,.syl-home-art>div{height:100%}\n.syl-rosette{position:absolute;width:1080px;height:1080px;right:-250px;top:50%;transform:translateY(-50%);opacity:.42;-webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 42%);mask-image:linear-gradient(90deg,transparent 14%,#000 42%)}\n.syl-home-hero{overflow:hidden}\nbody:has(.syl-home-hero) .page-header,body:has(.syl-home-hero) .entry-header{display:none}\n.syl-home-hero .e-con{z-index:1}\n.syl-home p:last-child{margin-bottom:0}\n.syl-home a:focus-visible,.syl-home button:focus-visible{outline:3px solid #f2a541;outline-offset:3px}\n.syl-home-list ul{list-style:none;margin:0;padding:0}\n.syl-home-list li{padding:9px 0;border-top:1px solid #cfdadd}\n.syl-home .syl,.syl-home .syl input,.syl-home .syl select,.syl-home .syl textarea,.syl-home .syl button{font-family:Mukta,sans-serif}\n.syl-home .syl{font-size:17px}\n.syl-home .syl h3{font-family:Eczar,serif;font-weight:600;color:#0b3d6e}\n.syl-home .syl-search-bar{box-shadow:none;border:1px solid #cfdadd;border-radius:8px;background:#fff}\n.syl-home .syl-grid{margin:0}\n.syl-home .syl-card.syl-listing-card{padding:0;box-shadow:none;border-color:#cfdadd;border-radius:8px}\n.syl-home .syl-card.syl-listing-card.is-featured{border-color:#f2a541}\n.syl-home .syl-listing-card__body{padding:18px 20px 20px}\n.syl-home .syl .syl-listing-card__title{font-size:1.3rem;line-height:1.2}\n.syl-home .syl-cover{aspect-ratio:16/7}\n.syl-home .syl-cover__ph{background:#0b3d6e repeating-radial-gradient(circle at 85% 120%,transparent 0 9px,rgba(127,176,222,.45) 9px 10px,transparent 10px 12px)!important}\n.syl-home .syl-badge{text-transform:none;letter-spacing:0;font-size:.85rem;font-weight:600}\n.syl-home .syl-cover .syl-badge:not(.syl-badge--accent){background:#fff;color:#0b3d6e}\n.syl-home .syl-facts dt{text-transform:none;letter-spacing:0;font-size:.9rem}\n.syl-home .syl-ref{font-family:inherit;font-size:1em}\n.syl-home .syl-tiles{gap:0 32px;grid-template-columns:1fr}\n.syl-home .syl-tiles li{margin:0}\n.syl-home .syl-tile{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;min-height:48px;padding:11px 0;border:0;border-top:1px solid #cfdadd;border-radius:0;background:none;height:auto}\n.syl-home .syl-tile__count{white-space:nowrap}\n.syl-home .syl-tile__name{font-weight:500;color:#0b3d6e}\n.syl-home .syl-tile:hover .syl-tile__name{text-decoration:underline}\n.syl-home .syl-valuation .syl-card{box-shadow:none;border-color:#cfdadd;border-radius:8px}\n.syl-home .syl-valuation .syl-card:last-child{margin-bottom:0}\n.syl-home .syl-stat{border:0;border-top:3px solid #f2a541;border-radius:0;padding:14px 0 0;background:none}\n.syl-home .syl-stat dd{font-family:Eczar,serif;font-size:2.6rem;font-weight:600;line-height:1.1}\n.syl-home-form .syl-lead-form{background:#fff;border-radius:8px;padding:28px}\n.syl-home-form .syl-form{margin:0}\n.syl-home .syl-consents label{line-height:1.4}\n.syl-home-push{margin-top:auto}\n.syl-home-company .syl,.syl-home-company .syl span,.syl-home-company .syl a{color:#d5e3f0}\n.syl-home-company .syl strong{color:#fff;font-weight:600}\n@media(min-width:600px){.syl-home .syl-tiles{grid-template-columns:1fr 1fr}.syl-home-form .syl-form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.syl-home-form .syl-form>*{grid-column:1/-1}.syl-home-form .syl-form>.syl-field:not(:has(textarea)){grid-column:auto}.syl-home-form .syl-btn{justify-self:start}}\n@media(min-width:600px) and (max-width:959px){.syl-home .syl-grid>:nth-child(3):last-child{display:none}}\n@media(max-width:1024px){.syl-rosette{right:-420px}}\n@media(max-width:767px){.syl-rosette{width:760px;height:760px;right:-300px;top:auto;bottom:-140px;transform:none}.syl-home-form .syl-lead-form{padding:20px}}\n</style>\n<svg class=\"syl-rosette\" viewBox=\"-520 -520 1040 1040\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"#7fb0de\" stroke-width=\".9\"><path id=\"sylr1\" d=\"M420.0 0.0L453.9 15.9L481.2 33.7L497.2 52.3L498.6 70.1L485.3 85.6L459.1 97.6L424.5 105.8L386.9 111.0L352.5 114.5L326.3 118.8L312.0 126.0L310.7 138.3L321.4 156.8L340.7 181.1L363.7 210.0L385.2 240.7L399.9 269.8L404.4 293.8L396.8 310.0L377.5 316.7L348.8 314.1L314.7 303.9L279.6 289.6L248.0 275.4L223.2 266.0L207.1 265.1L199.9 275.2L200.0 296.4L204.5 327.2L210.0 363.7L213.2 401.0L211.5 433.6L203.3 456.7L188.6 466.9L168.5 463.0L145.0 446.4L120.6 420.5L97.4 390.6L77.1 362.5L60.3 342.0L46.8 333.2L35.6 338.2L24.9 356.7L13.5 385.6L0.0 420.0L-15.9 453.9L-33.7 481.2L-52.3 497.2L-70.1 498.6L-85.6 485.3L-97.6 459.1L-105.8 424.5L-111.0 386.9L-114.5 352.5L-118.8 326.3L-126.0 312.0L-138.3 310.7L-156.8 321.4L-181.1 340.7L-210.0 363.7L-240.7 385.2L-269.8 399.9L-293.8 404.4L-310.0 396.8L-316.7 377.5L-314.1 348.8L-303.9 314.7L-289.6 279.6L-275.4 248.0L-266.0 223.2L-265.1 207.1L-275.2 199.9L-296.4 200.0L-327.2 204.5L-363.7 210.0L-401.0 213.2L-433.6 211.5L-456.7 203.3L-466.9 188.6L-463.0 168.5L-446.4 145.0L-420.5 120.6L-390.6 97.4L-362.5 77.1L-342.0 60.3L-333.2 46.8L-338.2 35.6L-356.7 24.9L-385.6 13.5L-420.0 0.0L-453.9 -15.9L-481.2 -33.7L-497.2 -52.3L-498.6 -70.1L-485.3 -85.6L-459.1 -97.6L-424.5 -105.8L-386.9 -111.0L-352.5 -114.5L-326.3 -118.8L-312.0 -126.0L-310.7 -138.3L-321.4 -156.8L-340.7 -181.1L-363.7 -210.0L-385.2 -240.7L-399.9 -269.8L-404.4 -293.8L-396.8 -310.0L-377.5 -316.7L-348.8 -314.1L-314.7 -303.9L-279.6 -289.6L-248.0 -275.4L-223.2 -266.0L-207.1 -265.1L-199.9 -275.2L-200.0 -296.4L-204.5 -327.2L-210.0 -363.7L-213.2 -401.0L-211.5 -433.6L-203.3 -456.7L-188.6 -466.9L-168.5 -463.0L-145.0 -446.4L-120.6 -420.5L-97.4 -390.6L-77.1 -362.5L-60.3 -342.0L-46.8 -333.2L-35.6 -338.2L-24.9 -356.7L-13.5 -385.6L-0.0 -420.0L15.9 -453.9L33.7 -481.2L52.3 -497.2L70.1 -498.6L85.6 -485.3L97.6 -459.1L105.8 -424.5L111.0 -386.9L114.5 -352.5L118.8 -326.3L126.0 -312.0L138.3 -310.7L156.8 -321.4L181.1 -340.7L210.0 -363.7L240.7 -385.2L269.8 -399.9L293.8 -404.4L310.0 -396.8L316.7 -377.5L314.1 -348.8L303.9 -314.7L289.6 -279.6L275.4 -248.0L266.0 -223.2L265.1 -207.1L275.2 -199.9L296.4 -200.0L327.2 -204.5L363.7 -210.0L401.0 -213.2L433.6 -211.5L456.7 -203.3L466.9 -188.6L463.0 -168.5L446.4 -145.0L420.5 -120.6L390.6 -97.4L362.5 -77.1L342.0 -60.3L333.2 -46.8L338.2 -35.6L356.7 -24.9L385.6 -13.5Z\"/><use href=\"#sylr1\" transform=\"rotate(2.14)\"/><use href=\"#sylr1\" transform=\"rotate(4.29)\"/><use href=\"#sylr1\" transform=\"rotate(6.43)\"/><use href=\"#sylr1\" transform=\"rotate(8.57)\"/><use href=\"#sylr1\" transform=\"rotate(10.71)\"/><use href=\"#sylr1\" transform=\"rotate(12.86)\"/><use href=\"#sylr1\" transform=\"rotate(15.00)\"/><use href=\"#sylr1\" transform=\"rotate(17.14)\"/><use href=\"#sylr1\" transform=\"rotate(19.29)\"/><use href=\"#sylr1\" transform=\"rotate(21.43)\"/><use href=\"#sylr1\" transform=\"rotate(23.57)\"/><use href=\"#sylr1\" transform=\"rotate(25.71)\"/><use href=\"#sylr1\" transform=\"rotate(27.86)\"/><path id=\"sylr2\" d=\"M262.0 0.0L282.9 9.9L301.3 21.1L315.4 33.1L323.6 45.5L325.1 57.3L319.6 67.9L307.7 76.7L290.3 83.3L269.2 87.5L246.2 89.6L223.4 90.3L202.8 90.3L186.0 90.7L174.1 92.6L167.9 96.9L167.2 104.5L171.5 115.7L179.6 130.5L189.9 148.3L200.7 168.4L210.3 189.4L217.3 209.8L220.3 228.1L218.7 242.8L212.2 252.9L201.2 257.5L186.4 256.5L168.9 250.4L150.0 240.0L131.0 226.9L113.1 212.7L97.3 199.5L84.1 189.0L73.9 182.9L66.3 182.2L60.9 187.6L57.0 198.9L53.7 215.4L50.1 235.7L45.5 258.0L39.4 280.3L31.6 300.4L22.1 316.3L11.4 326.6L0.0 330.1L-11.4 326.6L-22.1 316.3L-31.6 300.4L-39.4 280.3L-45.5 258.0L-50.1 235.7L-53.7 215.4L-57.0 198.9L-60.9 187.6L-66.3 182.2L-73.9 182.9L-84.1 189.0L-97.3 199.5L-113.1 212.7L-131.0 226.9L-150.0 240.0L-168.9 250.4L-186.4 256.5L-201.2 257.5L-212.2 252.9L-218.7 242.8L-220.3 228.1L-217.3 209.8L-210.3 189.4L-200.7 168.4L-189.9 148.3L-179.6 130.5L-171.5 115.7L-167.2 104.5L-167.9 96.9L-174.1 92.6L-186.0 90.7L-202.8 90.3L-223.4 90.3L-246.2 89.6L-269.2 87.5L-290.3 83.3L-307.7 76.7L-319.6 67.9L-325.1 57.3L-323.6 45.5L-315.4 33.1L-301.3 21.1L-282.9 9.9L-262.0 0.0L-240.8 -8.4L-221.4 -15.5L-205.8 -21.6L-195.3 -27.4L-190.9 -33.7L-192.9 -41.0L-200.7 -50.1L-213.4 -61.2L-229.2 -74.5L-246.2 -89.6L-262.4 -106.0L-275.9 -122.9L-285.0 -139.0L-288.5 -153.4L-285.9 -165.1L-277.1 -173.2L-262.9 -177.3L-244.4 -177.5L-223.0 -174.3L-200.7 -168.4L-179.1 -161.2L-159.7 -154.2L-143.7 -148.8L-132.0 -146.6L-124.6 -148.5L-121.4 -155.4L-121.6 -167.4L-124.1 -184.0L-127.7 -204.3L-131.0 -226.9L-132.9 -249.9L-132.4 -271.5L-129.0 -289.7L-122.4 -303.0L-112.9 -310.2L-101.0 -310.8L-87.4 -304.8L-73.1 -293.1L-58.8 -276.9L-45.5 -258.0L-33.5 -238.6L-23.2 -220.7L-14.4 -206.4L-6.9 -197.1L-0.0 -193.9L6.9 -197.1L14.4 -206.4L23.2 -220.7L33.5 -238.6L45.5 -258.0L58.8 -276.9L73.1 -293.1L87.4 -304.8L101.0 -310.8L112.9 -310.2L122.4 -303.0L129.0 -289.7L132.4 -271.5L132.9 -249.9L131.0 -226.9L127.7 -204.3L124.1 -184.0L121.6 -167.4L121.4 -155.4L124.6 -148.5L132.0 -146.6L143.7 -148.8L159.7 -154.2L179.1 -161.2L200.7 -168.4L223.0 -174.3L244.4 -177.5L262.9 -177.3L277.1 -173.2L285.9 -165.1L288.5 -153.4L285.0 -139.0L275.9 -122.9L262.4 -106.0L246.2 -89.6L229.2 -74.5L213.4 -61.2L200.7 -50.1L192.9 -41.0L190.9 -33.7L195.3 -27.4L205.8 -21.6L221.4 -15.5L240.8 -8.4Z\"/><use href=\"#sylr2\" transform=\"rotate(2.86)\"/><use href=\"#sylr2\" transform=\"rotate(5.71)\"/><use href=\"#sylr2\" transform=\"rotate(8.57)\"/><use href=\"#sylr2\" transform=\"rotate(11.43)\"/><use href=\"#sylr2\" transform=\"rotate(14.29)\"/><use href=\"#sylr2\" transform=\"rotate(17.14)\"/><use href=\"#sylr2\" transform=\"rotate(20.00)\"/><use href=\"#sylr2\" transform=\"rotate(22.86)\"/><use href=\"#sylr2\" transform=\"rotate(25.71)\"/><use href=\"#sylr2\" transform=\"rotate(28.57)\"/><use href=\"#sylr2\" transform=\"rotate(31.43)\"/><use href=\"#sylr2\" transform=\"rotate(34.29)\"/><use href=\"#sylr2\" transform=\"rotate(37.14)\"/><path id=\"sylr3\" d=\"M132.0 0.0L141.2 4.9L149.9 10.5L157.5 16.6L163.7 23.0L168.3 29.7L170.9 36.3L171.4 42.7L169.8 48.7L166.1 54.0L160.6 58.4L153.3 61.9L144.7 64.4L135.0 65.9L124.8 66.4L114.3 66.0L104.0 65.0L94.3 63.6L85.4 62.1L77.7 60.7L71.3 59.9L66.4 59.8L62.8 60.7L60.7 62.8L59.8 66.4L59.9 71.3L60.7 77.7L62.1 85.4L63.6 94.3L65.0 104.0L66.0 114.3L66.4 124.8L65.9 135.0L64.4 144.7L61.9 153.3L58.4 160.6L54.0 166.1L48.7 169.8L42.7 171.4L36.3 170.9L29.7 168.3L23.0 163.7L16.6 157.5L10.5 149.9L4.9 141.2L0.0 132.0L-4.3 122.6L-7.9 113.5L-11.0 105.0L-13.7 97.7L-16.2 91.7L-18.6 87.4L-21.1 84.8L-24.1 84.0L-27.6 84.9L-31.9 87.5L-37.0 91.5L-43.0 96.5L-49.9 102.2L-57.6 108.3L-66.0 114.3L-74.9 119.9L-84.0 124.6L-93.1 128.1L-101.8 130.3L-109.8 130.9L-116.9 129.8L-122.7 127.1L-127.1 122.7L-129.8 116.9L-130.9 109.8L-130.3 101.8L-128.1 93.1L-124.6 84.0L-119.9 74.9L-114.3 66.0L-108.3 57.6L-102.2 49.9L-96.5 43.0L-91.5 37.0L-87.5 31.9L-84.9 27.6L-84.0 24.1L-84.8 21.1L-87.4 18.6L-91.7 16.2L-97.7 13.7L-105.0 11.0L-113.5 7.9L-122.6 4.3L-132.0 0.0L-141.2 -4.9L-149.9 -10.5L-157.5 -16.6L-163.7 -23.0L-168.3 -29.7L-170.9 -36.3L-171.4 -42.7L-169.8 -48.7L-166.1 -54.0L-160.6 -58.4L-153.3 -61.9L-144.7 -64.4L-135.0 -65.9L-124.8 -66.4L-114.3 -66.0L-104.0 -65.0L-94.3 -63.6L-85.4 -62.1L-77.7 -60.7L-71.3 -59.9L-66.4 -59.8L-62.8 -60.7L-60.7 -62.8L-59.8 -66.4L-59.9 -71.3L-60.7 -77.7L-62.1 -85.4L-63.6 -94.3L-65.0 -104.0L-66.0 -114.3L-66.4 -124.8L-65.9 -135.0L-64.4 -144.7L-61.9 -153.3L-58.4 -160.6L-54.0 -166.1L-48.7 -169.8L-42.7 -171.4L-36.3 -170.9L-29.7 -168.3L-23.0 -163.7L-16.6 -157.5L-10.5 -149.9L-4.9 -141.2L-0.0 -132.0L4.3 -122.6L7.9 -113.5L11.0 -105.0L13.7 -97.7L16.2 -91.7L18.6 -87.4L21.1 -84.8L24.1 -84.0L27.6 -84.9L31.9 -87.5L37.0 -91.5L43.0 -96.5L49.9 -102.2L57.6 -108.3L66.0 -114.3L74.9 -119.9L84.0 -124.6L93.1 -128.1L101.8 -130.3L109.8 -130.9L116.9 -129.8L122.7 -127.1L127.1 -122.7L129.8 -116.9L130.9 -109.8L130.3 -101.8L128.1 -93.1L124.6 -84.0L119.9 -74.9L114.3 -66.0L108.3 -57.6L102.2 -49.9L96.5 -43.0L91.5 -37.0L87.5 -31.9L84.9 -27.6L84.0 -24.1L84.8 -21.1L87.4 -18.6L91.7 -16.2L97.7 -13.7L105.0 -11.0L113.5 -7.9L122.6 -4.3Z\"/><use href=\"#sylr3\" transform=\"rotate(6.00)\"/><use href=\"#sylr3\" transform=\"rotate(12.00)\"/><use href=\"#sylr3\" transform=\"rotate(18.00)\"/><use href=\"#sylr3\" transform=\"rotate(24.00)\"/><use href=\"#sylr3\" transform=\"rotate(30.00)\"/><use href=\"#sylr3\" transform=\"rotate(36.00)\"/><use href=\"#sylr3\" transform=\"rotate(42.00)\"/><use href=\"#sylr3\" transform=\"rotate(48.00)\"/><use href=\"#sylr3\" transform=\"rotate(54.00)\"/></g></svg>\n<script>document.addEventListener('DOMContentLoaded',function(){var v=document.querySelector('.syl-home .syl-valuation form');if(v){v.action='/business-valuation/#syl-estimate';}});window.addEventListener('load',function(){var q=new URLSearchParams(location.search),n=document.querySelector('.syl-home .syl-notice'),f=document.querySelector('.syl-home-form .syl-lead-form');if(!n||!q.get('syl_notice')){return;}if(f&&!q.get('syl_val')){f.prepend(n);}n.setAttribute('role','status');setTimeout(function(){n.scrollIntoView({block:'center',behavior:'instant'});},50);});</script>",
+						"_title": "Page styles (keep)",
+						"_css_classes": "syl-home-art",
+						"_position": "absolute"
+					},
+					"elements": []
+				},
+				{
+					"id": "750be76",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "64",
+							"row": "64",
+							"isLinked": true,
+							"unit": "px",
+							"size": 64
+						},
+						"flex_gap_mobile": {
+							"column": "40",
+							"row": "40",
+							"isLinked": true,
+							"unit": "px",
+							"size": 40
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"flex_align_items": "center",
+						"flex_gap_tablet": {
+							"column": "32",
+							"row": "32",
+							"isLinked": true,
+							"unit": "px",
+							"size": 32
+						}
+					},
+					"elements": [
+						{
+							"id": "386a85c",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 54,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "22",
+									"row": "22",
+									"isLinked": true,
+									"unit": "px",
+									"size": 22
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"width_tablet": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "ac4d6bb",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Buy, sell, value and run your business, without the hassle.",
+										"header_size": "h1",
+										"title_color": "#ffffff",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 62,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.04,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 46,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 40,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "972dcb9",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>A marketplace for businesses across India. Sellers stay anonymous until a buyer signs an NDA, and you deal with one named advisor from start to finish.</p>",
+										"text_color": "#d5e3f0",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 20,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.55,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "0547fb0",
+									"elType": "container",
+									"isInner": true,
+									"settings": {
+										"content_width": "full",
+										"flex_direction": "row",
+										"flex_wrap": "wrap",
+										"flex_gap": {
+											"column": "14",
+											"row": "14",
+											"isLinked": true,
+											"unit": "px",
+											"size": 14
+										},
+										"padding": {
+											"unit": "px",
+											"top": "8",
+											"right": "0",
+											"bottom": "0",
+											"left": "0",
+											"isLinked": false
+										}
+									},
+									"elements": [
+										{
+											"id": "9029b96",
+											"elType": "widget",
+											"isInner": false,
+											"widgetType": "button",
+											"settings": {
+												"text": "Get a free valuation",
+												"link": {
+													"url": "#valuation",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"background_background": "classic",
+												"background_color": "#f2a541",
+												"button_text_color": "#1c1300",
+												"hover_color": "#1c1300",
+												"button_background_hover_color": "#ffbd66",
+												"border_color": "#f2a541",
+												"button_hover_border_color": "#ffbd66",
+												"border_border": "solid",
+												"border_width": {
+													"unit": "px",
+													"top": "2",
+													"right": "2",
+													"bottom": "2",
+													"left": "2",
+													"isLinked": true
+												},
+												"border_radius": {
+													"unit": "px",
+													"top": "6",
+													"right": "6",
+													"bottom": "6",
+													"left": "6",
+													"isLinked": true
+												},
+												"text_padding": {
+													"unit": "px",
+													"top": "14",
+													"right": "24",
+													"bottom": "14",
+													"left": "24",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_family": "Mukta",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"typography_font_weight": "600",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.2,
+													"sizes": []
+												}
+											},
+											"elements": []
+										},
+										{
+											"id": "950419c",
+											"elType": "widget",
+											"isInner": false,
+											"widgetType": "button",
+											"settings": {
+												"text": "Browse businesses",
+												"link": {
+													"url": "/buy-a-business/",
+													"is_external": "",
+													"nofollow": "",
+													"custom_attributes": ""
+												},
+												"background_background": "classic",
+												"background_color": "rgba(0,0,0,0)",
+												"button_text_color": "#ffffff",
+												"hover_color": "#0b3d6e",
+												"button_background_hover_color": "#ffffff",
+												"border_color": "#8fb0d1",
+												"button_hover_border_color": "#ffffff",
+												"border_border": "solid",
+												"border_width": {
+													"unit": "px",
+													"top": "2",
+													"right": "2",
+													"bottom": "2",
+													"left": "2",
+													"isLinked": true
+												},
+												"border_radius": {
+													"unit": "px",
+													"top": "6",
+													"right": "6",
+													"bottom": "6",
+													"left": "6",
+													"isLinked": true
+												},
+												"text_padding": {
+													"unit": "px",
+													"top": "14",
+													"right": "24",
+													"bottom": "14",
+													"left": "24",
+													"isLinked": false
+												},
+												"typography_typography": "custom",
+												"typography_font_family": "Mukta",
+												"typography_font_size": {
+													"unit": "px",
+													"size": 18,
+													"sizes": []
+												},
+												"typography_font_weight": "600",
+												"typography_line_height": {
+													"unit": "em",
+													"size": 1.2,
+													"sizes": []
+												}
+											},
+											"elements": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "13badac",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 46,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"width_tablet": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "87ea163",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "html",
+									"settings": {
+										"html": "<!-- Example listing. Change the words here; the figures are made up. -->\n<style>\n.syl-sheet{position:relative;max-width:480px;margin:0 auto;padding:0 28px 26px;background:#eaf1f0;color:#1c2430;font-family:Mukta,sans-serif;font-size:17px;line-height:1.4;border-radius:3px;overflow:hidden}\n.syl-sheet__band{display:block;width:calc(100% + 56px);height:28px;margin:0 -28px 18px;background:#dbe8ea}\n.syl-sheet__top{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;color:#4c5868}\n.syl-sheet__title{margin:0 0 14px;font-family:Eczar,serif;font-weight:600;font-size:26px;line-height:1.15;color:#0b3d6e}\n.syl-sheet dl{margin:0}\n.syl-sheet dl>div{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center;min-height:38px;border-top:1px solid #cfdadd}\n.syl-sheet dt{font-weight:400;color:#4c5868}\n.syl-sheet dd{margin:0;font-weight:600}\n.syl-sheet__gate{margin:14px 0 6px;font-weight:600;color:#0b3d6e}\n.syl-sheet__private dd{position:relative}\n.syl-sheet__value{opacity:0;transition:opacity .2s}\n.syl-sheet__bar{position:absolute;left:0;top:50%;max-width:100%;height:20px;margin-top:-10px;background:#072a4d;border-radius:1px;transform-origin:right;transition:transform .35s cubic-bezier(.6,0,.2,1)}\n.syl-sheet__sign{position:relative;height:54px;margin:4px 0 18px;border-bottom:1px solid #0b3d6e}\n.syl-sheet__sign span{position:absolute;left:0;bottom:4px;color:#4c5868}\n.syl-sheet__sign svg{position:absolute;right:8px;bottom:2px;width:210px;height:58px}\n.syl-sheet__sign path{fill:none;stroke:#0b3d6e;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}\n.syl-sheet button.syl-sheet__btn{display:block;width:100%;min-height:48px;padding:12px 18px;border:2px solid #0b3d6e;border-radius:6px;background:#0b3d6e;color:#fff;font:600 18px/1.2 Mukta,sans-serif;cursor:pointer}\n.syl-sheet button.syl-sheet__btn:hover{background:#072a4d;border-color:#072a4d;color:#fff}\n.syl-sheet[data-open=\"true\"] .syl-sheet__sign path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1s ease-in-out}\n.syl-sheet[data-open=\"true\"] .syl-sheet__bar{transform:scaleX(0);transition-delay:calc(.95s + var(--i)*.12s)}\n.syl-sheet[data-open=\"true\"] .syl-sheet__value{opacity:1;transition-delay:calc(1s + var(--i)*.12s)}\n.syl-sheet__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n@media(max-width:480px){.syl-sheet{padding:0 20px 22px}.syl-sheet__band{width:calc(100% + 40px);margin:0 -20px 16px}.syl-sheet dl>div{grid-template-columns:112px 1fr}}\n@media(prefers-reduced-motion:reduce){.syl-sheet *{transition:none!important}}\n</style>\n<div class=\"syl-sheet\" data-open=\"false\">\n<svg class=\"syl-sheet__band\" viewBox=\"0 0 480 28\" preserveAspectRatio=\"none\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"#2c6aa3\" stroke-width=\".8\"><path d=\"M0 14.0L6 20.5L12 24.5L18 24.5L24 20.5L30 14.0L36 7.5L42 3.5L48 3.5L54 7.5L60 14.0L66 20.5L72 24.5L78 24.5L84 20.5L90 14.0L96 7.5L102 3.5L108 3.5L114 7.5L120 14.0L126 20.5L132 24.5L138 24.5L144 20.5L150 14.0L156 7.5L162 3.5L168 3.5L174 7.5L180 14.0L186 20.5L192 24.5L198 24.5L204 20.5L210 14.0L216 7.5L222 3.5L228 3.5L234 7.5L240 14.0L246 20.5L252 24.5L258 24.5L264 20.5L270 14.0L276 7.5L282 3.5L288 3.5L294 7.5L300 14.0L306 20.5L312 24.5L318 24.5L324 20.5L330 14.0L336 7.5L342 3.5L348 3.5L354 7.5L360 14.0L366 20.5L372 24.5L378 24.5L384 20.5L390 14.0L396 7.5L402 3.5L408 3.5L414 7.5L420 14.0L426 20.5L432 24.5L438 24.5L444 20.5L450 14.0L456 7.5L462 3.5L468 3.5L474 7.5L480 14.0\"/><path d=\"M0 23.5L6 24.9L12 22.2L18 16.3L24 9.5L30 4.5L36 3.1L42 5.8L48 11.7L54 18.5L60 23.5L66 24.9L72 22.2L78 16.3L84 9.5L90 4.5L96 3.1L102 5.8L108 11.7L114 18.5L120 23.5L126 24.9L132 22.2L138 16.3L144 9.5L150 4.5L156 3.1L162 5.8L168 11.7L174 18.5L180 23.5L186 24.9L192 22.2L198 16.3L204 9.5L210 4.5L216 3.1L222 5.8L228 11.7L234 18.5L240 23.5L246 24.9L252 22.2L258 16.3L264 9.5L270 4.5L276 3.1L282 5.8L288 11.7L294 18.5L300 23.5L306 24.9L312 22.2L318 16.3L324 9.5L330 4.5L336 3.1L342 5.8L348 11.7L354 18.5L360 23.5L366 24.9L372 22.2L378 16.3L384 9.5L390 4.5L396 3.1L402 5.8L408 11.7L414 18.5L420 23.5L426 24.9L432 22.2L438 16.3L444 9.5L450 4.5L456 3.1L462 5.8L468 11.7L474 18.5L480 23.5\"/><path d=\"M0 23.5L6 18.5L12 11.7L18 5.8L24 3.1L30 4.5L36 9.5L42 16.3L48 22.2L54 24.9L60 23.5L66 18.5L72 11.7L78 5.8L84 3.1L90 4.5L96 9.5L102 16.3L108 22.2L114 24.9L120 23.5L126 18.5L132 11.7L138 5.8L144 3.1L150 4.5L156 9.5L162 16.3L168 22.2L174 24.9L180 23.5L186 18.5L192 11.7L198 5.8L204 3.1L210 4.5L216 9.5L222 16.3L228 22.2L234 24.9L240 23.5L246 18.5L252 11.7L258 5.8L264 3.1L270 4.5L276 9.5L282 16.3L288 22.2L294 24.9L300 23.5L306 18.5L312 11.7L318 5.8L324 3.1L330 4.5L336 9.5L342 16.3L348 22.2L354 24.9L360 23.5L366 18.5L372 11.7L378 5.8L384 3.1L390 4.5L396 9.5L402 16.3L408 22.2L414 24.9L420 23.5L426 18.5L432 11.7L438 5.8L444 3.1L450 4.5L456 9.5L462 16.3L468 22.2L474 24.9L480 23.5\"/><path d=\"M0 14.0L6 7.5L12 3.5L18 3.5L24 7.5L30 14.0L36 20.5L42 24.5L48 24.5L54 20.5L60 14.0L66 7.5L72 3.5L78 3.5L84 7.5L90 14.0L96 20.5L102 24.5L108 24.5L114 20.5L120 14.0L126 7.5L132 3.5L138 3.5L144 7.5L150 14.0L156 20.5L162 24.5L168 24.5L174 20.5L180 14.0L186 7.5L192 3.5L198 3.5L204 7.5L210 14.0L216 20.5L222 24.5L228 24.5L234 20.5L240 14.0L246 7.5L252 3.5L258 3.5L264 7.5L270 14.0L276 20.5L282 24.5L288 24.5L294 20.5L300 14.0L306 7.5L312 3.5L318 3.5L324 7.5L330 14.0L336 20.5L342 24.5L348 24.5L354 20.5L360 14.0L366 7.5L372 3.5L378 3.5L384 7.5L390 14.0L396 20.5L402 24.5L408 24.5L414 20.5L420 14.0L426 7.5L432 3.5L438 3.5L444 7.5L450 14.0L456 20.5L462 24.5L468 24.5L474 20.5L480 14.0\"/><path d=\"M0 4.5L6 3.1L12 5.8L18 11.7L24 18.5L30 23.5L36 24.9L42 22.2L48 16.3L54 9.5L60 4.5L66 3.1L72 5.8L78 11.7L84 18.5L90 23.5L96 24.9L102 22.2L108 16.3L114 9.5L120 4.5L126 3.1L132 5.8L138 11.7L144 18.5L150 23.5L156 24.9L162 22.2L168 16.3L174 9.5L180 4.5L186 3.1L192 5.8L198 11.7L204 18.5L210 23.5L216 24.9L222 22.2L228 16.3L234 9.5L240 4.5L246 3.1L252 5.8L258 11.7L264 18.5L270 23.5L276 24.9L282 22.2L288 16.3L294 9.5L300 4.5L306 3.1L312 5.8L318 11.7L324 18.5L330 23.5L336 24.9L342 22.2L348 16.3L354 9.5L360 4.5L366 3.1L372 5.8L378 11.7L384 18.5L390 23.5L396 24.9L402 22.2L408 16.3L414 9.5L420 4.5L426 3.1L432 5.8L438 11.7L444 18.5L450 23.5L456 24.9L462 22.2L468 16.3L474 9.5L480 4.5\"/><path d=\"M0 4.5L6 9.5L12 16.3L18 22.2L24 24.9L30 23.5L36 18.5L42 11.7L48 5.8L54 3.1L60 4.5L66 9.5L72 16.3L78 22.2L84 24.9L90 23.5L96 18.5L102 11.7L108 5.8L114 3.1L120 4.5L126 9.5L132 16.3L138 22.2L144 24.9L150 23.5L156 18.5L162 11.7L168 5.8L174 3.1L180 4.5L186 9.5L192 16.3L198 22.2L204 24.9L210 23.5L216 18.5L222 11.7L228 5.8L234 3.1L240 4.5L246 9.5L252 16.3L258 22.2L264 24.9L270 23.5L276 18.5L282 11.7L288 5.8L294 3.1L300 4.5L306 9.5L312 16.3L318 22.2L324 24.9L330 23.5L336 18.5L342 11.7L348 5.8L354 3.1L360 4.5L366 9.5L372 16.3L378 22.2L384 24.9L390 23.5L396 18.5L402 11.7L408 5.8L414 3.1L420 4.5L426 9.5L432 16.3L438 22.2L444 24.9L450 23.5L456 18.5L462 11.7L468 5.8L474 3.1L480 4.5\"/></g></svg>\n<p class=\"syl-sheet__top\"><span>Example listing</span><span class=\"syl-sheet__state\" aria-live=\"polite\">Before the NDA</span></p>\n<p class=\"syl-sheet__title\">Auto-parts maker for sale</p>\n<dl>\n<div><dt>City</dt><dd>Pune</dd></div>\n<div><dt>Yearly revenue</dt><dd>₹5 to 10 crore</dd></div>\n<div><dt>Asking price</dt><dd>₹4.2 crore</dd></div>\n</dl>\n<p class=\"syl-sheet__gate\">Hidden until the buyer signs an NDA</p>\n<dl class=\"syl-sheet__private\">\n<div style=\"--i:0\"><dt>Business name</dt><dd><span class=\"syl-sheet__sr\">Hidden</span><span class=\"syl-sheet__value\" aria-hidden=\"true\">Full legal name</span><span class=\"syl-sheet__bar\" style=\"width:170px\"></span></dd></div>\n<div style=\"--i:1\"><dt>Owner</dt><dd><span class=\"syl-sheet__sr\">Hidden</span><span class=\"syl-sheet__value\" aria-hidden=\"true\">Name and contact</span><span class=\"syl-sheet__bar\" style=\"width:128px\"></span></dd></div>\n<div style=\"--i:2\"><dt>Address</dt><dd><span class=\"syl-sheet__sr\">Hidden</span><span class=\"syl-sheet__value\" aria-hidden=\"true\">Factory and office</span><span class=\"syl-sheet__bar\" style=\"width:196px\"></span></dd></div>\n<div style=\"--i:3\"><dt>Accounts</dt><dd><span class=\"syl-sheet__sr\">Hidden</span><span class=\"syl-sheet__value\" aria-hidden=\"true\">View-only documents</span><span class=\"syl-sheet__bar\" style=\"width:150px\"></span></dd></div>\n</dl>\n<div class=\"syl-sheet__sign\"><span>Buyer signs here</span><svg viewBox=\"0 0 210 58\" aria-hidden=\"true\" focusable=\"false\"><path pathLength=\"1\" d=\"M14 44C22 20 34 6 40 10s-6 26-14 34c10-12 24-18 28-14s-4 14 2 14 12-18 18-18-6 18 2 18 12-22 20-30 12-2 4 12-14 20-4 18 16-16 24-16-8 16 0 16 12-14 20-14-2 14 6 13 20-14 42-20\"/></svg></div>\n<button type=\"button\" class=\"syl-sheet__btn\" aria-pressed=\"false\">Show what the NDA opens</button>\n</div>\n<script>\n(function(){document.querySelectorAll('.syl-sheet').forEach(function(s){var b=s.querySelector('.syl-sheet__btn');if(!b||b.dataset.ready){return;}b.dataset.ready='1';b.addEventListener('click',function(){var o=s.dataset.open!=='true';s.dataset.open=o;b.setAttribute('aria-pressed',o);b.textContent=o?'Hide the private details':'Show what the NDA opens';s.querySelector('.syl-sheet__state').textContent=o?'After the NDA':'Before the NDA';s.querySelector('.syl-sheet__gate').textContent=o?'Open to the buyer who signed':'Hidden until the buyer signs an NDA';s.querySelectorAll('.syl-sheet__value').forEach(function(v){v.setAttribute('aria-hidden',!o);});s.querySelectorAll('.syl-sheet__private .syl-sheet__sr').forEach(function(v){v.hidden=o;});});});})();\n</script>",
+										"_title": "Example listing (NDA demo)"
+									},
+									"elements": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "b0a5ba3",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Three paths",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#ffffff",
+				"css_classes": "syl-home"
+			},
+			"elements": [
+				{
+					"id": "85929cd",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "56",
+							"row": "56",
+							"isLinked": true,
+							"unit": "px",
+							"size": 56
+						},
+						"flex_gap_mobile": {
+							"column": "56",
+							"row": "56",
+							"isLinked": true,
+							"unit": "px",
+							"size": 56
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"flex_align_items": "stretch",
+						"flex_gap_tablet": {
+							"column": "28",
+							"row": "28",
+							"isLinked": true,
+							"unit": "px",
+							"size": 28
+						}
+					},
+					"elements": [
+						{
+							"id": "ff6e541",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 33.33,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "18",
+									"row": "18",
+									"isLinked": true,
+									"unit": "px",
+									"size": 18
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"flex_justify_content": "flex-start",
+								"width_tablet": {
+									"unit": "%",
+									"size": 33.33,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "2935e7a",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Sell a business",
+										"header_size": "h2",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 32,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "98c7894",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Find a buyer without telling staff, customers or rivals that you are selling.</p>",
+										"text_color": "#4c5868",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "2e061a8",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<ul><li>Your name stays private until a buyer signs an NDA</li><li>Our team checks every listing before it goes live</li><li>You see the fee before you pay</li></ul>",
+										"text_color": "#1c2430",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										},
+										"_css_classes": "syl-home-list"
+									},
+									"elements": []
+								},
+								{
+									"id": "374d4d5",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "button",
+									"settings": {
+										"text": "List my business",
+										"link": {
+											"url": "/sell-your-business/",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										},
+										"background_background": "classic",
+										"background_color": "rgba(0,0,0,0)",
+										"button_text_color": "#0b3d6e",
+										"hover_color": "#ffffff",
+										"button_background_hover_color": "#0b3d6e",
+										"border_color": "#0b3d6e",
+										"button_hover_border_color": "#0b3d6e",
+										"border_border": "solid",
+										"border_width": {
+											"unit": "px",
+											"top": "2",
+											"right": "2",
+											"bottom": "2",
+											"left": "2",
+											"isLinked": true
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "6",
+											"right": "6",
+											"bottom": "6",
+											"left": "6",
+											"isLinked": true
+										},
+										"text_padding": {
+											"unit": "px",
+											"top": "14",
+											"right": "24",
+											"bottom": "14",
+											"left": "24",
+											"isLinked": false
+										},
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.2,
+											"sizes": []
+										},
+										"_css_classes": "syl-home-push"
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "691af11",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 33.33,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "18",
+									"row": "18",
+									"isLinked": true,
+									"unit": "px",
+									"size": 18
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"flex_justify_content": "flex-start",
+								"width_tablet": {
+									"unit": "%",
+									"size": 33.33,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "53e038a",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Buy a business",
+										"header_size": "h2",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 32,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "5fc0f77",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Look through running businesses and part stakes, by industry, city and budget.</p>",
+										"text_color": "#4c5868",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "2335850",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<ul><li>Revenue, profit and price shown in ranges</li><li>Save a search and get an email when a match is listed</li><li>Full details once you sign the NDA</li></ul>",
+										"text_color": "#1c2430",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										},
+										"_css_classes": "syl-home-list"
+									},
+									"elements": []
+								},
+								{
+									"id": "16b25ed",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "button",
+									"settings": {
+										"text": "Browse businesses",
+										"link": {
+											"url": "/buy-a-business/",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										},
+										"background_background": "classic",
+										"background_color": "rgba(0,0,0,0)",
+										"button_text_color": "#0b3d6e",
+										"hover_color": "#ffffff",
+										"button_background_hover_color": "#0b3d6e",
+										"border_color": "#0b3d6e",
+										"button_hover_border_color": "#0b3d6e",
+										"border_border": "solid",
+										"border_width": {
+											"unit": "px",
+											"top": "2",
+											"right": "2",
+											"bottom": "2",
+											"left": "2",
+											"isLinked": true
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "6",
+											"right": "6",
+											"bottom": "6",
+											"left": "6",
+											"isLinked": true
+										},
+										"text_padding": {
+											"unit": "px",
+											"top": "14",
+											"right": "24",
+											"bottom": "14",
+											"left": "24",
+											"isLinked": false
+										},
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.2,
+											"sizes": []
+										},
+										"_css_classes": "syl-home-push"
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "d2fd587",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 33.33,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "18",
+									"row": "18",
+									"isLinked": true,
+									"unit": "px",
+									"size": 18
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"flex_justify_content": "flex-start",
+								"width_tablet": {
+									"unit": "%",
+									"size": 33.33,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "6eb180b",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Start or run a company",
+										"header_size": "h2",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 32,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "6c3a915",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Register a company and keep its filings on time, with an advisor to ask.</p>",
+										"text_color": "#4c5868",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "8909ab5",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<ul><li>Pvt Ltd, LLP and OPC registration</li><li>Annual MCA filings, GST, TDS and income tax</li><li>Help after you buy or sell a business</li></ul>",
+										"text_color": "#1c2430",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										},
+										"_css_classes": "syl-home-list"
+									},
+									"elements": []
+								},
+								{
+									"id": "0c296ad",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "button",
+									"settings": {
+										"text": "Tell us what you need",
+										"link": {
+											"url": "/sign-up/?role=syl_founder",
+											"is_external": "",
+											"nofollow": "",
+											"custom_attributes": ""
+										},
+										"background_background": "classic",
+										"background_color": "rgba(0,0,0,0)",
+										"button_text_color": "#0b3d6e",
+										"hover_color": "#ffffff",
+										"button_background_hover_color": "#0b3d6e",
+										"border_color": "#0b3d6e",
+										"button_hover_border_color": "#0b3d6e",
+										"border_border": "solid",
+										"border_width": {
+											"unit": "px",
+											"top": "2",
+											"right": "2",
+											"bottom": "2",
+											"left": "2",
+											"isLinked": true
+										},
+										"border_radius": {
+											"unit": "px",
+											"top": "6",
+											"right": "6",
+											"bottom": "6",
+											"left": "6",
+											"isLinked": true
+										},
+										"text_padding": {
+											"unit": "px",
+											"top": "14",
+											"right": "24",
+											"bottom": "14",
+											"left": "24",
+											"isLinked": false
+										},
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.2,
+											"sizes": []
+										},
+										"_css_classes": "syl-home-push"
+									},
+									"elements": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "dec1271",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Businesses for sale",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#eaf1f0",
+				"css_classes": "syl-home"
+			},
+			"elements": [
+				{
+					"id": "187e7f5",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "48",
+							"row": "48",
+							"isLinked": true,
+							"unit": "px",
+							"size": 48
+						},
+						"flex_gap_mobile": {
+							"column": "16",
+							"row": "16",
+							"isLinked": true,
+							"unit": "px",
+							"size": 16
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"flex_justify_content": "space-between",
+						"flex_align_items": "center",
+						"flex_align_items_mobile": "flex-start"
+					},
+					"elements": [
+						{
+							"id": "d3db3dd",
+							"elType": "widget",
+							"isInner": false,
+							"widgetType": "heading",
+							"settings": {
+								"title": "Businesses for sale now",
+								"header_size": "h2",
+								"title_color": "#0b3d6e",
+								"typography_typography": "custom",
+								"typography_font_family": "Eczar",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 42,
+									"sizes": []
+								},
+								"typography_font_weight": "600",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.12,
+									"sizes": []
+								},
+								"typography_font_size_tablet": {
+									"unit": "px",
+									"size": 36,
+									"sizes": []
+								},
+								"typography_font_size_mobile": {
+									"unit": "px",
+									"size": 30,
+									"sizes": []
+								},
+								"typography_letter_spacing": {
+									"unit": "em",
+									"size": -0.01,
+									"sizes": []
+								}
+							},
+							"elements": []
+						},
+						{
+							"id": "689327e",
+							"elType": "widget",
+							"isInner": false,
+							"widgetType": "button",
+							"settings": {
+								"text": "See all businesses",
+								"link": {
+									"url": "/buy-a-business/",
+									"is_external": "",
+									"nofollow": "",
+									"custom_attributes": ""
+								},
+								"background_background": "classic",
+								"background_color": "rgba(0,0,0,0)",
+								"button_text_color": "#0b3d6e",
+								"hover_color": "#ffffff",
+								"button_background_hover_color": "#0b3d6e",
+								"border_color": "#0b3d6e",
+								"button_hover_border_color": "#0b3d6e",
+								"border_border": "solid",
+								"border_width": {
+									"unit": "px",
+									"top": "2",
+									"right": "2",
+									"bottom": "2",
+									"left": "2",
+									"isLinked": true
+								},
+								"border_radius": {
+									"unit": "px",
+									"top": "6",
+									"right": "6",
+									"bottom": "6",
+									"left": "6",
+									"isLinked": true
+								},
+								"text_padding": {
+									"unit": "px",
+									"top": "14",
+									"right": "24",
+									"bottom": "14",
+									"left": "24",
+									"isLinked": false
+								},
+								"typography_typography": "custom",
+								"typography_font_family": "Mukta",
+								"typography_font_size": {
+									"unit": "px",
+									"size": 18,
+									"sizes": []
+								},
+								"typography_font_weight": "600",
+								"typography_line_height": {
+									"unit": "em",
+									"size": 1.2,
+									"sizes": []
+								}
+							},
+							"elements": []
+						}
+					]
+				},
+				{
+					"id": "a2b9917",
+					"elType": "widget",
+					"isInner": false,
+					"widgetType": "shortcode",
+					"settings": {
+						"shortcode": "[syl_search_bar]"
+					},
+					"elements": []
+				},
+				{
+					"id": "9267355",
+					"elType": "widget",
+					"isInner": false,
+					"widgetType": "shortcode",
+					"settings": {
+						"shortcode": "[syl_listing_grid count=\"3\"]"
+					},
+					"elements": []
+				}
+			]
+		},
+		{
+			"id": "2bee4f7",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "How a sale works",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#ffffff",
+				"css_classes": "syl-home"
+			},
+			"elements": [
+				{
+					"id": "f4b222a",
+					"elType": "widget",
+					"isInner": false,
+					"widgetType": "heading",
+					"settings": {
+						"title": "How a sale works",
+						"header_size": "h2",
+						"title_color": "#0b3d6e",
+						"typography_typography": "custom",
+						"typography_font_family": "Eczar",
+						"typography_font_size": {
+							"unit": "px",
+							"size": 42,
+							"sizes": []
+						},
+						"typography_font_weight": "600",
+						"typography_line_height": {
+							"unit": "em",
+							"size": 1.12,
+							"sizes": []
+						},
+						"typography_font_size_tablet": {
+							"unit": "px",
+							"size": 36,
+							"sizes": []
+						},
+						"typography_font_size_mobile": {
+							"unit": "px",
+							"size": 30,
+							"sizes": []
+						},
+						"typography_letter_spacing": {
+							"unit": "em",
+							"size": -0.01,
+							"sizes": []
+						}
+					},
+					"elements": []
+				},
+				{
+					"id": "d86ef76",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "0",
+							"row": "0",
+							"isLinked": true,
+							"unit": "px",
+							"size": 0
+						},
+						"flex_gap_mobile": {
+							"column": "0",
+							"row": "0",
+							"isLinked": true,
+							"unit": "px",
+							"size": 0
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"flex_align_items": "stretch"
+					},
+					"elements": [
+						{
+							"id": "ba76d6a",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "20",
+									"row": "20",
+									"isLinked": true,
+									"unit": "px",
+									"size": 20
+								},
+								"padding": {
+									"unit": "px",
+									"top": "32",
+									"right": "32",
+									"bottom": "36",
+									"left": "0",
+									"isLinked": false
+								},
+								"padding_mobile": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "32",
+									"left": "0",
+									"isLinked": false
+								}
+							},
+							"elements": [
+								{
+									"id": "3226595",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Before the NDA, anyone can see the listing</p>",
+										"text_color": "#1c2430",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.4,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "5d1f557",
+									"elType": "container",
+									"isInner": true,
+									"settings": {
+										"content_width": "full",
+										"flex_direction": "row",
+										"flex_direction_mobile": "column",
+										"flex_gap": {
+											"column": "32",
+											"row": "32",
+											"isLinked": true,
+											"unit": "px",
+											"size": 32
+										},
+										"flex_gap_mobile": {
+											"column": "24",
+											"row": "24",
+											"isLinked": true,
+											"unit": "px",
+											"size": 24
+										},
+										"padding": {
+											"unit": "px",
+											"top": "0",
+											"right": "0",
+											"bottom": "0",
+											"left": "0",
+											"isLinked": true
+										},
+										"flex_direction_tablet": "column",
+										"flex_gap_tablet": {
+											"column": "24",
+											"row": "24",
+											"isLinked": true,
+											"unit": "px",
+											"size": 24
+										}
+									},
+									"elements": [
+										{
+											"id": "38a00d8",
+											"elType": "container",
+											"isInner": true,
+											"settings": {
+												"content_width": "full",
+												"width": {
+													"unit": "%",
+													"size": 50,
+													"sizes": []
+												},
+												"width_mobile": {
+													"unit": "%",
+													"size": 100,
+													"sizes": []
+												},
+												"flex_direction": "column",
+												"flex_gap": {
+													"column": "8",
+													"row": "8",
+													"isLinked": true,
+													"unit": "px",
+													"size": 8
+												},
+												"padding": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": true
+												},
+												"width_tablet": {
+													"unit": "%",
+													"size": 100,
+													"sizes": []
+												}
+											},
+											"elements": [
+												{
+													"id": "d81b42f",
+													"elType": "widget",
+													"isInner": false,
+													"widgetType": "heading",
+													"settings": {
+														"title": "1. The owner lists",
+														"header_size": "h3",
+														"title_color": "#0b3d6e",
+														"typography_typography": "custom",
+														"typography_font_family": "Eczar",
+														"typography_font_size": {
+															"unit": "px",
+															"size": 26,
+															"sizes": []
+														},
+														"typography_font_weight": "600",
+														"typography_line_height": {
+															"unit": "em",
+															"size": 1.12,
+															"sizes": []
+														},
+														"typography_font_size_tablet": {
+															"unit": "px",
+															"size": 24,
+															"sizes": []
+														},
+														"typography_font_size_mobile": {
+															"unit": "px",
+															"size": 24,
+															"sizes": []
+														},
+														"typography_letter_spacing": {
+															"unit": "em",
+															"size": -0.01,
+															"sizes": []
+														}
+													},
+													"elements": []
+												},
+												{
+													"id": "177d5c4",
+													"elType": "widget",
+													"isInner": false,
+													"widgetType": "text-editor",
+													"settings": {
+														"editor": "<p>The listing shows the industry, city and figures in ranges. No name, no address.</p>",
+														"text_color": "#4c5868",
+														"typography_typography": "custom",
+														"typography_font_family": "Mukta",
+														"typography_font_size": {
+															"unit": "px",
+															"size": 18,
+															"sizes": []
+														},
+														"typography_font_weight": "400",
+														"typography_line_height": {
+															"unit": "em",
+															"size": 1.6,
+															"sizes": []
+														}
+													},
+													"elements": []
+												}
+											]
+										},
+										{
+											"id": "4226ec0",
+											"elType": "container",
+											"isInner": true,
+											"settings": {
+												"content_width": "full",
+												"width": {
+													"unit": "%",
+													"size": 50,
+													"sizes": []
+												},
+												"width_mobile": {
+													"unit": "%",
+													"size": 100,
+													"sizes": []
+												},
+												"flex_direction": "column",
+												"flex_gap": {
+													"column": "8",
+													"row": "8",
+													"isLinked": true,
+													"unit": "px",
+													"size": 8
+												},
+												"padding": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": true
+												},
+												"width_tablet": {
+													"unit": "%",
+													"size": 100,
+													"sizes": []
+												}
+											},
+											"elements": [
+												{
+													"id": "96bfe8d",
+													"elType": "widget",
+													"isInner": false,
+													"widgetType": "heading",
+													"settings": {
+														"title": "2. We check it",
+														"header_size": "h3",
+														"title_color": "#0b3d6e",
+														"typography_typography": "custom",
+														"typography_font_family": "Eczar",
+														"typography_font_size": {
+															"unit": "px",
+															"size": 26,
+															"sizes": []
+														},
+														"typography_font_weight": "600",
+														"typography_line_height": {
+															"unit": "em",
+															"size": 1.12,
+															"sizes": []
+														},
+														"typography_font_size_tablet": {
+															"unit": "px",
+															"size": 24,
+															"sizes": []
+														},
+														"typography_font_size_mobile": {
+															"unit": "px",
+															"size": 24,
+															"sizes": []
+														},
+														"typography_letter_spacing": {
+															"unit": "em",
+															"size": -0.01,
+															"sizes": []
+														}
+													},
+													"elements": []
+												},
+												{
+													"id": "75597e1",
+													"elType": "widget",
+													"isInner": false,
+													"widgetType": "text-editor",
+													"settings": {
+														"editor": "<p>The owner confirms the business is theirs. Our team reviews it, then it goes live.</p>",
+														"text_color": "#4c5868",
+														"typography_typography": "custom",
+														"typography_font_family": "Mukta",
+														"typography_font_size": {
+															"unit": "px",
+															"size": 18,
+															"sizes": []
+														},
+														"typography_font_weight": "400",
+														"typography_line_height": {
+															"unit": "em",
+															"size": 1.6,
+															"sizes": []
+														}
+													},
+													"elements": []
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "5f8ee71",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "20",
+									"row": "20",
+									"isLinked": true,
+									"unit": "px",
+									"size": 20
+								},
+								"padding": {
+									"unit": "px",
+									"top": "32",
+									"right": "32",
+									"bottom": "36",
+									"left": "32",
+									"isLinked": false
+								},
+								"padding_mobile": {
+									"unit": "px",
+									"top": "28",
+									"right": "20",
+									"bottom": "32",
+									"left": "20",
+									"isLinked": false
+								},
+								"background_background": "classic",
+								"background_color": "#eaf1f0",
+								"border_border": "solid",
+								"border_width": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "5",
+									"isLinked": false
+								},
+								"border_width_mobile": {
+									"unit": "px",
+									"top": "5",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": false
+								},
+								"border_color": "#f2a541"
+							},
+							"elements": [
+								{
+									"id": "aeb685e",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>After the NDA, only the approved buyer can</p>",
+										"text_color": "#1c2430",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.4,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "bf56dd8",
+									"elType": "container",
+									"isInner": true,
+									"settings": {
+										"content_width": "full",
+										"flex_direction": "row",
+										"flex_direction_mobile": "column",
+										"flex_gap": {
+											"column": "32",
+											"row": "32",
+											"isLinked": true,
+											"unit": "px",
+											"size": 32
+										},
+										"flex_gap_mobile": {
+											"column": "24",
+											"row": "24",
+											"isLinked": true,
+											"unit": "px",
+											"size": 24
+										},
+										"padding": {
+											"unit": "px",
+											"top": "0",
+											"right": "0",
+											"bottom": "0",
+											"left": "0",
+											"isLinked": true
+										},
+										"flex_direction_tablet": "column",
+										"flex_gap_tablet": {
+											"column": "24",
+											"row": "24",
+											"isLinked": true,
+											"unit": "px",
+											"size": 24
+										}
+									},
+									"elements": [
+										{
+											"id": "7ddf446",
+											"elType": "container",
+											"isInner": true,
+											"settings": {
+												"content_width": "full",
+												"width": {
+													"unit": "%",
+													"size": 50,
+													"sizes": []
+												},
+												"width_mobile": {
+													"unit": "%",
+													"size": 100,
+													"sizes": []
+												},
+												"flex_direction": "column",
+												"flex_gap": {
+													"column": "8",
+													"row": "8",
+													"isLinked": true,
+													"unit": "px",
+													"size": 8
+												},
+												"padding": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": true
+												},
+												"width_tablet": {
+													"unit": "%",
+													"size": 100,
+													"sizes": []
+												}
+											},
+											"elements": [
+												{
+													"id": "6d2640f",
+													"elType": "widget",
+													"isInner": false,
+													"widgetType": "heading",
+													"settings": {
+														"title": "3. The buyer signs",
+														"header_size": "h3",
+														"title_color": "#0b3d6e",
+														"typography_typography": "custom",
+														"typography_font_family": "Eczar",
+														"typography_font_size": {
+															"unit": "px",
+															"size": 26,
+															"sizes": []
+														},
+														"typography_font_weight": "600",
+														"typography_line_height": {
+															"unit": "em",
+															"size": 1.12,
+															"sizes": []
+														},
+														"typography_font_size_tablet": {
+															"unit": "px",
+															"size": 24,
+															"sizes": []
+														},
+														"typography_font_size_mobile": {
+															"unit": "px",
+															"size": 24,
+															"sizes": []
+														},
+														"typography_letter_spacing": {
+															"unit": "em",
+															"size": -0.01,
+															"sizes": []
+														}
+													},
+													"elements": []
+												},
+												{
+													"id": "682c8d2",
+													"elType": "widget",
+													"isInner": false,
+													"widgetType": "text-editor",
+													"settings": {
+														"editor": "<p>The request is approved, the buyer signs online, and the private details open.</p>",
+														"text_color": "#4c5868",
+														"typography_typography": "custom",
+														"typography_font_family": "Mukta",
+														"typography_font_size": {
+															"unit": "px",
+															"size": 18,
+															"sizes": []
+														},
+														"typography_font_weight": "400",
+														"typography_line_height": {
+															"unit": "em",
+															"size": 1.6,
+															"sizes": []
+														}
+													},
+													"elements": []
+												}
+											]
+										},
+										{
+											"id": "2be2425",
+											"elType": "container",
+											"isInner": true,
+											"settings": {
+												"content_width": "full",
+												"width": {
+													"unit": "%",
+													"size": 50,
+													"sizes": []
+												},
+												"width_mobile": {
+													"unit": "%",
+													"size": 100,
+													"sizes": []
+												},
+												"flex_direction": "column",
+												"flex_gap": {
+													"column": "8",
+													"row": "8",
+													"isLinked": true,
+													"unit": "px",
+													"size": 8
+												},
+												"padding": {
+													"unit": "px",
+													"top": "0",
+													"right": "0",
+													"bottom": "0",
+													"left": "0",
+													"isLinked": true
+												},
+												"width_tablet": {
+													"unit": "%",
+													"size": 100,
+													"sizes": []
+												}
+											},
+											"elements": [
+												{
+													"id": "904cc91",
+													"elType": "widget",
+													"isInner": false,
+													"widgetType": "heading",
+													"settings": {
+														"title": "4. You both agree",
+														"header_size": "h3",
+														"title_color": "#0b3d6e",
+														"typography_typography": "custom",
+														"typography_font_family": "Eczar",
+														"typography_font_size": {
+															"unit": "px",
+															"size": 26,
+															"sizes": []
+														},
+														"typography_font_weight": "600",
+														"typography_line_height": {
+															"unit": "em",
+															"size": 1.12,
+															"sizes": []
+														},
+														"typography_font_size_tablet": {
+															"unit": "px",
+															"size": 24,
+															"sizes": []
+														},
+														"typography_font_size_mobile": {
+															"unit": "px",
+															"size": 24,
+															"sizes": []
+														},
+														"typography_letter_spacing": {
+															"unit": "em",
+															"size": -0.01,
+															"sizes": []
+														}
+													},
+													"elements": []
+												},
+												{
+													"id": "e716646",
+													"elType": "widget",
+													"isInner": false,
+													"widgetType": "text-editor",
+													"settings": {
+														"editor": "<p>Share view-only documents and trade offers in a private deal room. The buyer pays the seller directly.</p>",
+														"text_color": "#4c5868",
+														"typography_typography": "custom",
+														"typography_font_family": "Mukta",
+														"typography_font_size": {
+															"unit": "px",
+															"size": 18,
+															"sizes": []
+														},
+														"typography_font_weight": "400",
+														"typography_line_height": {
+															"unit": "em",
+															"size": 1.6,
+															"sizes": []
+														}
+													},
+													"elements": []
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "9e87b1e",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Free valuation",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#eaf1f0",
+				"css_classes": "syl-home",
+				"_element_id": "valuation"
+			},
+			"elements": [
+				{
+					"id": "c7890bf",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "64",
+							"row": "64",
+							"isLinked": true,
+							"unit": "px",
+							"size": 64
+						},
+						"flex_gap_mobile": {
+							"column": "32",
+							"row": "32",
+							"isLinked": true,
+							"unit": "px",
+							"size": 32
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"flex_gap_tablet": {
+							"column": "32",
+							"row": "32",
+							"isLinked": true,
+							"unit": "px",
+							"size": 32
+						}
+					},
+					"elements": [
+						{
+							"id": "1947406",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 42,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"width_tablet": {
+									"unit": "%",
+									"size": 40,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "860fd3b",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "What is your business worth?",
+										"header_size": "h2",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 42,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 36,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 30,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "04fc9ea",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Enter last year’s figures and see a price range straight away. It is free and you don’t need an account.</p>",
+										"text_color": "#4c5868",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "154e4c2",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>The range is indicative only. If you need more than a range, you can order a full valuation report with your result.</p>",
+										"text_color": "#4c5868",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										}
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "982c17e",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 58,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"width_tablet": {
+									"unit": "%",
+									"size": 60,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "f0b2092",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "shortcode",
+									"settings": {
+										"shortcode": "[syl_valuation_estimator]"
+									},
+									"elements": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "0c3e2ba",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Browse by industry and city",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#ffffff",
+				"css_classes": "syl-home"
+			},
+			"elements": [
+				{
+					"id": "9e1777b",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "64",
+							"row": "64",
+							"isLinked": true,
+							"unit": "px",
+							"size": 64
+						},
+						"flex_gap_mobile": {
+							"column": "48",
+							"row": "48",
+							"isLinked": true,
+							"unit": "px",
+							"size": 48
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"flex_gap_tablet": {
+							"column": "32",
+							"row": "32",
+							"isLinked": true,
+							"unit": "px",
+							"size": 32
+						}
+					},
+					"elements": [
+						{
+							"id": "22f160e",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"width_tablet": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "75f0557",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Browse by industry",
+										"header_size": "h2",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 32,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "d753559",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "shortcode",
+									"settings": {
+										"shortcode": "[syl_industries count=\"10\"]"
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "95ecc3d",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"width_tablet": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "b8502c4",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Browse by city",
+										"header_size": "h2",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 32,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 28,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "68ec372",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "shortcode",
+									"settings": {
+										"shortcode": "[syl_cities count=\"10\"]"
+									},
+									"elements": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "932ceff",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Our numbers (hidden: show when real)",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#eaf1f0",
+				"css_classes": "syl-home",
+				"hide_desktop": "hidden-desktop",
+				"hide_tablet": "hidden-tablet",
+				"hide_mobile": "hidden-mobile"
+			},
+			"elements": [
+				{
+					"id": "0a508cb",
+					"elType": "widget",
+					"isInner": false,
+					"widgetType": "heading",
+					"settings": {
+						"title": "Settle Y Lyf in numbers",
+						"header_size": "h2",
+						"title_color": "#0b3d6e",
+						"typography_typography": "custom",
+						"typography_font_family": "Eczar",
+						"typography_font_size": {
+							"unit": "px",
+							"size": 42,
+							"sizes": []
+						},
+						"typography_font_weight": "600",
+						"typography_line_height": {
+							"unit": "em",
+							"size": 1.12,
+							"sizes": []
+						},
+						"typography_font_size_tablet": {
+							"unit": "px",
+							"size": 36,
+							"sizes": []
+						},
+						"typography_font_size_mobile": {
+							"unit": "px",
+							"size": 30,
+							"sizes": []
+						},
+						"typography_letter_spacing": {
+							"unit": "em",
+							"size": -0.01,
+							"sizes": []
+						}
+					},
+					"elements": []
+				},
+				{
+					"id": "eec21f5",
+					"elType": "widget",
+					"isInner": false,
+					"widgetType": "shortcode",
+					"settings": {
+						"shortcode": "[syl_stats]"
+					},
+					"elements": []
+				}
+			]
+		},
+		{
+			"id": "d1e46c6",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Testimonials (hidden: add real quotes)",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#ffffff",
+				"css_classes": "syl-home",
+				"hide_desktop": "hidden-desktop",
+				"hide_tablet": "hidden-tablet",
+				"hide_mobile": "hidden-mobile"
+			},
+			"elements": [
+				{
+					"id": "54f728c",
+					"elType": "widget",
+					"isInner": false,
+					"widgetType": "heading",
+					"settings": {
+						"title": "What our clients say",
+						"header_size": "h2",
+						"title_color": "#0b3d6e",
+						"typography_typography": "custom",
+						"typography_font_family": "Eczar",
+						"typography_font_size": {
+							"unit": "px",
+							"size": 42,
+							"sizes": []
+						},
+						"typography_font_weight": "600",
+						"typography_line_height": {
+							"unit": "em",
+							"size": 1.12,
+							"sizes": []
+						},
+						"typography_font_size_tablet": {
+							"unit": "px",
+							"size": 36,
+							"sizes": []
+						},
+						"typography_font_size_mobile": {
+							"unit": "px",
+							"size": 30,
+							"sizes": []
+						},
+						"typography_letter_spacing": {
+							"unit": "em",
+							"size": -0.01,
+							"sizes": []
+						}
+					},
+					"elements": []
+				},
+				{
+					"id": "b61e80e",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "48",
+							"row": "48",
+							"isLinked": true,
+							"unit": "px",
+							"size": 48
+						},
+						"flex_gap_mobile": {
+							"column": "32",
+							"row": "32",
+							"isLinked": true,
+							"unit": "px",
+							"size": 32
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						}
+					},
+					"elements": [
+						{
+							"id": "423b864",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "7dc7a2f",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Replace this with a client’s own words, used with their written permission.</p>",
+										"text_color": "#1c2430",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.35,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 21,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "481cd0e",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Client name, business and city</p>",
+										"text_color": "#4c5868",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										}
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "9c112c2",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 50,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "eaaa1d2",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Replace this with a client’s own words, used with their written permission.</p>",
+										"text_color": "#1c2430",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.35,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 21,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "34b5a7c",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Client name, business and city</p>",
+										"text_color": "#4c5868",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										}
+									},
+									"elements": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "e177087",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Partner firms (hidden: add names or logos)",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#ffffff",
+				"css_classes": "syl-home",
+				"hide_desktop": "hidden-desktop",
+				"hide_tablet": "hidden-tablet",
+				"hide_mobile": "hidden-mobile"
+			},
+			"elements": [
+				{
+					"id": "f388aef",
+					"elType": "widget",
+					"isInner": false,
+					"widgetType": "heading",
+					"settings": {
+						"title": "CA, CS and law firms we work with",
+						"header_size": "h2",
+						"title_color": "#0b3d6e",
+						"typography_typography": "custom",
+						"typography_font_family": "Eczar",
+						"typography_font_size": {
+							"unit": "px",
+							"size": 42,
+							"sizes": []
+						},
+						"typography_font_weight": "600",
+						"typography_line_height": {
+							"unit": "em",
+							"size": 1.12,
+							"sizes": []
+						},
+						"typography_font_size_tablet": {
+							"unit": "px",
+							"size": 36,
+							"sizes": []
+						},
+						"typography_font_size_mobile": {
+							"unit": "px",
+							"size": 30,
+							"sizes": []
+						},
+						"typography_letter_spacing": {
+							"unit": "em",
+							"size": -0.01,
+							"sizes": []
+						}
+					},
+					"elements": []
+				},
+				{
+					"id": "958c368",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "48",
+							"row": "48",
+							"isLinked": true,
+							"unit": "px",
+							"size": 48
+						},
+						"flex_gap_mobile": {
+							"column": "32",
+							"row": "32",
+							"isLinked": true,
+							"unit": "px",
+							"size": 32
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						}
+					},
+					"elements": [
+						{
+							"id": "21477cd",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 25,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "001c766",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Partner firm name",
+										"header_size": "h3",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 26,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "fbcf6aa",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 25,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "5756b15",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Partner firm name",
+										"header_size": "h3",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 26,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "afaeee5",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 25,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "0986497",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Partner firm name",
+										"header_size": "h3",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 26,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "cfc57d3",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 25,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								}
+							},
+							"elements": [
+								{
+									"id": "5e57dd8",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Partner firm name",
+										"header_size": "h3",
+										"title_color": "#0b3d6e",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 26,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 24,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "a35c450",
+			"elType": "container",
+			"isInner": false,
+			"settings": {
+				"_title": "Talk to an advisor",
+				"content_width": "boxed",
+				"boxed_width": {
+					"unit": "px",
+					"size": 1140,
+					"sizes": []
+				},
+				"html_tag": "section",
+				"flex_direction": "column",
+				"flex_gap": {
+					"column": "28",
+					"row": "28",
+					"isLinked": true,
+					"unit": "px",
+					"size": 28
+				},
+				"padding": {
+					"unit": "px",
+					"top": "96",
+					"right": "24",
+					"bottom": "96",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_tablet": {
+					"unit": "px",
+					"top": "72",
+					"right": "24",
+					"bottom": "72",
+					"left": "24",
+					"isLinked": false
+				},
+				"padding_mobile": {
+					"unit": "px",
+					"top": "56",
+					"right": "20",
+					"bottom": "56",
+					"left": "20",
+					"isLinked": false
+				},
+				"background_background": "classic",
+				"background_color": "#072a4d",
+				"css_classes": "syl-home",
+				"_element_id": "call-back"
+			},
+			"elements": [
+				{
+					"id": "5760ee3",
+					"elType": "container",
+					"isInner": true,
+					"settings": {
+						"content_width": "full",
+						"flex_direction": "row",
+						"flex_direction_mobile": "column",
+						"flex_gap": {
+							"column": "64",
+							"row": "64",
+							"isLinked": true,
+							"unit": "px",
+							"size": 64
+						},
+						"flex_gap_mobile": {
+							"column": "32",
+							"row": "32",
+							"isLinked": true,
+							"unit": "px",
+							"size": 32
+						},
+						"padding": {
+							"unit": "px",
+							"top": "0",
+							"right": "0",
+							"bottom": "0",
+							"left": "0",
+							"isLinked": true
+						},
+						"flex_gap_tablet": {
+							"column": "32",
+							"row": "32",
+							"isLinked": true,
+							"unit": "px",
+							"size": 32
+						}
+					},
+					"elements": [
+						{
+							"id": "050ff0b",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 48,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "20",
+									"row": "20",
+									"isLinked": true,
+									"unit": "px",
+									"size": 20
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"width_tablet": {
+									"unit": "%",
+									"size": 45,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "5aa5e5c",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "heading",
+									"settings": {
+										"title": "Talk to an advisor",
+										"header_size": "h2",
+										"title_color": "#ffffff",
+										"typography_typography": "custom",
+										"typography_font_family": "Eczar",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 42,
+											"sizes": []
+										},
+										"typography_font_weight": "600",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.12,
+											"sizes": []
+										},
+										"typography_font_size_tablet": {
+											"unit": "px",
+											"size": 36,
+											"sizes": []
+										},
+										"typography_font_size_mobile": {
+											"unit": "px",
+											"size": 30,
+											"sizes": []
+										},
+										"typography_letter_spacing": {
+											"unit": "em",
+											"size": -0.01,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "b785c33",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Leave your number and an advisor will call you back. Tell us whether you want to sell, buy, value or register a business.</p>",
+										"text_color": "#d5e3f0",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 18,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.6,
+											"sizes": []
+										}
+									},
+									"elements": []
+								},
+								{
+									"id": "75bdcba",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "shortcode",
+									"settings": {
+										"shortcode": "[syl_company_details show=\"name,address,phone,email\"]",
+										"_css_classes": "syl-home-company"
+									},
+									"elements": []
+								},
+								{
+									"id": "5d6f149",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "text-editor",
+									"settings": {
+										"editor": "<p>Settle Y Lyf does not guarantee any listing, buyer or price. Shares of listed companies are not offered on this site.</p>",
+										"text_color": "#b4c9dd",
+										"typography_typography": "custom",
+										"typography_font_family": "Mukta",
+										"typography_font_size": {
+											"unit": "px",
+											"size": 16,
+											"sizes": []
+										},
+										"typography_font_weight": "400",
+										"typography_line_height": {
+											"unit": "em",
+											"size": 1.55,
+											"sizes": []
+										}
+									},
+									"elements": []
+								}
+							]
+						},
+						{
+							"id": "ff8fa02",
+							"elType": "container",
+							"isInner": true,
+							"settings": {
+								"content_width": "full",
+								"width": {
+									"unit": "%",
+									"size": 52,
+									"sizes": []
+								},
+								"width_mobile": {
+									"unit": "%",
+									"size": 100,
+									"sizes": []
+								},
+								"flex_direction": "column",
+								"flex_gap": {
+									"column": "16",
+									"row": "16",
+									"isLinked": true,
+									"unit": "px",
+									"size": 16
+								},
+								"padding": {
+									"unit": "px",
+									"top": "0",
+									"right": "0",
+									"bottom": "0",
+									"left": "0",
+									"isLinked": true
+								},
+								"width_tablet": {
+									"unit": "%",
+									"size": 55,
+									"sizes": []
+								}
+							},
+							"elements": [
+								{
+									"id": "9b60636",
+									"elType": "widget",
+									"isInner": false,
+									"widgetType": "shortcode",
+									"settings": {
+										"shortcode": "[syl_lead_form type=\"enquiry\" button=\"Request a call back\"]",
+										"_css_classes": "syl-home-form"
+									},
+									"elements": []
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"page_settings": {
+		"hide_title": "yes",
+		"template": "elementor_header_footer"
+	},
+	"version": "0.4",
+	"title": "Settle Y Lyf – Home",
+	"type": "page"
+}

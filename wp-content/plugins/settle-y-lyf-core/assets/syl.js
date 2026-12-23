@@ -158,6 +158,20 @@
 		}
 	}
 
+	// After a form is sent the page reloads at the top: bring the message into view on long pages.
+	function setupNotice(root) {
+		var notice = root.querySelector('.syl-notice');
+		if (!notice || !/[?&]syl_notice=/.test(window.location.search)) {
+			return;
+		}
+		window.addEventListener('load', function () {
+			var box = notice.getBoundingClientRect();
+			if (box.top < 0 || box.bottom > window.innerHeight) {
+				notice.scrollIntoView({ block: 'center', behavior: 'instant' });
+			}
+		});
+	}
+
 	function init() {
 		trackCampaign();
 		fillPageFields(document);
@@ -165,6 +179,7 @@
 		setupConfirm(document);
 		setupViewer(document);
 		setupMessages(document);
+		setupNotice(document);
 	}
 
 	if (document.readyState === 'loading') {

@@ -44,7 +44,7 @@ $buy  = syl_valuation_report_url();
 					<?php esc_html_e( 'We need more information to estimate this business.', 'settle-y-lyf' ); ?>
 				<?php endif; ?>
 			</p>
-			<p class="syl-disclaimer"><strong><?php esc_html_e( 'Indicative only.', 'settle-y-lyf' ); ?></strong> <?php echo esc_html( $note ); ?></p>
+			<p class="syl-disclaimer"><?php if ( 0 !== strpos( $note, __( 'Indicative only', 'settle-y-lyf' ) ) ) : ?><strong><?php esc_html_e( 'Indicative only.', 'settle-y-lyf' ); ?></strong> <?php endif; ?><?php echo esc_html( $note ); ?></p>
 			<div class="syl-estimate__actions">
 				<?php if ( $buy ) : ?>
 					<a class="syl-btn syl-btn--accent" href="<?php echo esc_url( $buy ); ?>"><?php esc_html_e( 'Get a full valuation report', 'settle-y-lyf' ); ?></a>
