@@ -132,6 +132,8 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
     4. WordPress Settings → Reading → **A static page** → Homepage: Home.
 
     Three sections are hidden until you have real content: numbers, testimonials and partner firms. Open the section in the Structure panel and switch off Hide under Advanced → Responsive. The page uses standard Elementor widgets and this plugin's shortcodes, and was tested on Elementor 3.28 and 4.4.
+
+    **Without importing:** paste all of `elementor/settle-y-lyf-home.html` into one HTML widget on the Home page, as an Administrator, with Page Layout set to "Elementor Full Width". Listings, industries and cities are read from the Buy a business page and the call-back form from the Contact page, so keep both published at `/buy-a-business/` and `/contact/`. The words are typed in the code.
 12. **Header.** Import the ready-made header `elementor/settle-y-lyf-header.json` as an Administrator. It needs Elementor Pro and version 2.0.2 or newer of this plugin, which makes the menu it shows.
     1. Elementor → Theme Builder → **Import icon** (top right). Choose the file. If Elementor asks about unfiltered file uploads, choose **Import Without Enabling**.
     2. On the new header, click **Edit Conditions** → **Add Condition** → **Entire Site** → **Save & Close**. If another header is already set to Entire Site, remove that condition from it.

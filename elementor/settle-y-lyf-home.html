@@ -1,0 +1,399 @@
+<!-- Settle Y Lyf home page: paste all of this into one Elementor HTML widget -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600&family=Mukta:wght@400;500;600;700&display=swap">
+
+<div class="syl-pg">
+
+  <!-- 1. TOP OF THE PAGE -->
+  <section class="pg-hero">
+    <div class="pg-in pg-two">
+      <div>
+        <h1>Buy, sell, value and run your business, without the hassle.</h1>
+        <p>A marketplace for businesses across India. Sellers stay anonymous until a buyer signs an NDA, and you deal with one named advisor from start to finish.</p>
+        <p class="pg-btns"><a class="pg-btn pg-gold" href="#valuation">Get a free valuation</a> <a class="pg-btn pg-light" href="/buy-a-business/">Browse businesses</a></p>
+      </div>
+      <!-- Example listing. The figures are made up. -->
+      <div class="pg-sheet">
+        <p class="pg-sheet-top"><span>Example listing</span><span class="pg-state" aria-live="polite">Before the NDA</span></p>
+        <h2>Auto-parts maker for sale</h2>
+        <dl>
+          <div><dt>City</dt><dd>Pune</dd></div>
+          <div><dt>Yearly revenue</dt><dd>₹5 to 10 crore</dd></div>
+          <div><dt>Asking price</dt><dd>₹4.2 crore</dd></div>
+        </dl>
+        <p class="pg-gate">Hidden until the buyer signs an NDA</p>
+        <dl class="pg-private">
+          <div style="--i:0;--w:170px"><dt>Business name</dt><dd><span>Full legal name</span></dd></div>
+          <div style="--i:1;--w:128px"><dt>Owner</dt><dd><span>Name and contact</span></dd></div>
+          <div style="--i:2;--w:196px"><dt>Address</dt><dd><span>Factory and office</span></dd></div>
+          <div style="--i:3;--w:150px"><dt>Accounts</dt><dd><span>View-only documents</span></dd></div>
+        </dl>
+        <div class="pg-sign"><span>Buyer signs here</span><svg viewBox="0 0 210 58" aria-hidden="true"><path pathLength="1" d="M14 44C22 20 34 6 40 10s-6 26-14 34c10-12 24-18 28-14s-4 14 2 14 12-18 18-18-6 18 2 18 12-22 20-30 12-2 4 12-14 20-4 18 16-16 24-16-8 16 0 16 12-14 20-14-2 14 6 13 20-14 42-20"/></svg></div>
+        <button class="pg-btn pg-blue" type="button">Show what the NDA opens</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THREE CHOICES -->
+  <section>
+    <div class="pg-in pg-three">
+      <div>
+        <h2>Sell a business</h2>
+        <p>Find a buyer without telling staff, customers or rivals that you are selling.</p>
+        <ul><li>Your name stays private until a buyer signs an NDA</li><li>Our team checks every listing before it goes live</li><li>You see the fee before you pay</li></ul>
+        <a class="pg-btn pg-line" href="/sell-your-business/">List my business</a>
+      </div>
+      <div>
+        <h2>Buy a business</h2>
+        <p>Look through running businesses and part stakes, by industry, city and budget.</p>
+        <ul><li>Revenue, profit and price shown in ranges</li><li>Save a search and get an email when a match is listed</li><li>Full details once you sign the NDA</li></ul>
+        <a class="pg-btn pg-line" href="/buy-a-business/">Browse businesses</a>
+      </div>
+      <div>
+        <h2>Start or run a company</h2>
+        <p>Register a company and keep its filings on time, with an advisor to ask.</p>
+        <ul><li>Pvt Ltd, LLP and OPC registration</li><li>Annual MCA filings, GST, TDS and income tax</li><li>Help after you buy or sell a business</li></ul>
+        <a class="pg-btn pg-line" href="/sign-up/?role=syl_founder">Tell us what you need</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BUSINESSES FOR SALE: your 3 top listings appear here by themselves -->
+  <section class="pg-paper">
+    <div class="pg-in">
+      <div class="pg-head"><h2>Businesses for sale now</h2><a class="pg-btn pg-line" href="/buy-a-business/">See all businesses</a></div>
+      <form class="pg-search" method="get" action="/buy-a-business/" role="search">
+        <input type="search" name="q" placeholder="Business type or keyword" aria-label="Business type or keyword">
+        <select name="industry" aria-label="Industry" hidden><option value="">Any industry</option></select>
+        <select name="city" aria-label="City" hidden><option value="">Any city</option></select>
+        <select name="price_max" aria-label="Budget" hidden><option value="">Any budget</option></select>
+        <button class="pg-btn pg-gold" type="submit">Find businesses</button>
+      </form>
+      <div class="pg-cards pg-wait"></div>
+      <p class="pg-none" hidden>No businesses are listed yet. <a href="/sign-up/">Sign up as a buyer</a>, save a search, and we will email you when a match is listed.</p>
+    </div>
+  </section>
+
+  <!-- 4. HOW IT WORKS -->
+  <section>
+    <div class="pg-in">
+      <h2>How a sale works</h2>
+      <div class="pg-steps">
+        <div>
+          <p><strong>Before the NDA, anyone can see the listing</strong></p>
+          <div class="pg-pair">
+            <div><h3>1. The owner lists</h3><p>The listing shows the industry, city and figures in ranges. No name, no address.</p></div>
+            <div><h3>2. We check it</h3><p>The owner confirms the business is theirs. Our team reviews it, then it goes live.</p></div>
+          </div>
+        </div>
+        <div class="pg-after">
+          <p><strong>After the NDA, only the approved buyer can</strong></p>
+          <div class="pg-pair">
+            <div><h3>3. The buyer signs</h3><p>The request is approved, the buyer signs online, and the private details open.</p></div>
+            <div><h3>4. You both agree</h3><p>Share view-only documents and trade offers in a private deal room. The buyer pays the seller directly.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FREE VALUATION -->
+  <section class="pg-paper" id="valuation">
+    <div class="pg-in pg-two pg-topline">
+      <div>
+        <h2>What is your business worth?</h2>
+        <p>Enter last year’s figures and see a price range straight away. It is free and you don’t need an account.</p>
+        <p>The range is indicative only. If you need more than a range, ask us about a full valuation report.</p>
+        <p class="pg-val-link"><a class="pg-btn pg-gold" href="/business-valuation/">Get a free valuation</a></p>
+      </div>
+      <form class="pg-box pg-form" method="get" action="/business-valuation/#syl-estimate" hidden>
+        <input type="hidden" name="syl_val" value="1">
+        <label>Industry<select name="industry" required><option value="">Choose…</option></select></label>
+        <label>Revenue last year (₹)<input name="revenue" type="number" min="0" step="1" inputmode="numeric" required></label>
+        <label>Profit before tax last year (₹)<input name="profit" type="number" step="1" required><small>Enter a minus figure for a loss.</small></label>
+        <label>Revenue growth last year (%)<input name="growth" type="number" step="0.1" min="-100" max="1000"></label>
+        <label>Net assets (₹, optional)<input name="assets" type="number" min="0" step="1" inputmode="numeric"></label>
+        <button class="pg-btn pg-blue" type="submit">Estimate value</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6. INDUSTRIES AND CITIES: filled in from your site -->
+  <section class="pg-browse" hidden>
+    <div class="pg-in pg-two pg-topline">
+      <div><h2>Browse by industry</h2><ul class="pg-links" data-list="industry"></ul></div>
+      <div><h2>Browse by city</h2><ul class="pg-links" data-list="city"></ul></div>
+    </div>
+  </section>
+
+  <!-- 7. CALL BACK: the form comes from your Contact page -->
+  <section class="pg-night" id="call-back">
+    <div class="pg-in pg-two pg-topline">
+      <div>
+        <h2>Talk to an advisor</h2>
+        <p>Leave your number and an advisor will call you back. Tell us whether you want to sell, buy, value or register a business.</p>
+        <p><strong>Settle Y Lyf Financial Services Pvt Ltd</strong></p>
+        <p class="pg-small">Settle Y Lyf does not guarantee any listing, buyer or price. Shares of listed companies are not offered on this site.</p>
+      </div>
+      <div class="pg-call"><a class="pg-btn pg-gold" href="/contact/">Request a call back</a></div>
+    </div>
+  </section>
+</div>
+
+<style>
+/* Colours and engraved line: change them once here */
+.syl-pg{--blue:#0b3d6e;--night:#072a4d;--paper:#eaf1f0;--gold:#f2a541;--text:#1c2430;--soft:#4c5868;--line:#cfdadd;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%232c6aa3' stroke-width='.35'%3E%3Cpath d='M0 5Q10-2.2 20 5T40 5M0 5Q10 12.2 20 5T40 5M-10 5Q0-2.2 10 5T30 5T50 5M-10 5Q0 12.2 10 5T30 5T50 5'/%3E%3C/g%3E%3C/svg%3E");
+  color:var(--text);background:#fff;font:400 18px/1.6 Mukta,sans-serif;overflow-x:clip}
+.syl-pg *,.syl-pg *::before{box-sizing:border-box}
+.syl-pg [hidden]{display:none!important}
+.syl-pg section{position:relative;padding:96px 0;scroll-margin-top:72px}
+.syl-pg .pg-in{position:relative;max-width:1188px;margin:0 auto;padding:0 24px}
+.syl-pg .pg-paper{background:var(--paper)}
+.syl-pg .pg-night{background:var(--night);color:#d5e3f0}
+.syl-pg h1,.syl-pg h2,.syl-pg h3{margin:0;font-family:Eczar,serif;font-weight:600;letter-spacing:-.01em;color:var(--blue);text-wrap:balance}
+.syl-pg h1{font-size:62px;line-height:1.04;color:#fff}
+.syl-pg h2{font-size:42px;line-height:1.12}
+.syl-pg h3{margin-bottom:8px;font-size:26px;line-height:1.12}
+.syl-pg p{margin:16px 0 0;color:var(--soft)}
+.syl-pg p strong{font-weight:600;color:var(--text)}
+.syl-pg .pg-night h2,.syl-pg .pg-night strong{color:#fff}
+.syl-pg .pg-night p{color:#d5e3f0}
+.syl-pg .pg-night .pg-small{font-size:16px;color:#b4c9dd}
+.syl-pg ul{margin:0;padding:0;list-style:none}
+.syl-pg .pg-two{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.syl-pg .pg-topline{align-items:start}
+.syl-pg a:focus-visible,.syl-pg button:focus-visible,.syl-pg input:focus-visible,.syl-pg select:focus-visible,.syl-pg textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Buttons */
+.syl-pg .pg-btn,.syl-pg .pg-call button{display:inline-block;margin:0;padding:12px 24px;border:2px solid var(--gold);border-radius:6px;background:var(--gold);color:#1c1300;font:600 18px/24px Mukta,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.syl-pg .pg-btn:hover,.syl-pg .pg-call button:hover{border-color:#ffbd66;background:#ffbd66;color:#1c1300}
+.syl-pg .pg-line{border-color:var(--blue);background:none;color:var(--blue)}
+.syl-pg .pg-blue,.syl-pg .pg-line:hover{border-color:var(--blue);background:var(--blue);color:#fff}
+.syl-pg .pg-blue:hover{border-color:var(--night);background:var(--night);color:#fff}
+.syl-pg .pg-light{border-color:#8fb0d1;background:none;color:#fff}
+.syl-pg .pg-light:hover{border-color:#fff;background:#fff;color:var(--blue)}
+
+/* 1. Top */
+.syl-pg .pg-hero{padding:56px 0 60px;background:var(--blue);overflow:hidden}
+.syl-pg .pg-hero p{font-size:20px;line-height:1.55;color:#d5e3f0}
+.syl-pg .pg-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.syl-pg .pg-rose{position:absolute;width:1080px;height:1080px;right:-250px;top:50%;transform:translateY(-50%);opacity:.42;fill:none;stroke:#7fb0de;stroke-width:.9;-webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 42%);mask-image:linear-gradient(90deg,transparent 14%,#000 42%)}
+.syl-pg .pg-sheet{width:100%;max-width:480px;margin:0 auto;padding:0 28px 26px;border-radius:3px;background:var(--paper);font-size:17px;line-height:1.4;overflow:hidden}
+.syl-pg .pg-sheet::before{content:"";display:block;height:28px;margin:0 -28px 18px;background:#dbe8ea var(--wave) 50% 50%/56px 26px repeat-x}
+.syl-pg .pg-sheet p{margin:0;font-size:17px;line-height:1.4;color:var(--soft)}
+.syl-pg .pg-sheet-top{display:flex;justify-content:space-between;gap:12px}
+.syl-pg .pg-sheet h2{margin:4px 0 14px;font-size:26px}
+.syl-pg dl{margin:0}
+.syl-pg dt{font-weight:400;color:var(--soft)}
+.syl-pg dd{margin:0;font-weight:600}
+.syl-pg .pg-sheet dl>div{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center;min-height:38px;border-top:1px solid var(--line)}
+.syl-pg .pg-sheet .pg-gate{margin:14px 0 6px;font-weight:600;color:var(--blue)}
+.syl-pg .pg-private dd{position:relative}
+.syl-pg .pg-private dd::after{content:"";position:absolute;left:0;top:calc(50% - 10px);width:var(--w);max-width:100%;height:20px;border-radius:1px;background:var(--night);transform-origin:right;transition:transform .35s cubic-bezier(.6,0,.2,1)}
+.syl-pg .pg-private span{visibility:hidden}
+.syl-pg .pg-sign{position:relative;height:54px;margin:4px 0 18px;border-bottom:1px solid var(--blue);color:var(--soft)}
+.syl-pg .pg-sign span{position:absolute;left:0;bottom:4px}
+.syl-pg .pg-sign svg{position:absolute;right:8px;bottom:2px;width:210px;max-width:60%;height:58px}
+.syl-pg .pg-sign path{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.syl-pg .pg-sheet button{display:block;width:100%}
+.syl-pg .pg-signed .pg-sign path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1s ease-in-out}
+.syl-pg .pg-signed .pg-private dd::after{transform:scaleX(0);transition-delay:calc(.95s + var(--i)*.12s)}
+.syl-pg .pg-signed .pg-private span{visibility:visible;transition:visibility 0s calc(1s + var(--i)*.12s)}
+
+/* 2. Three choices */
+.syl-pg .pg-three{display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.syl-pg .pg-three>div{display:flex;flex-direction:column;align-items:flex-start}
+.syl-pg .pg-three h2{font-size:32px}
+.syl-pg .pg-three ul{align-self:stretch;margin:18px 0 28px}
+.syl-pg .pg-three li{padding:9px 0;border-top:1px solid var(--line)}
+.syl-pg .pg-three .pg-btn{margin-top:auto}
+
+/* 3. Listings */
+.syl-pg .pg-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.syl-pg input,.syl-pg select,.syl-pg textarea{width:100%;min-height:48px;margin:0;padding:10px 12px;border:1px solid #8b99a5;border-radius:6px;background-color:#fff;color:var(--text);font:400 17px/1.4 Mukta,sans-serif}
+.syl-pg .pg-search{display:flex;gap:10px;margin:28px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.syl-pg .pg-search input{flex:2 1 220px;width:auto;min-width:0}
+.syl-pg .pg-search select{flex:1 1 150px;width:auto;min-width:0}
+.syl-pg .pg-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.syl-pg .pg-wait{min-height:380px}
+.syl-pg .pg-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.syl-pg .pg-card:hover h3{text-decoration:underline}
+.syl-pg .pg-pic{height:150px;background:var(--blue) var(--wave) 50% 100%/120px 56px repeat-x}
+.syl-pg .pg-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.syl-pg .pg-tags{position:absolute;left:12px;top:12px;display:flex;gap:8px}
+.syl-pg .pg-tags span{padding:2px 10px;border-radius:4px;background:var(--gold);color:#1c1300;font-size:15px;font-weight:600}
+.syl-pg .pg-tags span+span{background:#fff;color:var(--blue)}
+.syl-pg .pg-info{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.syl-pg .pg-info p{margin:0;font-size:16px}
+.syl-pg .pg-info h3{margin:4px 0 14px;font-size:22px;line-height:1.2}
+.syl-pg .pg-info h3 a{color:inherit;text-decoration:none}
+.syl-pg .pg-info h3 a::after{content:"";position:absolute;inset:0}
+.syl-pg .pg-info dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:auto 0 14px;font-size:17px;line-height:1.4}
+.syl-pg .pg-info p:last-child{padding-top:12px;border-top:1px solid var(--line)}
+.syl-pg .pg-none a{color:var(--blue);font-weight:600}
+
+/* 4. How it works */
+.syl-pg .pg-steps{display:grid;grid-template-columns:1fr 1fr;margin-top:28px}
+.syl-pg .pg-steps>div{padding:32px 32px 36px 0}
+.syl-pg .pg-steps>div>p{margin:0 0 20px}
+.syl-pg .pg-steps .pg-after{padding-left:32px;border-left:5px solid var(--gold);background:var(--paper)}
+.syl-pg .pg-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.syl-pg .pg-pair p{margin:0}
+
+/* 5 and 7. Forms */
+.syl-pg .pg-box,.syl-pg .pg-call form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;padding:28px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+.syl-pg .pg-form label,.syl-pg .syl-field label{display:block;margin:0;font-size:16px;font-weight:600;line-height:1.5}
+.syl-pg .pg-form small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.syl-pg .pg-form button{grid-column:1/-1;justify-self:start}
+.syl-pg .pg-call form{margin:0}
+.syl-pg .pg-call form>*{grid-column:1/-1;margin:0}
+.syl-pg .pg-call .syl-field:not(:has(textarea)){grid-column:auto}
+.syl-pg .pg-call button{justify-self:start}
+.syl-pg .pg-call form p{color:var(--text)}
+.syl-pg .syl-hp{position:absolute!important;left:-9999px}
+.syl-pg .syl-req{color:#b3261e}
+.syl-pg .syl-check{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:16px;font-weight:400;line-height:1.45}
+.syl-pg .syl-check input{flex:none;width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;accent-color:var(--blue)}
+
+/* 6. Industries and cities */
+.syl-pg .pg-browse .pg-two{grid-template-columns:1fr 1fr}
+.syl-pg .pg-browse h2{margin-bottom:20px;font-size:32px}
+.syl-pg .pg-links{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.syl-pg .pg-links a{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--blue);font-weight:500;text-decoration:none}
+.syl-pg .pg-links a:hover{text-decoration:underline}
+
+/* Tablet */
+@media(max-width:1024px){
+  .syl-pg section{padding:72px 0}
+  .syl-pg .pg-hero{padding:56px 0 60px}
+  .syl-pg h1{font-size:46px}
+  .syl-pg h2{font-size:36px}
+  .syl-pg .pg-three h2,.syl-pg .pg-browse h2{font-size:28px}
+  .syl-pg .pg-two,.syl-pg .pg-browse .pg-two{grid-template-columns:1fr 1fr;gap:32px}
+  .syl-pg .pg-three{gap:28px}
+  .syl-pg .pg-pair,.syl-pg .pg-box,.syl-pg .pg-call form{grid-template-columns:1fr}
+  .syl-pg .pg-search{flex-wrap:wrap}
+  .syl-pg .pg-search input{flex-basis:100%}
+  .syl-pg .pg-cards{grid-template-columns:1fr 1fr}
+  .syl-pg .pg-card:nth-child(3){display:none}
+  .syl-pg .pg-rose{right:-420px}
+}
+/* Phone */
+@media(max-width:767px){
+  .syl-pg section{padding:56px 0}
+  .syl-pg .pg-hero{padding:48px 0}
+  .syl-pg .pg-in{padding:0 20px}
+  .syl-pg h1{font-size:40px}
+  .syl-pg h2{font-size:30px}
+  .syl-pg h3{font-size:24px}
+  .syl-pg .pg-hero p{font-size:18px}
+  .syl-pg .pg-two,.syl-pg .pg-browse .pg-two,.syl-pg .pg-three,.syl-pg .pg-steps,.syl-pg .pg-cards{grid-template-columns:minmax(0,1fr);gap:40px}
+  .syl-pg .pg-three{gap:56px}
+  .syl-pg .pg-cards{gap:20px}
+  .syl-pg .pg-card:nth-child(3){display:flex}
+  .syl-pg .pg-steps{gap:0}
+  .syl-pg .pg-steps>div{padding:0 0 32px}
+  .syl-pg .pg-steps .pg-after{padding:28px 20px 32px;border-left:0;border-top:5px solid var(--gold)}
+  .syl-pg .pg-pair{gap:24px}
+  .syl-pg .pg-search select,.syl-pg .pg-search button{flex:1 1 100%}
+  .syl-pg .pg-sheet{padding:0 20px 22px}
+  .syl-pg .pg-sheet::before{margin:0 -20px 16px}
+  .syl-pg .pg-sheet dl>div{grid-template-columns:112px 1fr}
+  .syl-pg .pg-box,.syl-pg .pg-call form{padding:20px}
+  .syl-pg .pg-links{gap:0 20px}
+  .syl-pg .pg-rose{width:760px;height:760px;right:-300px;top:auto;bottom:-140px;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.syl-pg *,.syl-pg *::after{transition:none!important}}
+
+/* Full width inside Elementor, and no page title above */
+.e-con:has(>.elementor-widget-html .syl-pg),.e-con:has(>.e-con-inner>.elementor-widget-html .syl-pg){padding:0!important}
+.e-con>.e-con-inner:has(>.elementor-widget-html .syl-pg){max-width:none!important;padding:0!important}
+.elementor-section:has(.syl-pg)>.elementor-container{max-width:none!important}
+.elementor-section:has(.syl-pg) .elementor-widget-wrap{padding:0!important}
+body:has(.syl-pg) .page-header,body:has(.syl-pg) .entry-header{display:none}
+</style>
+
+<script>
+document.querySelectorAll('.syl-pg').forEach(function (page) {
+  if (page.dataset.ready) return;
+  page.dataset.ready = '1';
+  function $(s) { return page.querySelector(s); }
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  // Engraved pattern behind the top of the page
+  var lines = '';
+  [[420, .2, 12, 14], [262, .26, 9, 14], [132, .34, 6, 10]].forEach(function (r) {
+    for (var c = 0; c < r[3]; c++) {
+      var d = '';
+      for (var i = 0; i < 180; i++) {
+        var t = i / 90 * Math.PI, a = t + c * 2 * Math.PI / r[2] / r[3], q = r[0] * (1 + r[1] * Math.sin(r[2] * t));
+        d += (i ? 'L' : 'M') + (q * Math.cos(a)).toFixed(1) + ' ' + (q * Math.sin(a)).toFixed(1);
+      }
+      lines += '<path d="' + d + 'Z"/>';
+    }
+  });
+  $('.pg-hero').insertAdjacentHTML('afterbegin', '<svg class="pg-rose" viewBox="-520 -520 1040 1040" aria-hidden="true">' + lines + '</svg>');
+
+  // Example listing: sign and unsign the NDA
+  var sheet = $('.pg-sheet'), sign = sheet.querySelector('button');
+  sign.addEventListener('click', function () {
+    var on = sheet.classList.toggle('pg-signed');
+    sign.textContent = on ? 'Hide the private details' : 'Show what the NDA opens';
+    $('.pg-state').textContent = on ? 'After the NDA' : 'Before the NDA';
+    $('.pg-gate').textContent = on ? 'Open to the buyer who signed' : 'Hidden until the buyer signs an NDA';
+  });
+
+  // Reads one of your own pages
+  function read(url) {
+    return fetch(url, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); })
+      .then(function (html) { return new DOMParser().parseFromString(html, 'text/html'); });
+  }
+
+  // Listings, industries, cities and budgets, from the Buy a business page
+  var search = $('.pg-search'), cards = $('.pg-cards');
+  read(search.action).then(function (doc) {
+    ['industry', 'city', 'price_max'].forEach(function (name) {
+      var options = doc.querySelectorAll('.syl-filters select[name="' + name + '"] option[value]:not([value=""])');
+      if (!options.length) return;
+      options.forEach(function (o) {
+        search.elements[name].add(new Option(o.text, o.value));
+        if (name === 'industry') $('.pg-form').elements.industry.add(new Option(o.text, o.value));
+        var list = $('[data-list="' + name + '"]');
+        if (list && o.value !== 'other') { var li = make('li'), a = make('a', '', o.text); a.href = search.action + '?' + name + '=' + encodeURIComponent(o.value); li.append(a); list.append(li); }
+      });
+      search.elements[name].hidden = false;
+      if (name === 'industry') { $('.pg-form').hidden = false; $('.pg-val-link').hidden = true; }
+    });
+    var found = [].slice.call(doc.querySelectorAll('.syl-listing-card'), 0, 3);
+    found.forEach(function (from) {
+      var link = from.querySelector('h3 a'), pic = from.querySelector('.syl-cover img'), meta = from.querySelector('.syl-meta'), foot = from.querySelector('.syl-listing-card__foot');
+      var card = make('article', 'pg-card'), cover = make('div', 'pg-pic'), info = make('div', 'pg-info'), title = make('h3'), a = make('a', '', link.textContent), facts = make('dl'), tags = make('div', 'pg-tags');
+      a.href = link.href; title.append(a);
+      if (pic) { var img = make('img'); img.src = pic.src; img.alt = ''; img.loading = 'lazy'; cover.append(img); }
+      from.querySelectorAll('.syl-facts > div').forEach(function (f) { var row = make('div'); row.append(make('dt', '', f.querySelector('dt').textContent), make('dd', '', f.querySelector('dd').textContent)); facts.append(row); });
+      info.append(make('p', '', meta ? meta.textContent : ''), title, facts, make('p', '', foot ? foot.textContent : ''));
+      from.querySelectorAll('.syl-badge').forEach(function (b) { tags.append(make('span', '', b.textContent)); });
+      card.append(cover, info, tags);
+      cards.append(card);
+    });
+    if (!found.length && doc.querySelector('.syl-filters')) $('.pg-none').hidden = false;
+    $('.pg-browse').hidden = !found.length;
+  }).catch(function () {}).then(function () { cards.classList.remove('pg-wait'); });
+
+  // Call-back form, from the Contact page, when the visitor gets near it
+  var call = $('.pg-call');
+  function loadForm() {
+    read(call.querySelector('a').href).then(function (doc) {
+      var form = doc.querySelector('.syl-lead-form form');
+      if (!form) return;
+      var where = form.querySelector('[name="syl_page"]');
+      if (where) where.value = location.href;
+      call.replaceChildren(document.importNode(form, true));
+    }).catch(function () {});
+  }
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { seen.disconnect(); loadForm(); } }, { rootMargin: '900px' });
+    seen.observe(call);
+  } else loadForm();
+});
+</script>
