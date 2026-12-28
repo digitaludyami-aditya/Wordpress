@@ -94,8 +94,9 @@
 @media(prefers-reduced-motion:reduce){.syl-hd *,.syl-hd *::before,.syl-hd *::after{transition:none!important}}
 
 /* Full width inside Elementor */
-.e-con:has(>.elementor-widget-html .syl-hd),.e-con:has(>.e-con-inner>.elementor-widget-html .syl-hd){padding:0!important}
-.e-con>.e-con-inner:has(>.elementor-widget-html .syl-hd){max-width:none!important;padding:0!important}
+.e-con:has(.syl-hd){padding:0!important}
+.e-con>.e-con-inner:has(.syl-hd){max-width:none!important;padding:0!important}
+.elementor-widget-html:has(.syl-hd){flex:1 1 100%!important;align-self:stretch!important;width:100%!important;max-width:100%!important;min-width:0}
 .elementor-section:has(.syl-hd)>.elementor-container{max-width:none!important}
 .elementor-section:has(.syl-hd) .elementor-widget-wrap{padding:0!important}
 

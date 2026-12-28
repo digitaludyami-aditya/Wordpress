@@ -259,8 +259,9 @@
 @media(prefers-reduced-motion:reduce){.syl-sl *,.syl-sl *::before,.syl-sl *::after{animation:none!important;transition:none!important}}
 
 /* Full width inside Elementor, and no page title above */
-.e-con:has(>.elementor-widget-html .syl-sl),.e-con:has(>.e-con-inner>.elementor-widget-html .syl-sl){padding:0!important}
-.e-con>.e-con-inner:has(>.elementor-widget-html .syl-sl){max-width:none!important;padding:0!important}
+.e-con:has(.syl-sl){padding:0!important}
+.e-con>.e-con-inner:has(.syl-sl){max-width:none!important;padding:0!important}
+.elementor-widget-html:has(.syl-sl){flex:1 1 100%!important;align-self:stretch!important;width:100%!important;max-width:100%!important;min-width:0}
 .elementor-section:has(.syl-sl)>.elementor-container{max-width:none!important}
 .elementor-section:has(.syl-sl) .elementor-widget-wrap{padding:0!important}
 body:has(.syl-sl) .page-header,body:has(.syl-sl) .entry-header{display:none}
