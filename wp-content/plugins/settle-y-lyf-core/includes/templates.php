@@ -26,6 +26,10 @@ function syl_enqueue_assets() {
 	if ( syl_page_needs_assets() ) {
 		wp_enqueue_style( 'syl' );
 	}
+	if ( is_singular( 'business_listing' ) ) {
+		wp_enqueue_style( 'syl-font', 'https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts.
+		wp_enqueue_style( 'syl-single', SYL_URL . 'assets/single.css', array( 'syl' ), SYL_VERSION );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'syl_enqueue_assets', 20 ); // After the theme, so plugin styles win.
 
@@ -259,11 +263,50 @@ function syl_listing_cover( $listing_id, $size = 'medium_large' ) {
 		);
 	}
 	$industry = syl_listing_display( $listing_id, 'industry' );
-	$words    = preg_split( '/\s+/', trim( preg_replace( '/[^\p{L}\s]/u', ' ', $industry ) ) );
-	$initials = '';
-	foreach ( array_slice( array_filter( $words ), 0, 2 ) as $word ) {
-		$initials .= mb_strtoupper( mb_substr( $word, 0, 1 ) );
+	return '<span class="syl-cover__ph" aria-hidden="true">' . syl_shutter( $industry ? $industry : __( 'Business', 'settle-y-lyf' ) ) . '</span>';
+}
+
+/**
+ * A closed shop shutter painted with the industry. Shown when a listing has no photo.
+ *
+ * @param string $words Industry name.
+ * @return string HTML.
+ */
+function syl_shutter( $words ) {
+	static $order = null;
+	if ( null === $order ) {
+		$order = array_flip( array_values( syl_industry_options() ) );
 	}
-	$hue = abs( crc32( $industry ) ) % 360;
-	return '<span class="syl-cover__ph" style="--syl-hue:' . (int) $hue . '" aria-hidden="true">' . esc_html( $initials ? $initials : 'B' ) . '</span>';
+	$tone = isset( $order[ $words ] ) ? ( $order[ $words ] + 1 ) % 5 : 0; // Each industry keeps its colour on every page.
+	return '<span class="syl-shutter syl-shutter--' . $tone . '" aria-hidden="true"><b>' . esc_html( $words ) . '</b></span>';
+}
+
+/**
+ * Other businesses to show under a listing: the same industry first, then the newest.
+ *
+ * @param int $listing_id Listing.
+ * @param int $count      How many.
+ * @return array title, posts (IDs)
+ */
+function syl_similar_listings( $listing_id, $count = 3 ) {
+	$term = syl_primary_term( 'industry', $listing_id );
+	$find = function ( $filters, $skip, $number ) {
+		$args                  = syl_listing_query_args( $filters, 1, $number );
+		$args['post__not_in']  = $skip; // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- at most a few IDs.
+		$args['fields']        = 'ids';
+		$args['no_found_rows'] = true;
+		return get_posts( array_merge( $args, array( 'suppress_filters' => false ) ) );
+	};
+	$same = $term ? $find( array( 'industry' => $term->slug ), array( $listing_id ), $count ) : array();
+	$rest = count( $same ) < $count ? $find( array(), array_merge( array( $listing_id ), $same ), $count - count( $same ) ) : array();
+	/* translators: %s: industry */
+	$title = count( $same ) === $count ? sprintf( __( 'More in %s', 'settle-y-lyf' ), $term->name ) : __( 'More businesses for sale', 'settle-y-lyf' );
+	return apply_filters(
+		'syl_similar_listings',
+		array(
+			'title' => $title,
+			'posts' => array_merge( $same, $rest ),
+		),
+		$listing_id
+	);
 }

@@ -3,7 +3,7 @@ Contributors: settleylyf
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,11 @@ If you set SYL_ENCRYPTION_KEY in wp-config.php, do it before the first document 
 Copy any file from templates/ to your-theme/settle-y-lyf/ to change it.
 
 == Changelog ==
+
+= 2.0.5 =
+* New design for the page of a single business: a simple banner, the main figures, the steps to the full details, what opens after the NDA, and similar businesses. On phones the price and the next step stay in view.
+* After the NDA is signed, the business name opens in the banner.
+* Listings without a photo show a painted shop shutter with the industry in place of plain letters.
 
 = 2.0.4 =
 * Listings with the same price or date keep a fixed order, so none repeats or goes missing from one page of results to the next.

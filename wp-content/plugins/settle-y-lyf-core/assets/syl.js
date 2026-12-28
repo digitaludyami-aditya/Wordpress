@@ -189,8 +189,34 @@
 		check();
 	}
 
+	// Single listing: the Share button, and on phones a bar with the price and the next step.
+	function setupSingle(root) {
+		var share = root.querySelector('[data-syl-share]');
+		if (share && (navigator.share || navigator.clipboard)) {
+			share.hidden = false;
+			share.addEventListener('click', function () {
+				var url = share.getAttribute('data-syl-share');
+				if (navigator.share) {
+					navigator.share({ title: document.title, url: url }).catch(function () { /* closed */ });
+				} else {
+					navigator.clipboard.writeText(url).then(function () {
+						share.textContent = share.getAttribute('data-syl-done');
+					});
+				}
+			});
+		}
+		var bar = root.querySelector('.syl-single__bar');
+		var gate = document.getElementById('syl-gate');
+		if (bar && gate && 'IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				bar.hidden = entries[0].isIntersecting;
+			}).observe(gate);
+		}
+	}
+
 	function init() {
 		trackCampaign();
+		setupSingle(document);
 		fillPageFields(document);
 		setupRoleForms(document);
 		setupConfirm(document);

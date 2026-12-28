@@ -1,7 +1,7 @@
 <?php
 /**
  * Single listing: public teaser for everyone, full details after the NDA is signed.
- * Copy to yourtheme/settle-y-lyf/single-listing.php to change it.
+ * Copy to yourtheme/settle-y-lyf/single-listing.php to change it. Styles: assets/single.css.
  *
  * @package SettleYLyf
  * @var int    $listing_id
@@ -18,10 +18,12 @@ $nda        = $user_id ? syl_find_nda( $listing_id, $user_id ) : null;
 $sale       = syl_sale_status( $listing_id );
 $status     = get_post_status( $listing_id );
 $highlights = array_filter( array_map( 'trim', explode( "\n", (string) get_post_meta( $listing_id, '_syl_highlights', true ) ) ) );
+$figures    = array(
+	'price'        => __( 'Asking price', 'settle-y-lyf' ),
+	'revenue_band' => __( 'Yearly revenue', 'settle-y-lyf' ),
+	'profit_band'  => __( 'Yearly profit', 'settle-y-lyf' ),
+);
 $facts      = array(
-	'price'         => __( 'Asking price', 'settle-y-lyf' ),
-	'revenue_band'  => __( 'Yearly revenue', 'settle-y-lyf' ),
-	'profit_band'   => __( 'Yearly profit', 'settle-y-lyf' ),
 	'deal_type'     => __( 'Offer', 'settle-y-lyf' ),
 	'stake'         => __( 'Stake', 'settle-y-lyf' ),
 	'years_running' => __( 'In business', 'settle-y-lyf' ),
@@ -32,6 +34,26 @@ $facts      = array(
 	'industry'      => __( 'Industry', 'settle-y-lyf' ),
 );
 $saved      = $user_id && in_array( $listing_id, syl_saved_listing_ids( $user_id ), true );
+$industry   = syl_listing_display( $listing_id, 'industry' );
+$is_buyer   = ! $is_owner && ! $is_staff && 'sold' !== $sale;
+
+// Where the buyer is on the way to the full details: 0 ask, 1 waiting for the owner, 2 sign, 4 done. -1 hides the steps.
+$steps  = array(
+	__( 'Ask for the details', 'settle-y-lyf' ),
+	__( 'The owner approves you', 'settle-y-lyf' ),
+	__( 'Sign the NDA online', 'settle-y-lyf' ),
+	__( 'See the name and exact figures', 'settle-y-lyf' ),
+);
+$places = array(
+	'requested' => 1,
+	'approved'  => 2,
+	'signed'    => 4,
+);
+$place  = -1;
+if ( $is_buyer ) {
+	$place = $nda ? ( isset( $places[ $nda->status ] ) ? $places[ $nda->status ] : -1 ) : 0;
+}
+$similar = syl_similar_listings( $listing_id, 3 );
 ?>
 <div class="syl syl-single">
 	<?php echo syl_notice_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -41,39 +63,58 @@ $saved      = $user_id && in_array( $listing_id, syl_saved_listing_ids( $user_id
 		<div class="syl-notice syl-notice--info"><?php esc_html_e( 'Preview: this listing is not public yet. It goes live after our team approves it.', 'settle-y-lyf' ); ?></div>
 	<?php endif; ?>
 
-	<div class="syl-single__head">
-		<p class="syl-meta">
-			<span class="syl-ref"><?php echo esc_html( syl_listing_ref( $listing_id ) ); ?></span>
-			<?php if ( 'under_offer' === $sale ) : ?>
-				<span class="syl-badge"><?php esc_html_e( 'Under offer', 'settle-y-lyf' ); ?></span>
-			<?php elseif ( 'sold' === $sale ) : ?>
-				<span class="syl-badge syl-badge--muted"><?php esc_html_e( 'Sold', 'settle-y-lyf' ); ?></span>
-			<?php endif; ?>
-			<?php if ( get_post_meta( $listing_id, '_syl_featured', true ) ) : ?>
-				<span class="syl-badge syl-badge--accent"><?php esc_html_e( 'Featured', 'settle-y-lyf' ); ?></span>
-			<?php endif; ?>
-		</p>
-		<p class="syl-single__price"><?php echo esc_html( syl_listing_display( $listing_id, 'price' ) ); ?></p>
+	<div class="syl-single__tools">
+		<a class="syl-link" href="<?php echo esc_url( syl_page_url( 'listings' ) ); ?>"><?php esc_html_e( 'All businesses', 'settle-y-lyf' ); ?></a>
+		<?php if ( 'publish' === $status ) : ?>
+			<button type="button" class="syl-single__share" data-syl-share="<?php echo esc_url( get_permalink( $listing_id ) ); ?>" data-syl-done="<?php esc_attr_e( 'Link copied', 'settle-y-lyf' ); ?>" hidden><?php esc_html_e( 'Share', 'settle-y-lyf' ); ?></button>
+		<?php endif; ?>
 		<?php if ( $user_id && ! $is_owner ) : ?>
 			<?php echo syl_button_form( 'syl_toggle_saved', array( 'syl_listing_id' => $listing_id ), $saved ? __( '★ Saved', 'settle-y-lyf' ) : __( '☆ Save', 'settle-y-lyf' ), 'syl-btn syl-btn--ghost syl-btn--small' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
 	</div>
 
+	<header class="syl-single__banner">
+		<div class="syl-single__intro">
+			<p class="syl-single__where"><?php echo esc_html( implode( ' · ', array_filter( array( $industry, syl_listing_display( $listing_id, 'city' ) ) ) ) ); ?></p>
+			<h1><?php echo esc_html( get_the_title( $listing_id ) ); ?></h1>
+			<p class="syl-single__tags">
+				<span class="syl-ref"><?php echo esc_html( syl_listing_ref( $listing_id ) ); ?></span>
+				<?php if ( 'under_offer' === $sale ) : ?>
+					<span class="syl-badge"><?php esc_html_e( 'Under offer', 'settle-y-lyf' ); ?></span>
+				<?php elseif ( 'sold' === $sale ) : ?>
+					<span class="syl-badge syl-badge--muted"><?php esc_html_e( 'Sold', 'settle-y-lyf' ); ?></span>
+				<?php endif; ?>
+				<?php if ( get_post_meta( $listing_id, '_syl_featured', true ) ) : ?>
+					<span class="syl-badge syl-badge--accent"><?php esc_html_e( 'Featured', 'settle-y-lyf' ); ?></span>
+				<?php endif; ?>
+			</p>
+		</div>
+		<div class="syl-single__shop<?php echo $can_see ? ' is-open' : ''; ?>">
+			<?php if ( has_post_thumbnail( $listing_id ) ) : ?>
+				<?php echo get_the_post_thumbnail( $listing_id, 'large', array( 'alt' => '', 'loading' => 'eager' ) ); ?>
+			<?php endif; ?>
+			<?php if ( $can_see && syl_listing_display( $listing_id, 'business_name' ) ) : ?>
+				<p><span><?php esc_html_e( 'Business name', 'settle-y-lyf' ); ?></span><strong><?php echo esc_html( syl_listing_display( $listing_id, 'business_name' ) ); ?></strong></p>
+			<?php elseif ( ! has_post_thumbnail( $listing_id ) ) : ?>
+				<p><span><?php esc_html_e( 'The name opens when the owner approves you and you sign the NDA.', 'settle-y-lyf' ); ?></span></p>
+			<?php endif; ?>
+			<?php if ( ! has_post_thumbnail( $listing_id ) ) : ?>
+				<?php echo syl_shutter( $industry ? $industry : __( 'Business', 'settle-y-lyf' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in function. ?>
+			<?php endif; ?>
+		</div>
+	</header>
+
+	<dl class="syl-single__figures">
+		<?php foreach ( $figures as $key => $label ) : ?>
+			<?php $value = syl_listing_display( $listing_id, $key ); ?>
+			<?php if ( '' !== $value ) : ?>
+				<div><dt><?php echo esc_html( $label ); ?></dt><dd<?php echo 'price' === $key ? ' class="syl-single__price"' : ''; ?>><?php echo esc_html( $value ); ?></dd></div>
+			<?php endif; ?>
+		<?php endforeach; ?>
+	</dl>
+
 	<div class="syl-single__layout">
 		<div class="syl-single__main">
-			<?php if ( has_post_thumbnail( $listing_id ) ) : ?>
-				<div class="syl-single__cover"><?php echo get_the_post_thumbnail( $listing_id, 'large', array( 'alt' => '' ) ); ?></div>
-			<?php endif; ?>
-
-			<dl class="syl-facts">
-				<?php foreach ( $facts as $key => $label ) : ?>
-					<?php $value = syl_listing_display( $listing_id, $key ); ?>
-					<?php if ( '' !== $value ) : ?>
-						<div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $value ); ?></dd></div>
-					<?php endif; ?>
-				<?php endforeach; ?>
-			</dl>
-
 			<section class="syl-section">
 				<h2><?php esc_html_e( 'Overview', 'settle-y-lyf' ); ?></h2>
 				<div class="syl-prose"><?php echo wp_kses_post( $description ); ?></div>
@@ -90,8 +131,20 @@ $saved      = $user_id && in_array( $listing_id, syl_saved_listing_ids( $user_id
 				</section>
 			<?php endif; ?>
 
+			<section class="syl-section">
+				<h2><?php esc_html_e( 'At a glance', 'settle-y-lyf' ); ?></h2>
+				<dl class="syl-facts">
+					<?php foreach ( $facts as $key => $label ) : ?>
+						<?php $value = syl_listing_display( $listing_id, $key ); ?>
+						<?php if ( '' !== $value ) : ?>
+							<div><dt><?php echo esc_html( $label ); ?></dt><dd><?php echo esc_html( $value ); ?></dd></div>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</dl>
+			</section>
+
 			<?php if ( $can_see ) : ?>
-				<section class="syl-section syl-card syl-private" id="syl-private">
+				<section class="syl-section syl-private" id="syl-private">
 					<h2><?php esc_html_e( 'Confidential details', 'settle-y-lyf' ); ?></h2>
 					<p class="syl-help"><?php esc_html_e( 'Shared under NDA. Do not contact the business, its staff or customers directly.', 'settle-y-lyf' ); ?></p>
 					<dl class="syl-facts">
@@ -119,13 +172,30 @@ $saved      = $user_id && in_array( $listing_id, syl_saved_listing_ids( $user_id
 						<div class="syl-prose"><?php echo wp_kses_post( wpautop( esc_html( $notes ) ) ); ?></div>
 					<?php endif; ?>
 				</section>
+			<?php elseif ( 'sold' !== $sale ) : ?>
+				<section class="syl-section syl-private syl-private--shut">
+					<h2><?php esc_html_e( 'What opens after the NDA', 'settle-y-lyf' ); ?></h2>
+					<ul>
+						<li><?php esc_html_e( 'Business name', 'settle-y-lyf' ); ?><i aria-hidden="true"></i></li>
+						<li><?php esc_html_e( 'Address', 'settle-y-lyf' ); ?><i aria-hidden="true"></i></li>
+						<li><?php esc_html_e( 'Exact revenue and profit', 'settle-y-lyf' ); ?><i aria-hidden="true"></i></li>
+						<li><?php esc_html_e( 'Documents, questions and offers in a private deal room', 'settle-y-lyf' ); ?><i aria-hidden="true"></i></li>
+					</ul>
+				</section>
 			<?php endif; ?>
 
 			<p class="syl-disclaimer"><?php esc_html_e( 'Information is provided by the seller and has not been audited. Buyers should carry out their own checks with professional advisers. Shares of listed companies are not offered on this platform.', 'settle-y-lyf' ); ?></p>
 		</div>
 
 		<aside class="syl-single__side">
-			<div class="syl-card syl-gate">
+			<div class="syl-card syl-gate" id="syl-gate">
+				<?php if ( $place >= 0 ) : ?>
+					<ol class="syl-single__steps">
+						<?php foreach ( $steps as $i => $step ) : ?>
+							<li<?php echo $i < $place ? ' class="is-done"' : ( $i === $place ? ' class="is-now" aria-current="step"' : '' ); ?>><?php echo esc_html( $step ); ?></li>
+						<?php endforeach; ?>
+					</ol>
+				<?php endif; ?>
 				<?php if ( $is_owner ) : ?>
 					<h3><?php esc_html_e( 'This is your listing', 'settle-y-lyf' ); ?></h3>
 					<p><?php echo esc_html( syl_listing_state( get_post( $listing_id ) )[0] ); ?></p>
@@ -170,8 +240,8 @@ $saved      = $user_id && in_array( $listing_id, syl_saved_listing_ids( $user_id
 				<?php endif; ?>
 			</div>
 
-			<?php if ( ! $is_owner && ! $is_staff && 'sold' !== $sale ) : ?>
-				<div class="syl-card">
+			<?php if ( $is_buyer ) : ?>
+				<div class="syl-card syl-single__call">
 					<?php
 					echo syl_shortcode_lead_form( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 						array(
@@ -188,4 +258,22 @@ $saved      = $user_id && in_array( $listing_id, syl_saved_listing_ids( $user_id
 			<?php endif; ?>
 		</aside>
 	</div>
+
+	<?php if ( $similar['posts'] ) : ?>
+		<section class="syl-single__more">
+			<h2><?php echo esc_html( $similar['title'] ); ?></h2>
+			<div class="syl-grid">
+				<?php foreach ( $similar['posts'] as $post_id ) : ?>
+					<?php echo syl_render( 'listing-card.php', array( 'listing_id' => $post_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php endforeach; ?>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( $is_buyer && in_array( $place, array( 0, 2 ), true ) ) : ?>
+		<p class="syl-single__bar" hidden>
+			<strong><?php echo esc_html( syl_listing_display( $listing_id, 'price' ) ); ?></strong>
+			<a class="syl-btn syl-btn--accent" href="#syl-gate"><?php echo 2 === $place ? esc_html__( 'Sign the NDA', 'settle-y-lyf' ) : esc_html__( 'Ask for the details', 'settle-y-lyf' ); ?></a>
+		</p>
+	<?php endif; ?>
 </div>
