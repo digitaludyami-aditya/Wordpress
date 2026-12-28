@@ -139,6 +139,8 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
 
     The links come from Appearance → Menus → "Settle Y Lyf menu". Tablets and phones show the menu button with "List your business" beside it. In the editor that second button looks grey on the desktop view because it is hidden there. The header stays at the top while people scroll; the note in the "Header styles" widget says how to switch that off.
 
+    **Without importing:** paste all of `elementor/settle-y-lyf-header.html` into one HTML widget in a Theme Builder header. It needs no menu widget, but its links are typed in the code, so changes under Appearance → Menus do not reach it. Members see My dashboard; Log out is inside the dashboard.
+
     The layout, links and import were tested on Elementor 4.4.3 with a stand-in for the Pro Nav Menu widget, because Elementor Pro needs a licence. Every setting name was checked against Elementor's own list.
 13. **Design.** Build the footer and other pages in Elementor with the shortcodes below. Set the main and accent colours in Settings → Look.
 14. **Cron.** WordPress runs scheduled jobs (search alerts, follow-up reminders, featured expiry) when people visit the site. On a live site, ask your host for a real cron job that calls `wp-cron.php` every 5–15 minutes.

@@ -1,0 +1,103 @@
+<!-- Settle Y Lyf header: paste all of this into one Elementor HTML widget -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600&family=Mukta:wght@500;600;700&display=swap">
+
+<div class="syl-hd">
+  <div class="syl-hd-bar">
+
+    <!-- LOGO: to use your logo, replace the words Settle Y Lyf with
+         <img src="PASTE-YOUR-LOGO-ADDRESS-HERE" alt="Settle Y Lyf"> -->
+    <a class="syl-hd-name" href="/">Settle Y Lyf</a>
+
+    <button class="syl-hd-toggle" type="button" aria-expanded="false" aria-controls="syl-hd-links" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="syl-hd-open" d="M3 6h18M3 12h18M3 18h18"/><path class="syl-hd-close" d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+
+    <!-- LINKS: change the words or the addresses here -->
+    <nav id="syl-hd-links" class="syl-hd-links" aria-label="Main menu">
+      <a href="/buy-a-business/">Buy a business</a>
+      <a href="/business-valuation/">Valuation</a>
+      <a href="/contact/">Contact</a>
+      <a class="syl-hd-guest" href="/log-in/">Log in</a>
+      <a class="syl-hd-guest" href="/sign-up/">Sign up</a>
+      <a class="syl-hd-member" href="/dashboard/">My dashboard</a>
+    </nav>
+
+    <a class="syl-hd-cta" href="/sell-your-business/">List your business</a>
+  </div>
+</div>
+
+<style>
+/* Look */
+.syl-hd{position:relative;background:#fff;color:#0b3d6e;font-family:Mukta,sans-serif;font-size:18px;line-height:24px}
+.syl-hd *{box-sizing:border-box}
+.syl-hd::after{content:"";display:block;height:10px;background:#dbe8ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cg fill='none' stroke='%232c6aa3' stroke-width='.8'%3E%3Cpath d='M0 5Q10-2.2 20 5T40 5M0 5Q10 12.2 20 5T40 5M-10 5Q0-2.2 10 5T30 5T50 5M-10 5Q0 12.2 10 5T30 5T50 5'/%3E%3C/g%3E%3C/svg%3E") repeat-x 50% 0}
+.syl-hd-bar{display:flex;align-items:center;gap:12px;max-width:1188px;margin:0 auto;padding:12px 24px}
+.syl-hd .syl-hd-bar a{color:#0b3d6e;text-decoration:none;white-space:nowrap}
+.syl-hd .syl-hd-bar .syl-hd-name{margin-right:auto;font:600 32px/40px Eczar,serif}
+.syl-hd .syl-hd-name img{display:block;width:auto;height:auto;max-width:220px;max-height:48px}
+.syl-hd-links{display:flex}
+.syl-hd .syl-hd-links a{padding:12px;font-weight:500}
+.syl-hd .syl-hd-links a:hover,.syl-hd .syl-hd-links a[aria-current]{color:#072a4d;text-decoration:underline;text-decoration-color:#f2a541;text-decoration-thickness:3px;text-underline-offset:7px}
+.syl-hd .syl-hd-bar .syl-hd-cta{padding:12px 20px;border-radius:6px;background:#f2a541;color:#1c1300;font-weight:600}
+.syl-hd .syl-hd-bar .syl-hd-cta:hover{background:#ffbd66}
+.syl-hd a:focus-visible,.syl-hd button:focus-visible{outline:3px solid #0b3d6e;outline-offset:2px}
+.syl-hd button.syl-hd-toggle{display:none;order:3;align-items:center;justify-content:center;flex:none;width:46px;height:46px;margin:0;padding:0;border:0;border-radius:6px;background:#eaf1f0;color:#0b3d6e;cursor:pointer}
+.syl-hd button.syl-hd-toggle:hover,.syl-hd button.syl-hd-toggle:focus{background:#cfdadd;color:#0b3d6e}
+.syl-hd-toggle path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.syl-hd-toggle .syl-hd-close,.syl-hd-toggle[aria-expanded="true"] .syl-hd-open{display:none}
+.syl-hd-toggle[aria-expanded="true"] .syl-hd-close{display:inline}
+
+/* Visitors see Log in and Sign up. Members see My dashboard. */
+.syl-hd .syl-hd-member,.logged-in .syl-hd .syl-hd-guest{display:none}
+.logged-in .syl-hd .syl-hd-member{display:block}
+
+/* Tablet and phone */
+@media(max-width:1024px){
+  .syl-hd button.syl-hd-toggle{display:flex}
+  .syl-hd-links{display:none;position:absolute;z-index:5;top:100%;left:0;right:0;max-height:calc(100vh - 80px);overflow-y:auto;background:#fff;border-bottom:1px solid #cfdadd}
+  .syl-hd-toggle[aria-expanded="true"]+.syl-hd-links{display:flex;flex-direction:column}
+  .syl-hd .syl-hd-links a{padding:15px 24px;border-top:1px solid #cfdadd;font-size:19px}
+}
+@media(max-width:767px){
+  .syl-hd-bar{gap:8px;padding:8px 16px}
+  .syl-hd .syl-hd-bar .syl-hd-name{font-size:23px}
+  .syl-hd .syl-hd-name img{max-width:118px}
+  .syl-hd .syl-hd-bar .syl-hd-cta{padding:11px 10px;font-size:15px}
+  .syl-hd .syl-hd-links a{padding:15px 16px}
+}
+@media(max-width:359px){
+  .syl-hd-bar{gap:6px;padding:8px 10px}
+  .syl-hd .syl-hd-bar .syl-hd-name{font-size:20px}
+  .syl-hd .syl-hd-name img{max-width:100px}
+  .syl-hd .syl-hd-bar .syl-hd-cta{padding:11px 8px;font-size:14px}
+}
+
+/* Full width inside Elementor */
+.e-con:has(>.elementor-widget-html .syl-hd),.e-con:has(>.e-con-inner>.elementor-widget-html .syl-hd){padding:0!important}
+.e-con>.e-con-inner:has(>.elementor-widget-html .syl-hd){max-width:none!important;padding:0!important}
+.elementor-section:has(.syl-hd)>.elementor-container{max-width:none!important}
+.elementor-section:has(.syl-hd) .elementor-widget-wrap{padding:0!important}
+
+/* Header stays at the top while scrolling. Delete this part to switch it off. */
+.elementor-location-header:has(.syl-hd),.e-con.e-parent:has(>.elementor-widget-html .syl-hd,>.e-con-inner>.elementor-widget-html .syl-hd),.elementor-top-section:has(.syl-hd){position:sticky!important;top:0;z-index:99!important}
+.admin-bar .elementor-location-header:has(.syl-hd){top:32px}
+@media(max-width:782px){.admin-bar .elementor-location-header:has(.syl-hd){top:46px}}
+@media(max-width:600px){.admin-bar .elementor-location-header:has(.syl-hd){top:0}}
+</style>
+
+<script>
+document.querySelectorAll('.syl-hd').forEach(function (header) {
+  if (header.dataset.ready) return;
+  header.dataset.ready = '1';
+  var button = header.querySelector('.syl-hd-toggle');
+  function open(yes) { button.setAttribute('aria-expanded', yes ? 'true' : 'false'); }
+  button.addEventListener('click', function () { open(button.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) open(false); });
+  header.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { open(false); button.focus(); }
+  });
+  header.querySelectorAll('.syl-hd-links a').forEach(function (link) {
+    if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  });
+});
+</script>
