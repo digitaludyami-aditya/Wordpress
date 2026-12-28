@@ -132,8 +132,16 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
     4. WordPress Settings → Reading → **A static page** → Homepage: Home.
 
     Three sections are hidden until you have real content: numbers, testimonials and partner firms. Open the section in the Structure panel and switch off Hide under Advanced → Responsive. The page uses standard Elementor widgets and this plugin's shortcodes, and was tested on Elementor 3.28 and 4.4.
-12. **Design.** Build the header and footer in Elementor. For the header, use the Nav Menu widget with "Settle Y Lyf menu"; for the rest, use the shortcodes below. Set the main and accent colours in Settings → Look.
-13. **Cron.** WordPress runs scheduled jobs (search alerts, follow-up reminders, featured expiry) when people visit the site. On a live site, ask your host for a real cron job that calls `wp-cron.php` every 5–15 minutes.
+12. **Header.** Import the ready-made header `elementor/settle-y-lyf-header.json` as an Administrator. It needs Elementor Pro and version 2.0.2 or newer of this plugin, which makes the menu it shows.
+    1. Elementor → Theme Builder → **Import icon** (top right). Choose the file. If Elementor asks about unfiltered file uploads, choose **Import Without Enabling**.
+    2. On the new header, click **Edit Conditions** → **Add Condition** → **Entire Site** → **Save & Close**. If another header is already set to Entire Site, remove that condition from it.
+    3. To use your logo, open the header, delete the name "Settle Y Lyf" and drag the **Site Logo** widget to the same place.
+
+    The links come from Appearance → Menus → "Settle Y Lyf menu". Tablets and phones show the menu button with "List your business" beside it. In the editor that second button looks grey on the desktop view because it is hidden there. The header stays at the top while people scroll; the note in the "Header styles" widget says how to switch that off.
+
+    The layout, links and import were tested on Elementor 4.4.3 with a stand-in for the Pro Nav Menu widget, because Elementor Pro needs a licence. Every setting name was checked against Elementor's own list.
+13. **Design.** Build the footer and other pages in Elementor with the shortcodes below. Set the main and accent colours in Settings → Look.
+14. **Cron.** WordPress runs scheduled jobs (search alerts, follow-up reminders, featured expiry) when people visit the site. On a live site, ask your host for a real cron job that calls `wp-cron.php` every 5–15 minutes.
 
 ---
 
