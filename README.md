@@ -144,6 +144,8 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
     **Without importing:** paste all of `elementor/settle-y-lyf-header.html` into one HTML widget in a Theme Builder header. This version matches the home page HTML and has a simple menu: every word links straight to its page. On phones the menu rolls down. For a white bar, change `class="syl-hd"` to `class="syl-hd white"`. It needs no menu widget, but its links are typed in the code, so changes under Appearance → Menus do not reach it. Members see My dashboard; Log out is inside the dashboard.
 
     The layout, links and import were tested on Elementor 4.4.3 with a stand-in for the Pro Nav Menu widget, because Elementor Pro needs a licence. Every setting name was checked against Elementor's own list.
+
+    **Sell your business page.** Open the page with Elementor, delete what is on it, and paste all of `elementor/settle-y-lyf-sell.html` into one HTML widget, as an Administrator, with Page Layout set to "Elementor Full Width". The `[syl_sell]` form is inside the code: WordPress runs it with the rest of the page, and the code shows it in steps with a live preview of the listing. If the form also sits in another widget on the page, only one is shown.
 13. **Design.** Build the footer and other pages in Elementor with the shortcodes below. Set the main and accent colours in Settings → Look.
 14. **Cron.** WordPress runs scheduled jobs (search alerts, follow-up reminders, featured expiry) when people visit the site. On a live site, ask your host for a real cron job that calls `wp-cron.php` every 5–15 minutes.
 

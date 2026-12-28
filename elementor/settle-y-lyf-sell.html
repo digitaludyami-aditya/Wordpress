@@ -1,0 +1,400 @@
+<!-- Settle Y Lyf "Sell your business" page: paste all of this into one Elementor HTML widget. The listing form is inside it. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+
+<div class="syl-sl">
+
+  <!-- 1. TOP -->
+  <section class="top">
+    <div class="wrap top-grid">
+      <div class="top-text">
+        <h1>Sell your business without telling the whole market.</h1>
+        <p>Buyers see the industry, the city and figures in ranges. Your name opens only to a buyer you approve, after they sign an NDA.</p>
+        <p class="btns"><a class="btn" href="#list">Start my listing</a> <a class="btn line" href="/business-valuation/">See what it is worth</a></p>
+        <p class="fee" hidden></p>
+      </div>
+      <div class="shop"><img src="https://images.pexels.com/photos/35704495/pexels-photo-35704495.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1000&h=900" alt="Shop owner sitting at his counter" width="1000" height="900" fetchpriority="high"><span class="door" aria-hidden="true"><b>SELL</b></span></div>
+    </div>
+  </section>
+  <div class="facts"><ul class="wrap"><li>You choose which buyers see your name</li><li>Our team checks the listing before it goes live</li><li>The buyer pays you directly</li></ul></div>
+
+  <!-- 2. THE FORM: your own listing form appears here, in steps -->
+  <section class="list" id="list">
+    <div class="wrap">
+      <h2>List your business in a few short steps</h2>
+      <p class="lead">Keep last year’s sales and profit to hand. If you are not sure about the price, ask us for a valuation inside the form.</p>
+      <div class="desk">
+        <!-- YOUR LISTING FORM: keep the next line exactly as it is -->
+        <div class="slot">[syl_sell]</div>
+        <aside class="side" hidden>
+          <p class="side-title">What every buyer sees</p>
+          <article class="card">
+            <div class="cover"><img alt="" hidden><p>Your photo stays behind the shutter until you add one.</p><span class="door"><b data-see="industry">Your trade</b></span></div>
+            <div class="about">
+              <p data-see="place">Industry and city</p>
+              <h3 data-see="title">Your headline appears here</h3>
+              <dl><div><dt>Asking</dt><dd data-see="price">…</dd></div><div><dt>Revenue</dt><dd data-see="revenue">…</dd></div><div><dt>Profit</dt><dd data-see="profit">…</dd></div></dl>
+              <p data-see="foot">Type of sale</p>
+            </div>
+          </article>
+          <p class="warn" role="status" hidden></p>
+          <div class="safe">
+            <p class="side-title">Hidden until you approve a buyer</p>
+            <ul><li data-safe="syl[business_name]">Business name<i></i></li><li data-safe="syl[address]">Address<i></i></li><li data-safe="syl[revenue_exact],syl[profit_exact]">Exact figures<i></i></li><li data-safe="syl[private_notes],syl[website]">Website and details<i></i></li></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AFTER THE FORM -->
+  <section class="next">
+    <div class="wrap">
+      <h2>What happens after you send it</h2>
+      <ol>
+        <li><h3>We check it</h3><p>Our team reviews your listing and your advisor calls you. Then it goes live.</p></li>
+        <li><h3>Buyers ask for details</h3><p>You approve each buyer. They sign the NDA online before anything private opens.</p></li>
+        <li><h3>You agree a price</h3><p>Share view-only documents and trade offers in a private deal room. The buyer pays you directly.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. QUESTIONS -->
+  <section class="ask">
+    <div class="wrap ask-grid">
+      <h2>Questions sellers ask</h2>
+      <div>
+        <details open><summary>Who can see my name?</summary><p>Our team, and the buyers you approve once they have signed the NDA. Everyone else sees the industry, the city and ranges.</p></details>
+        <details><summary>What if I don’t know my price?</summary><p>Tick “I need a valuation before I set a price” in the form, or <a href="/business-valuation/">see a free price range</a> first.</p></details>
+        <details><summary>What does it cost?</summary><p>The listing fee is shown before you pay, and you get a GST invoice. If we cannot list your business, the refund policy applies.</p></details>
+        <details><summary>Can I change the listing later?</summary><p>Yes, from your dashboard. Our team checks changes to a live listing before they appear.</p></details>
+        <details><summary>How do I get paid?</summary><p>The buyer pays you directly. The money for the sale does not pass through this website.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TALK FIRST -->
+  <section class="talk">
+    <div class="wrap"><h2>Rather talk to someone first?</h2><p><a class="btn dark" href="/contact/">Talk to an advisor</a></p></div>
+  </section>
+</div>
+
+<style>
+/* Colours: change them once here */
+.syl-sl{--night:#061d38;--blue:#0b3d6e;--sky:#1769b0;--green:#0c6b5f;--gold:#f2a541;--paper:#eef3f5;--text:#14202e;--soft:#4a5868;--line:#d2dce2;--roll:cubic-bezier(.65,0,.15,1);
+  --slats:repeating-linear-gradient(180deg,rgba(255,255,255,.2) 0 1px,rgba(255,255,255,.05) 2px 8px,rgba(0,0,0,.1) 13px,rgba(0,0,0,.34) 16px,rgba(0,0,0,.34) 17px);
+  --fine:repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 1px,transparent 2px 6px,rgba(0,0,0,.2) 10px,rgba(0,0,0,.2) 11px);
+  color:var(--text);background:#fff;font:400 18px/1.55 'Anek Latin',Mukta,sans-serif;overflow-x:clip}
+.syl-sl *,.syl-sl *::before,.syl-sl *::after{box-sizing:border-box}
+.syl-sl [hidden]{display:none!important}
+.syl-sl>section{position:relative;padding:96px 0;scroll-margin-top:40px}
+.syl-sl .wrap{position:relative;max-width:1188px;margin:0 auto;padding:0 24px}
+.syl-sl :is(h1,h2,h3){margin:0;font-family:inherit;font-weight:700;letter-spacing:-.02em;color:inherit;text-wrap:balance}
+.syl-sl h1{font-size:clamp(40px,4.5vw,68px);line-height:.98}
+.syl-sl h2{font-size:clamp(32px,3.8vw,52px);line-height:1.04;color:var(--blue)}
+.syl-sl p{margin:14px 0 0}
+.syl-sl :is(ul,ol,dl,dd){margin:0;padding:0;list-style:none}
+.syl-sl img{display:block;max-width:none}
+.syl-sl :is(a,button,input,select,textarea,summary,h3):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.syl-sl .btn,.syl-sl .syl .syl-btn{display:inline-block;width:auto;min-height:0;margin:0;padding:13px 26px 11px;border:2px solid var(--gold);border-radius:8px;background:var(--gold);color:#1c1300!important;font:600 18px/24px 'Anek Latin',sans-serif;text-align:center;text-decoration:none;cursor:pointer;filter:none;transition:background .2s,color .2s,transform .2s}
+.syl-sl .btn:hover,.syl-sl .syl .syl-btn:hover{border-color:#ffc171;background:#ffc171;filter:none}
+.syl-sl .btn:active{transform:scale(.97)}
+.syl-sl .btn.line{border-color:currentColor;background:none;color:inherit!important}
+.syl-sl .btn.line:hover{border-color:#fff;background:#fff;color:var(--night)!important}
+.syl-sl .btn.dark{border-color:var(--night);background:var(--night);color:#fff!important}
+.syl-sl .btn.dark:hover{border-color:var(--blue);background:var(--blue)}
+.syl-sl .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Shutters */
+.syl-sl .door{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;border-bottom:12px solid rgba(0,0,0,.35);background:var(--green);color:#fff;overflow:hidden;transition:transform 1.1s var(--roll)}
+.syl-sl .door::after{content:"";position:absolute;inset:0;background:var(--slats)}
+.syl-sl .door b{font-weight:800;font-stretch:80%;line-height:.92;text-align:center;text-transform:uppercase}
+
+/* 1. Top */
+.syl-sl>.top{padding:0;background:var(--night);color:#fff}
+.syl-sl .top-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;max-width:none;padding:0 0 0 max(24px,calc((100% - 1140px)/2))}
+.syl-sl .top-text{align-self:center;padding:64px 0}
+.syl-sl .top-text p{max-width:32em;font-size:20px;color:#c6d6e6}
+.syl-sl .top-text .fee{margin-top:18px;font-size:17px}
+.syl-sl .shop{position:relative;height:min(600px,calc(100vh - 160px));min-height:460px;background:var(--green);overflow:hidden}
+.syl-sl .shop img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.syl-sl .shop::before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:24px;background:linear-gradient(rgba(255,255,255,.22),rgba(0,0,0,.35)),var(--green);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.syl-sl .shop .door{transform:translateY(-88%)}
+.syl-sl .shop .door b{font-size:clamp(110px,15vw,210px)}
+.syl-sl .shop.shut .door{transform:none}
+.syl-sl .facts{background:var(--gold);color:#1c1300}
+.syl-sl .facts ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 32px;padding-top:20px;padding-bottom:17px;font-size:19px;font-weight:600;line-height:1.3}
+
+/* 2. Form */
+.syl-sl .lead{max-width:36em;font-size:20px;color:var(--soft)}
+.syl-sl .desk{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:36px}
+.syl-sl .desk:not(:has(.side:not([hidden]))){grid-template-columns:minmax(0,1fr)}
+.syl-sl .wait{margin:0;padding:60px 24px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--soft)}
+.syl-sl .syl{max-width:none;margin:0;color:var(--text);font:400 18px/1.5 'Anek Latin',sans-serif}
+.syl-sl .syl .syl-steps{display:none}
+.syl-sl .syl .syl-form{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.syl-sl .syl .syl-form-section{margin:0;padding:30px 32px 14px;border:0;border-radius:0 0 12px 12px;background:var(--paper);animation:syl-sl-in .4s var(--roll)}
+@keyframes syl-sl-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.syl-sl .syl h3{font-size:30px;line-height:1.1;color:var(--blue)}
+.syl-sl .syl h3:focus{outline:0}
+.syl-sl .syl :is(.syl-help,small){font-size:16px;line-height:1.4;color:var(--soft)}
+.syl-sl .syl h3+.syl-help{margin:4px 0 20px;font-size:18px}
+.syl-sl .syl .syl-cols{gap:0 20px}
+.syl-sl .syl .syl-field{margin:0 0 20px}
+.syl-sl .syl :is(.syl-field label,.syl-upload>label){margin:0 0 5px;font-size:17px;font-weight:600;line-height:1.35}
+.syl-sl .syl :is(input:not([type=checkbox],[type=file],[type=hidden]),select,textarea){min-height:50px;padding:11px 14px 9px;border:1px solid #8696a3;border-radius:8px;background-color:#fff;font:400 18px/1.4 'Anek Latin',sans-serif}
+.syl-sl .syl textarea{min-height:120px}
+.syl-sl .syl input[type=file]{padding:12px;border:2px dashed #8696a3;border-radius:8px;background:#fff;font:400 17px/1.4 'Anek Latin',sans-serif}
+.syl-sl .syl input[type=file]::file-selector-button{margin-right:14px;padding:9px 16px 7px;border:0;border-radius:6px;background:var(--green);color:#fff;font:600 16px/20px 'Anek Latin',sans-serif;cursor:pointer}
+.syl-sl .syl .syl-form-section h3+.syl-check{margin-top:20px}
+.syl-sl .syl .syl-check{gap:12px;margin:0 0 14px;font-size:17px;font-weight:400;line-height:1.45}
+.syl-sl .syl input[type=checkbox]{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--green)}
+.syl-sl .syl .syl-field label:has(input[type=checkbox]){display:flex;gap:12px;align-items:flex-start;padding-top:32px}
+.syl-sl .syl .syl-consents{margin:18px 0;padding:18px 18px 4px;border-radius:8px;background:#fff}
+.syl-sl .syl .syl-fee{margin:16px 0 0;padding:16px 18px 13px;border-radius:8px;background:#fff1d9;font-size:17px;color:var(--text)}
+.syl-sl .syl .syl-notice{margin:0 0 18px;font-size:17px}
+/* Steps above the form */
+.syl-sl .bar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.syl-sl .bar button{position:relative;margin:0;padding:14px 12px 16px;border:0;border-radius:10px 10px 0 0;background:#dfe8ec;color:var(--soft);font:600 16px/19px 'Anek Latin',sans-serif;text-align:left;white-space:normal;cursor:pointer;transition:background .25s,color .25s}
+.syl-sl .bar button:is(:hover,:focus){background:#cfdde3;color:var(--text)}
+.syl-sl .bar button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--fine),var(--green);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--roll)}
+.syl-sl .bar .done::after,.syl-sl .bar [aria-current]::after{transform:none}
+.syl-sl .bar .done{color:var(--green)}
+.syl-sl .bar [aria-current],.syl-sl .bar [aria-current]:is(:hover,:focus){background:var(--paper);color:var(--blue)}
+.syl-sl .walk{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.syl-sl .walk .btn.line{color:var(--blue)!important}
+.syl-sl .walk .btn.line:hover{border-color:var(--blue);background:var(--blue);color:#fff!important}
+.syl-sl .walk>:not(:first-child){margin-left:auto}
+.syl-sl .count{display:none}
+/* What buyers see */
+.syl-sl .side{position:sticky;top:104px}
+.syl-sl .side-title{margin:0 0 10px;font-weight:600;color:var(--blue)}
+.syl-sl .card{border-radius:12px;background:var(--paper);overflow:hidden}
+.syl-sl .cover{position:relative;height:150px;overflow:hidden;background:var(--night);color:#c6d6e6}
+.syl-sl .cover img{width:100%;height:100%;object-fit:cover}
+.syl-sl .cover p{position:absolute;inset:auto 18px 16px;margin:0;font-size:16px;line-height:1.35}
+.syl-sl .cover .door{border-bottom-width:8px}
+.syl-sl .cover .door::after{background:var(--fine)}
+.syl-sl .cover .door b{padding:0 16px;font-size:32px}
+.syl-sl .cover.photo .door{transform:translateY(-101%)}
+.syl-sl .about{padding:18px 20px 15px}
+.syl-sl .about p{margin:0;font-size:16px;line-height:1.4;color:var(--soft)}
+.syl-sl .about h3{margin:3px 0 14px;font-size:23px;line-height:1.14;letter-spacing:-.01em;color:var(--blue);overflow-wrap:anywhere}
+.syl-sl .about dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:12px}
+.syl-sl .about dt{font-size:16px;font-weight:400;line-height:1.3;color:var(--soft)}
+.syl-sl .about dd{font-size:19px;font-weight:600;line-height:1.25}
+.syl-sl .about dl>div:first-child dd{color:var(--green)}
+.syl-sl .about p:last-child{padding-top:9px;border-top:1px solid var(--line)}
+.syl-sl .flash{animation:syl-sl-new .7s}
+@keyframes syl-sl-new{from{background:#ffdfa8}}
+.syl-sl .warn{margin:14px 0 0;padding:14px 16px 11px;border-radius:8px;background:#fdecea;color:#7d1a14;font-size:17px;line-height:1.4}
+.syl-sl .safe{margin-top:16px;padding:18px 20px 12px;border-radius:12px;background:var(--night);color:#d5e2ee}
+.syl-sl .safe .side-title{color:#fff}
+.syl-sl .safe li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0 7px;border-top:1px solid rgba(255,255,255,.16);font-size:17px;line-height:1.3}
+.syl-sl .safe i{position:relative;flex:none;width:104px;height:22px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.syl-sl .safe i::before{content:"";position:absolute;inset:0;background:var(--fine),var(--green);transform:translateY(-101%);transition:transform .6s var(--roll)}
+.syl-sl .safe .in i::before{transform:none}
+
+/* 3. After */
+.syl-sl>.next{background:var(--blue);color:#d5e2ee}
+.syl-sl .next :is(h2,h3){color:#fff}
+.syl-sl .next ol{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:44px;counter-reset:n}
+.syl-sl .next li{position:relative;padding-top:74px;counter-increment:n}
+.syl-sl .next li::before{content:counter(n);position:absolute;top:0;left:0;display:grid;place-items:center;width:52px;height:52px;padding-top:4px;border-radius:8px;background:var(--fine),var(--gold);color:#1c1300;font-size:26px;font-weight:800;line-height:1}
+.syl-sl .next li:not(:last-child)::after{content:"";position:absolute;top:24px;left:68px;right:-28px;height:4px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--roll) .2s}
+.syl-sl .next li:nth-child(2)::after{transition-delay:1s}
+.syl-sl .next.seen li::after{transform:none}
+.syl-sl .next h3{font-size:28px;line-height:1.1}
+.syl-sl .next p{margin-top:8px}
+
+/* 4. Questions */
+.syl-sl .ask-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}
+.syl-sl details{border-top:1px solid var(--line)}
+.syl-sl details:last-child{border-bottom:1px solid var(--line)}
+.syl-sl summary{display:flex;justify-content:space-between;gap:20px;padding:19px 0 15px;font-size:21px;font-weight:600;line-height:1.3;color:var(--blue);list-style:none;cursor:pointer}
+.syl-sl summary::-webkit-details-marker{display:none}
+.syl-sl summary::after{content:"";flex:none;width:11px;height:11px;margin:5px 6px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .3s var(--roll)}
+.syl-sl details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.syl-sl details p{max-width:36em;margin:0 0 20px;color:var(--soft)}
+.syl-sl details a{color:var(--blue);font-weight:600}
+
+/* 5. Talk first */
+.syl-sl>.talk{padding:56px 0;background:var(--gold)}
+.syl-sl .talk .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.syl-sl .talk h2{color:#1c1300;font-size:clamp(28px,3vw,40px)}
+.syl-sl .talk p{margin:0}
+
+@media(max-width:1024px){
+  .syl-sl>section{padding:72px 0}
+  .syl-sl .top-grid{gap:32px}
+  .syl-sl .shop{height:480px}
+  .syl-sl .desk{grid-template-columns:minmax(0,1fr)}
+  .syl-sl .side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+  .syl-sl .side>.side-title{grid-column:1/-1}
+  .syl-sl .safe{margin:0}
+  .syl-sl .warn{grid-column:1/-1;grid-row:2;margin:0 0 14px}
+  .syl-sl .next ol{gap:28px}
+}
+@media(max-width:767px){
+  .syl-sl>section{padding:56px 0}
+  .syl-sl .wrap{padding-left:20px;padding-right:20px}
+  .syl-sl .top-grid{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+  .syl-sl .top-text{padding:40px 20px 32px}
+  .syl-sl .top-text p{font-size:18px}
+  .syl-sl .top-text .fee{font-size:16px}
+  .syl-sl .shop{height:270px;min-height:0}
+  .syl-sl .shop .door b{font-size:120px}
+  .syl-sl .facts ul{grid-template-columns:1fr;gap:6px;font-size:18px}
+  .syl-sl .desk{margin-top:26px}
+  .syl-sl .bar button{padding:0;height:26px;font-size:0;border-radius:6px 6px 0 0}
+  .syl-sl .count{display:block;margin:0 0 8px;font-weight:600;color:var(--green)}
+  .syl-sl .syl .syl-form-section{padding:24px 18px 8px;margin:0}
+  .syl-sl .syl .syl-field label:has(input[type=checkbox]){padding-top:0}
+  .syl-sl .walk .btn,.syl-sl .walk .syl-btn{flex:1 1 100%}
+  .syl-sl .walk>:first-child:not(:last-child){order:2}
+  .syl-sl .side{display:block}
+  .syl-sl .safe{margin-top:16px}
+  .syl-sl .next ol,.syl-sl .ask-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .syl-sl .next li{min-height:52px;padding:2px 0 0 72px}
+  .syl-sl .next li:not(:last-child)::after{top:62px;bottom:-20px;left:24px;right:auto;width:4px;height:auto;transform:scaleY(0);transform-origin:top}
+}
+@media(prefers-reduced-motion:reduce){.syl-sl *,.syl-sl *::before,.syl-sl *::after{animation:none!important;transition:none!important}}
+
+/* Full width inside Elementor, and no page title above */
+.e-con:has(>.elementor-widget-html .syl-sl),.e-con:has(>.e-con-inner>.elementor-widget-html .syl-sl){padding:0!important}
+.e-con>.e-con-inner:has(>.elementor-widget-html .syl-sl){max-width:none!important;padding:0!important}
+.elementor-section:has(.syl-sl)>.elementor-container{max-width:none!important}
+.elementor-section:has(.syl-sl) .elementor-widget-wrap{padding:0!important}
+body:has(.syl-sl) .page-header,body:has(.syl-sl) .entry-header{display:none}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', start);
+if (document.readyState !== 'loading') start();
+function start() {
+  var page = document.querySelector('.syl-sl');
+  if (!page || page.dataset.ready) return;
+  page.dataset.ready = '1';
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, from) { return (from || page).querySelector(s); }
+  function all(s, from) { return [].slice.call((from || page).querySelectorAll(s)); }
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  // The shutter at the top rolls up
+  if (!calm) { $('.shop').classList.add('shut'); setTimeout(function () { $('.shop').classList.remove('shut'); }, 700); }
+  // The line between the three steps
+  if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { $('.next').classList.add('seen'); o.disconnect(); } }, { rootMargin: '-20%' }); o.observe($('.next')); } else $('.next').classList.add('seen');
+
+  /* ---- The listing form ---- */
+  var slot = $('.slot'), sell = $('.syl-sell', slot), others = [].filter.call(document.querySelectorAll('.syl-sell'), function (f) { return !page.contains(f); });
+  function say(words) { slot.replaceChildren(make('p', 'wait', words)); }
+  if (document.body.classList.contains('elementor-editor-active')) { if (!sell) say('The listing form appears here on the live page.'); return; }
+  if (!sell && others.length) { sell = others.shift(); var from = sell.parentNode; slot.replaceChildren(sell); others.push(from); } // The form was in its own widget: bring it here
+  others.forEach(function (o) { // Only one form on the page
+    var w = o.closest('.elementor-widget') || o;
+    if (o.matches('.syl-sell')) o.remove();
+    if (!w.textContent.trim()) { var row = w.closest('.e-con, .elementor-section'); w.remove(); if (row && !row.contains(page) && !row.querySelector('.elementor-widget')) row.remove(); }
+  });
+  if (!sell) {
+    if (document.body.classList.contains('admin-bar')) return say('The form did not load here. Check that the Settle Y Lyf Core plugin is active, then add a Shortcode widget with the syl_sell shortcode below this code.');
+    say('To list your business, '); var link = make('a', '', 'talk to an advisor'); link.href = '/contact/'; $('.wait').append(link, '.');
+    return;
+  }
+
+  /* ---- One step at a time ---- */
+  var form = $('form.syl-form', sell), parts = all('.syl-form-section', form), send = $('button[type=submit]', form), fee = $('.syl-fee', form), now = 0;
+  if (!form || parts.length < 2 || !send) return;
+  function field(name) { return form.elements[name]; }
+  function text(name) { var f = field(name); return !f ? '' : f.tagName === 'SELECT' ? (f.value ? f.options[f.selectedIndex].text : '') : f.value.trim(); }
+  var account = field('syl_account[email]') && field('syl_account[email]').closest('.syl-form-section');
+  if (account) { parts[parts.length - 1].before(account); parts = all('.syl-form-section', form); } // Ask about the business first, the account later
+  var bar = make('div', 'bar'), walk = make('div', 'walk'), back = make('button', 'btn line', 'Back'), next = make('button', 'btn');
+  back.type = next.type = 'button';
+  bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Steps');
+  parts.forEach(function (part, i) {
+    var name = $('h3', part).textContent.trim(), b = make('button', '', (i + 1) + '. ' + name);
+    b.type = 'button'; b.setAttribute('aria-label', 'Step ' + (i + 1) + ' of ' + parts.length + ': ' + name);
+    b.addEventListener('click', function () { if (i <= now) go(i, true); else { for (var k = now; k < i; k++) if (stuck(k)) return; go(i, true); } });
+    bar.append(b); $('h3', part).tabIndex = -1;
+  });
+  var tally = make('p', 'count'); parts[0].before(tally, bar);
+  send.classList.remove('syl-btn--block');
+  if (fee) parts[parts.length - 1].append(fee);
+  send.before(walk); walk.append(back, next, send);
+
+  function wrong(i) { return all('input, select, textarea', parts[i]).filter(function (f) { return f.willValidate && !f.validity.valid; })[0]; }
+  function stuck(i) { var f = wrong(i); if (!f) return false; if (i !== now) go(i); setTimeout(function () { f.reportValidity(); }, 30); return true; }
+  function go(i, move) {
+    now = i;
+    parts.forEach(function (part, k) { part.hidden = k !== i; });
+    all('button', bar).forEach(function (b, k) { b.classList.toggle('done', k < i || (k !== i && b.classList.contains('done') && !wrong(k))); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    tally.textContent = 'Step ' + (i + 1) + ' of ' + parts.length;
+    var last = i === parts.length - 1;
+    back.hidden = !i; next.hidden = last; send.hidden = !last;
+    if (!last) next.textContent = 'Next: ' + $('h3', parts[i + 1]).textContent.trim();
+    if (move) {
+      $('h3', parts[i]).focus({ preventScroll: true });
+      var y = bar.getBoundingClientRect().top;
+      if (y < 90 || y > innerHeight * .5) scrollTo({ top: y + pageYOffset - 100, behavior: calm ? 'auto' : 'smooth' });
+    }
+  }
+  back.addEventListener('click', function () { go(now - 1, true); });
+  next.addEventListener('click', function () { if (!stuck(now)) go(now + 1, true); });
+  form.addEventListener('keydown', function (e) { // Enter goes to the next step instead of sending the form too early
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && now < parts.length - 1) { e.preventDefault(); next.click(); }
+  });
+  var caught;
+  form.addEventListener('invalid', function (e) { // Something is missing in a step that is closed: open that step
+    var i = parts.indexOf(e.target.closest('.syl-form-section'));
+    if (caught || i < 0 || i === now) return;
+    caught = true; setTimeout(function () { caught = false; stuck(i); }, 0);
+  }, true);
+  go(0);
+  var notice = $('.syl-notice', sell);
+  if (notice && notice.matches('.syl-notice--error')) for (var k = 0; k < parts.length; k++) if (wrong(k)) { go(k); break; }
+  if (notice) { // The page has come back with a message: show it at once
+    var toNotice = function () { scrollTo({ top: notice.getBoundingClientRect().top + pageYOffset - 130, behavior: 'instant' }); };
+    toNotice(); addEventListener('load', function () { setTimeout(toNotice, 60); });
+  }
+
+  // Ask before leaving with a half-filled form
+  var typed = false;
+  form.addEventListener('input', function () { typed = true; });
+  form.addEventListener('submit', function () { typed = false; });
+  addEventListener('beforeunload', function (e) { if (typed) e.preventDefault(); });
+
+  // The listing fee, taken from the form so the two always match
+  var price = fee && ($('ins .amount', fee) || $('.amount', fee));
+  if (price) { $('.fee').textContent = 'Listing fee: ' + price.textContent.trim() + '. You pay after you finish the form.'; $('.fee').hidden = false; }
+
+  /* ---- What every buyer sees ---- */
+  $('.side').hidden = false;
+  function rupees(n) { return n >= 1e7 ? '₹' + +(n / 1e7).toFixed(2) + ' Cr' : n >= 1e5 ? '₹' + +(n / 1e5).toFixed(2) + ' L' : '₹' + Math.round(n).toLocaleString('en-IN'); }
+  function see(name, value, empty) {
+    var e = $('[data-see="' + name + '"]'), t = value || empty;
+    if (e.textContent === t) return;
+    e.textContent = t;
+    if (value) { e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); }
+  }
+  function preview() {
+    var ask = parseFloat(text('syl[price]')), need = field('syl[need_valuation]'), years = text('syl[years_running]'), staff = text('syl[employees]');
+    if (need && need.length) need = need[need.length - 1];
+    see('industry', text('syl[industry]'), 'Your trade');
+    see('place', [text('syl[industry]'), text('syl[city]')].filter(Boolean).join(' · '), 'Industry and city');
+    see('title', text('syl[title]'), 'Your headline appears here');
+    see('price', ask > 0 ? rupees(ask) : need && need.checked ? 'On request' : '', '…');
+    see('revenue', text('syl[revenue_band]'), '…');
+    see('profit', text('syl[profit_band]'), '…');
+    see('foot', [text('syl[deal_type]'), years && years + (years === '1' ? ' year' : ' years'), staff && staff + ' staff'].filter(Boolean).join(' · '), 'Type of sale');
+    all('[data-safe]').forEach(function (li) { li.classList.toggle('in', li.dataset.safe.split(',').some(function (n) { return text(n); })); });
+    // Warns when the public words give the business away
+    var open = [text('syl[title]'), text('syl[description]'), text('syl[highlights]')].join(' '), name = text('syl[business_name]').replace(/\b(pvt|private|ltd|limited|llp|opc)\b\.?/gi, '').trim(), say = '';
+    if (name.length > 3 && open.toLowerCase().indexOf(name.toLowerCase()) >= 0) say = 'Your business name is in the words every buyer sees. Take it out to stay anonymous.';
+    else if (/[^\s@]+@[^\s@]+\.\w|(www\.|https?:)|(\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/i.test(open)) say = 'There is a phone number, email or website in the words every buyer sees. Take it out to stay anonymous.';
+    var w = $('.warn'); if (w.textContent !== say) w.textContent = say; w.hidden = !say;
+  }
+  form.addEventListener('input', preview); form.addEventListener('change', preview);
+  var file = field('syl_file_cover');
+  if (file) file.addEventListener('change', function () { var img = $('.cover img'), f = file.files[0]; if (f && /^image\//.test(f.type)) { img.src = URL.createObjectURL(f); img.hidden = false; $('.cover').classList.add('photo'); } else { img.hidden = true; $('.cover').classList.remove('photo'); } });
+  preview();
+}
+</script>
