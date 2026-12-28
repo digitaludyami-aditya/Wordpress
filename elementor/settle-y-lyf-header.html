@@ -1,76 +1,226 @@
 <!-- Settle Y Lyf header: paste all of this into one Elementor HTML widget -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600&family=Mukta:wght@500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
 
+<!-- For a white bar, change class="syl-hd" to class="syl-hd white" -->
 <div class="syl-hd">
-  <div class="syl-hd-bar">
+  <div class="bar">
 
     <!-- LOGO: to use your logo, replace the words Settle Y Lyf with
          <img src="PASTE-YOUR-LOGO-ADDRESS-HERE" alt="Settle Y Lyf"> -->
-    <a class="syl-hd-name" href="/">Settle Y Lyf</a>
+    <a class="name" href="/">Settle Y Lyf</a>
 
-    <button class="syl-hd-toggle" type="button" aria-expanded="false" aria-controls="syl-hd-links" aria-label="Menu">
-      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="syl-hd-open" d="M3 6h18M3 12h18M3 18h18"/><path class="syl-hd-close" d="M5 5l14 14M19 5L5 19"/></svg>
-    </button>
+    <!-- MENU: change the words or the addresses here -->
+    <div class="sheet"><nav id="syl-hd-menu" aria-label="Main menu">
 
-    <!-- LINKS: change the words or the addresses here -->
-    <nav id="syl-hd-links" class="syl-hd-links" aria-label="Main menu">
-      <a href="/buy-a-business/">Buy a business</a>
-      <a href="/business-valuation/">Valuation</a>
-      <a href="/contact/">Contact</a>
-      <a class="syl-hd-guest" href="/log-in/">Log in</a>
-      <a class="syl-hd-guest" href="/sign-up/">Sign up</a>
-      <a class="syl-hd-member" href="/dashboard/">My dashboard</a>
-    </nav>
+      <div class="item" style="--c:#1769b0">
+        <a class="head" href="/buy-a-business/" aria-controls="syl-hd-buy">Buy<span> a business</span></a>
+        <div class="drop" id="syl-hd-buy"><div class="roll"><div class="in buy">
+          <div>
+            <p class="title">Find a business</p>
+            <form action="/buy-a-business/" method="get" role="search"><input type="search" name="q" placeholder="Business type or keyword" aria-label="Business type or keyword"><button type="submit">Search</button></form>
+            <p class="pills"><a href="/buy-a-business/?city=mumbai">Mumbai</a><a href="/buy-a-business/?city=delhi-ncr">Delhi NCR</a><a href="/buy-a-business/?city=bengaluru">Bengaluru</a><a href="/buy-a-business/?city=pune">Pune</a><a href="/buy-a-business/?city=hyderabad">Hyderabad</a></p>
+            <a class="all" href="/buy-a-business/">See all businesses</a>
+          </div>
+          <div>
+            <p class="title">By industry</p>
+            <ul class="trades">
+              <li><a href="/buy-a-business/?industry=manufacturing">Manufacturing</a></li>
+              <li><a href="/buy-a-business/?industry=food-and-restaurants">Food and restaurants</a></li>
+              <li><a href="/buy-a-business/?industry=retail">Retail</a></li>
+              <li><a href="/buy-a-business/?industry=healthcare-and-pharma">Healthcare and pharma</a></li>
+              <li><a href="/buy-a-business/?industry=it-and-software">IT and software</a></li>
+              <li><a href="/buy-a-business/?industry=hospitality-and-travel">Hospitality and travel</a></li>
+            </ul>
+          </div>
+          <div class="now" hidden><p class="title">On sale now</p><ul></ul></div>
+        </div></div></div>
+      </div>
 
-    <a class="syl-hd-cta" href="/sell-your-business/">List your business</a>
+      <div class="item" style="--c:#0c6b5f">
+        <a class="head" href="/sell-your-business/" aria-controls="syl-hd-sell">Sell<span> a business</span></a>
+        <div class="drop" id="syl-hd-sell"><div class="roll"><div class="in sell">
+          <a class="poster" href="/sell-your-business/"><img data-src="https://images.pexels.com/photos/35704495/pexels-photo-35704495.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=560" alt=""><b>List my business</b><small>You see the fee before you pay.</small></a>
+          <ul class="rows">
+            <li><a href="/#how"><b>How a sale works</b><small>Four steps, with your name kept private until the NDA is signed.</small></a></li>
+            <li><a href="/#syl-t1"><b>Is my business ready to sell?</b><small>Eight checks, and what to fix first.</small></a></li>
+            <li><a href="/business-valuation/"><b>What is my business worth?</b><small>See a price range for free, without an account.</small></a></li>
+            <li><a href="/contact/"><b>Talk to an advisor</b><small>Leave your number and we will call you back.</small></a></li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="item" style="--c:#f2a541">
+        <a class="head" href="/business-valuation/" aria-controls="syl-hd-tools">Free tools</a>
+        <div class="drop" id="syl-hd-tools"><div class="roll"><div class="in tools">
+          <a class="tile" href="/business-valuation/" style="--c:#f2a541;--ink:#1c1300"><span class="pic" aria-hidden="true"><i class="range"></i><em>WORTH</em></span><b>What is it worth?</b><small>Enter sales and profit, get a price range.</small></a>
+          <a class="tile" href="/#syl-t1" style="--c:#0c6b5f"><span class="pic" aria-hidden="true"><i class="ticks"></i><em>READY</em></span><b>Is it ready to sell?</b><small>Eight checks, and what to fix first.</small></a>
+          <a class="tile" href="/#syl-t2" style="--c:#1769b0"><span class="pic" aria-hidden="true"><i class="split"></i><em>AFFORD</em></span><b>Can I afford it?</b><small>Monthly loan payment and years to earn it back.</small></a>
+        </div></div></div>
+      </div>
+
+      <a class="head" href="/contact/">Contact</a>
+      <span class="gap"></span>
+      <a class="head guest" href="/log-in/">Log in</a>
+      <a class="head guest" href="/sign-up/">Sign up</a>
+      <a class="head member" href="/dashboard/">My dashboard</a>
+    </nav></div>
+
+    <a class="cta" href="/sell-your-business/">List your business</a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="syl-hd-menu" aria-label="Menu"><i></i></button>
   </div>
 </div>
 
 <style>
-/* Look */
-.syl-hd{position:relative;background:#fff;color:#0b3d6e;font-family:Mukta,sans-serif;font-size:18px;line-height:24px}
-.syl-hd *{box-sizing:border-box}
-.syl-hd::after{content:"";display:block;height:10px;background:#dbe8ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cg fill='none' stroke='%232c6aa3' stroke-width='.8'%3E%3Cpath d='M0 5Q10-2.2 20 5T40 5M0 5Q10 12.2 20 5T40 5M-10 5Q0-2.2 10 5T30 5T50 5M-10 5Q0 12.2 10 5T30 5T50 5'/%3E%3C/g%3E%3C/svg%3E") repeat-x 50% 0}
-.syl-hd-bar{display:flex;align-items:center;gap:12px;max-width:1188px;margin:0 auto;padding:12px 24px}
-.syl-hd .syl-hd-bar a{color:#0b3d6e;text-decoration:none;white-space:nowrap}
-.syl-hd .syl-hd-bar .syl-hd-name{margin-right:auto;font:600 32px/40px Eczar,serif}
-.syl-hd .syl-hd-name img{display:block;width:auto;height:auto;max-width:220px;max-height:48px}
-.syl-hd-links{display:flex}
-.syl-hd .syl-hd-links a{padding:12px;font-weight:500}
-.syl-hd .syl-hd-links a:hover,.syl-hd .syl-hd-links a[aria-current]{color:#072a4d;text-decoration:underline;text-decoration-color:#f2a541;text-decoration-thickness:3px;text-underline-offset:7px}
-.syl-hd .syl-hd-bar .syl-hd-cta{padding:12px 20px;border-radius:6px;background:#f2a541;color:#1c1300;font-weight:600}
-.syl-hd .syl-hd-bar .syl-hd-cta:hover{background:#ffbd66}
-.syl-hd a:focus-visible,.syl-hd button:focus-visible{outline:3px solid #0b3d6e;outline-offset:2px}
-.syl-hd button.syl-hd-toggle{display:none;order:3;align-items:center;justify-content:center;flex:none;width:46px;height:46px;margin:0;padding:0;border:0;border-radius:6px;background:#eaf1f0;color:#0b3d6e;cursor:pointer}
-.syl-hd button.syl-hd-toggle:hover,.syl-hd button.syl-hd-toggle:focus{background:#cfdadd;color:#0b3d6e}
-.syl-hd-toggle path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.syl-hd-toggle .syl-hd-close,.syl-hd-toggle[aria-expanded="true"] .syl-hd-open{display:none}
-.syl-hd-toggle[aria-expanded="true"] .syl-hd-close{display:inline}
+/* Colours: change them once here */
+.syl-hd{--bar:#061d38;--on:#fff;--night:#061d38;--blue:#0b3d6e;--gold:#f2a541;--text:#14202e;--soft:#4a5868;--line:#d2dce2;--roll:cubic-bezier(.65,0,.15,1);
+  --slats:repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 1px,transparent 2px 6px,rgba(0,0,0,.2) 10px,rgba(0,0,0,.2) 11px);
+  position:relative;background:var(--bar);color:var(--on);font:500 18px/24px 'Anek Latin',Mukta,sans-serif}
+.syl-hd.white{--bar:#fff;--on:#0b3d6e}
+.syl-hd *,.syl-hd *::before,.syl-hd *::after{box-sizing:border-box}
+.syl-hd [hidden]{display:none!important}
+.syl-hd a{color:inherit;text-decoration:none}
+.syl-hd p,.syl-hd ul{margin:0;padding:0;list-style:none}
+.syl-hd :is(a,button,input):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* The shutter box under the bar */
+.syl-hd::after{content:"";display:block;height:8px;background:linear-gradient(rgba(255,255,255,.3),rgba(0,0,0,.25)),#1769b0}
+/* Dims the page while a panel is open */
+.syl-hd::before{content:"";position:fixed;z-index:-1;inset:0;background:rgba(4,17,33,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.syl-hd.busy::before{opacity:1}
+
+.syl-hd .bar{display:flex;align-items:center;max-width:1188px;height:72px;margin:0 auto;padding:0 24px}
+.syl-hd .name{margin-right:22px;padding-top:4px;font-size:29px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-stretch:100%;transition:font-stretch .4s var(--roll)}
+.syl-hd .name:hover{font-stretch:112%}
+.syl-hd .name img{display:block;width:auto;height:auto;max-width:200px;max-height:48px}
+.syl-hd .sheet,.syl-hd .item{display:contents}
+.syl-hd nav{display:flex;flex:1;align-items:center;height:100%}
+.syl-hd .gap{flex:1}
+.syl-hd .head{position:relative;display:flex;align-items:center;height:100%;padding:4px 12px 0;white-space:pre}
+.syl-hd .head::before{content:"";position:absolute;left:12px;right:12px;bottom:0;height:5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--roll)}
+.syl-hd .head:is(:hover,[aria-expanded=true],[aria-current])::before{transform:none}
+.syl-hd .item .head::after{content:"";width:8px;height:8px;margin:-5px 0 0 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .35s var(--roll),margin .35s}
+.syl-hd .head[aria-expanded=true]::after{margin-top:4px;transform:rotate(225deg)}
+.syl-hd .cta{flex:none;margin-left:10px;padding:12px 20px 9px;border-radius:8px;background:var(--gold);color:#1c1300;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s}
+.syl-hd .cta:hover{background:#ffc171;color:#1c1300}
+.syl-hd .cta:active{transform:scale(.97)}
+.syl-hd .toggle{display:none}
 
 /* Visitors see Log in and Sign up. Members see My dashboard. */
-.syl-hd .syl-hd-member,.logged-in .syl-hd .syl-hd-guest{display:none}
-.logged-in .syl-hd .syl-hd-member{display:block}
+.syl-hd .member,.logged-in .syl-hd .guest{display:none}
+.logged-in .syl-hd .member{display:flex}
 
-/* Tablet and phone */
+/* What is inside the panels */
+.syl-hd .roll{color:var(--text)}
+.syl-hd .in{padding:36px 24px 38px}
+.syl-hd .title{margin-bottom:14px;font-size:24px;font-weight:700;line-height:28px;letter-spacing:-.01em;color:var(--blue)}
+.syl-hd small{display:block;margin-top:2px;font-size:16px;font-weight:400;line-height:22px;color:var(--soft)}
+.syl-hd form{display:flex;gap:8px;margin:0}
+.syl-hd input{flex:1;width:auto;min-width:0;height:50px;margin:0;padding:4px 14px 0;border:1px solid #8696a3;border-radius:8px;background:#fff;color:var(--text);font:400 17px/24px 'Anek Latin',sans-serif;transition:none}
+.syl-hd form button{margin:0;padding:4px 20px 0;border:0;border-radius:8px;background:#1769b0;color:#fff;font:600 17px/24px 'Anek Latin',sans-serif;cursor:pointer;transition:background .2s}
+.syl-hd form button:is(:hover,:focus){background:var(--blue);color:#fff}
+.syl-hd .pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.syl-hd .pills a{padding:8px 14px 5px;border:1px solid var(--line);border-radius:99px;font-size:16px;line-height:20px;transition:background .2s,color .2s}
+.syl-hd .pills a:hover{border-color:var(--blue);background:var(--blue);color:#fff}
+.syl-hd .all{display:inline-block;border-bottom:3px solid var(--gold);font-weight:600;color:var(--blue)}
+.syl-hd .trades a{display:block;padding:9px 0 6px;border-top:1px solid var(--line);transition:padding .25s var(--roll),color .2s}
+.syl-hd .trades a:hover{padding-left:10px;color:#1769b0}
+.syl-hd .now a{display:grid;grid-template-columns:52px 1fr auto;gap:0 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);line-height:21px}
+.syl-hd .now i{grid-row:span 2;height:52px;border-radius:6px;background:var(--slats),var(--c);overflow:hidden;transition:box-shadow .4s var(--roll)}
+.syl-hd .now a:hover i{box-shadow:inset 0 -30px 0 var(--night)}
+.syl-hd .now b{align-self:end;font-weight:600;color:var(--blue)}
+.syl-hd .now a:hover b{text-decoration:underline}
+.syl-hd .now strong{grid-area:1/3/3;font-weight:700;color:#0c6b5f;white-space:nowrap}
+.syl-hd .now small{align-self:start;margin:0;font-size:15px;line-height:20px}
+.syl-hd .poster{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;padding:22px 24px;border-radius:12px;background:var(--night);color:#fff;overflow:hidden}
+.syl-hd .poster img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .9s var(--roll)}
+.syl-hd .poster:hover img{transform:scale(1.05)}
+.syl-hd .poster::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(transparent 30%,rgba(4,17,33,.9))}
+.syl-hd .poster :is(b,small){position:relative;z-index:1;color:#fff}
+.syl-hd .poster b{font-size:30px;font-weight:700;line-height:34px}
+.syl-hd .rows a{display:block;padding:13px 0 11px;border-top:1px solid var(--line);transition:padding .25s var(--roll)}
+.syl-hd .rows li:first-child a{border-top:0}
+.syl-hd .rows a:hover{padding-left:12px}
+.syl-hd :is(.rows,.tile) b{display:block;font-size:20px;font-weight:600;line-height:25px;color:var(--blue)}
+.syl-hd .tile{display:block}
+.syl-hd .pic{position:relative;display:block;height:150px;margin-bottom:16px;border-radius:12px;background:var(--night);overflow:hidden}
+.syl-hd .pic em{position:absolute;inset:0;display:grid;place-items:center;padding-top:8px;background:var(--c);color:var(--ink,#fff);font-size:58px;font-style:normal;font-weight:800;font-stretch:80%;line-height:1;transition:transform .55s var(--roll)}
+.syl-hd .pic em::after{content:"";position:absolute;inset:0;border-bottom:9px solid rgba(0,0,0,.35);background:var(--slats)}
+.syl-hd .tile:is(:hover,:focus-visible) em{transform:translateY(-101%)}
+.syl-hd .pic i{position:absolute;left:12%;right:12%;top:50%}
+.syl-hd .range{height:14px;margin-top:-7px;border-radius:9px;background:linear-gradient(90deg,transparent 34%,var(--gold) 0 66%,transparent 0),rgba(255,255,255,.18)}
+.syl-hd .ticks{height:76px;margin-top:-38px;background:repeating-linear-gradient(180deg,#3aa695 0 12px,transparent 0 32px)}
+.syl-hd .ticks::after{content:"";position:absolute;left:62%;right:0;bottom:0;height:12px;background:#5b6f83}
+.syl-hd .split{height:30px;margin-top:-15px;border-radius:6px;background:linear-gradient(90deg,var(--gold) 52%,#3aa695 0)}
+
+/* Computer: panels roll down from under the bar */
+@media(min-width:1025px){
+  .syl-hd .drop{position:absolute;top:100%;left:0;right:0;visibility:hidden;overflow:hidden;pointer-events:none;transition:visibility 0s .5s}
+  .syl-hd .roll{background:#fff;transform:translateY(-101%);transition:transform .5s var(--roll)}
+  .syl-hd .roll::after{content:"";display:block;height:20px;border-bottom:7px solid rgba(0,0,0,.35);background:var(--slats),var(--c)}
+  .syl-hd [aria-expanded=true]+.drop{z-index:1;visibility:visible;pointer-events:auto;transition:none}
+  .syl-hd [aria-expanded=true]+.drop .roll{transform:none}
+  .syl-hd.swap .roll,.syl-hd.swap .drop{transition:none}
+  .syl-hd .in{display:grid;gap:56px;max-width:1188px;margin:0 auto}
+  .syl-hd .buy{grid-template-columns:1.05fr .8fr 1.25fr}
+  .syl-hd .sell{grid-template-columns:1.1fr 1fr}
+  .syl-hd .tools{grid-template-columns:repeat(3,1fr);gap:28px}
+}
+@media(min-width:1025px) and (max-width:1180px){
+  .syl-hd .item .head span{display:none}
+  .syl-hd .in{gap:36px}
+}
+
+/* Tablet and phone: the whole menu rolls down */
 @media(max-width:1024px){
-  .syl-hd button.syl-hd-toggle{display:flex}
-  .syl-hd-links{display:none;position:absolute;z-index:5;top:100%;left:0;right:0;max-height:calc(100vh - 80px);overflow-y:auto;background:#fff;border-bottom:1px solid #cfdadd}
-  .syl-hd-toggle[aria-expanded="true"]+.syl-hd-links{display:flex;flex-direction:column}
-  .syl-hd .syl-hd-links a{padding:15px 24px;border-top:1px solid #cfdadd;font-size:19px}
+  .syl-hd .bar{height:62px}
+  .syl-hd::after{height:6px}
+  .syl-hd .name{margin-right:auto}
+  .syl-hd .toggle{position:relative;display:block;flex:none;width:46px;height:46px;margin:0 -8px 0 8px;padding:0;border:0;border-radius:8px;background:none;color:var(--on);cursor:pointer}
+  .syl-hd .toggle:is(:hover,:focus){background:rgba(127,160,190,.22);color:var(--on)}
+  .syl-hd .toggle :is(i,i::before,i::after),.syl-hd .toggle i::before,.syl-hd .toggle i::after{content:"";position:absolute;left:11px;top:22px;width:24px;height:3px;border-radius:2px;background:currentColor;transition:transform .35s var(--roll),background .2s}
+  .syl-hd .toggle i::before{left:0;top:-8px}
+  .syl-hd .toggle i::after{left:0;top:8px}
+  .syl-hd .toggle[aria-expanded=true] i{background:transparent}
+  .syl-hd .toggle[aria-expanded=true] i::before{background:var(--on);transform:translateY(8px) rotate(45deg)}
+  .syl-hd .toggle[aria-expanded=true] i::after{background:var(--on);transform:translateY(-8px) rotate(-45deg)}
+  .syl-hd .sheet{position:absolute;display:block;top:100%;left:0;right:0;height:calc(100vh - 100%);height:calc(100dvh - 68px);visibility:hidden;overflow:hidden;pointer-events:none;transition:visibility 0s .55s}
+  .syl-hd nav{display:block;height:auto;max-height:100%;padding-bottom:18px;background:#fff;color:var(--text);overflow-y:auto;overscroll-behavior:contain;border-bottom:12px solid #1769b0;transform:translateY(-101%);transition:transform .55s var(--roll)}
+  .syl-hd.menu .sheet{visibility:visible;pointer-events:auto;transition:none}
+  .syl-hd.menu nav{transform:none}
+  .syl-hd .item{display:block}
+  .syl-hd .gap{display:none}
+  .syl-hd .head{height:auto;padding:17px 24px 13px;border-bottom:1px solid var(--line);font-size:22px;font-weight:600;line-height:28px;color:var(--blue)}
+  .syl-hd .head::before{left:0;right:auto;top:0;height:auto;width:6px;background:var(--c,var(--gold))}
+  .syl-hd .item .head::after{margin-left:auto}
+  .syl-hd .drop{display:grid;grid-template-rows:0fr;visibility:hidden;background:#eef3f5;transition:grid-template-rows .4s var(--roll),visibility 0s .4s}
+  .syl-hd [aria-expanded=true]+.drop{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s var(--roll)}
+  .syl-hd .roll{min-height:0;overflow:hidden}
+  .syl-hd .in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding:22px 24px 26px}
+  .syl-hd .title{margin-bottom:10px;font-size:20px;line-height:24px}
+  .syl-hd .trades{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .syl-hd .poster{min-height:170px}
+  .syl-hd .tools{gap:0}
+  .syl-hd .pic{display:none}
+  .syl-hd .tile{padding:13px 0 11px;border-top:1px solid var(--line)}
+  .syl-hd .tile:first-child{border-top:0}
+  html:has(.syl-hd.menu){overflow:hidden}
 }
 @media(max-width:767px){
-  .syl-hd-bar{gap:8px;padding:8px 16px}
-  .syl-hd .syl-hd-bar .syl-hd-name{font-size:23px}
-  .syl-hd .syl-hd-name img{max-width:118px}
-  .syl-hd .syl-hd-bar .syl-hd-cta{padding:11px 10px;font-size:15px}
-  .syl-hd .syl-hd-links a{padding:15px 16px}
+  .syl-hd .bar{padding:0 16px}
+  .syl-hd .name{font-size:24px}
+  .syl-hd .name img{max-width:118px;max-height:44px}
+  .syl-hd .cta{margin-left:6px;padding:11px 11px 8px;font-size:15px;line-height:20px}
+  .syl-hd .head{padding-left:20px;padding-right:20px}
+  .syl-hd .in{padding-left:20px;padding-right:20px}
 }
 @media(max-width:359px){
-  .syl-hd-bar{gap:6px;padding:8px 10px}
-  .syl-hd .syl-hd-bar .syl-hd-name{font-size:20px}
-  .syl-hd .syl-hd-name img{max-width:100px}
-  .syl-hd .syl-hd-bar .syl-hd-cta{padding:11px 8px;font-size:14px}
+  .syl-hd .bar{padding:0 12px}
+  .syl-hd .name{font-size:21px}
+  .syl-hd .name img{max-width:96px}
+  .syl-hd .cta{padding:10px 8px 7px;font-size:14px}
+  .syl-hd .toggle{margin-left:2px}
 }
+@media(prefers-reduced-motion:reduce){.syl-hd,.syl-hd *,.syl-hd *::before,.syl-hd *::after{transition-duration:.01ms!important;transition-delay:0s!important}}
 
 /* Full width inside Elementor */
 .e-con:has(>.elementor-widget-html .syl-hd),.e-con:has(>.e-con-inner>.elementor-widget-html .syl-hd){padding:0!important}
@@ -79,25 +229,90 @@
 .elementor-section:has(.syl-hd) .elementor-widget-wrap{padding:0!important}
 
 /* Header stays at the top while scrolling. Delete this part to switch it off. */
-.elementor-location-header:has(.syl-hd),.e-con.e-parent:has(>.elementor-widget-html .syl-hd,>.e-con-inner>.elementor-widget-html .syl-hd),.elementor-top-section:has(.syl-hd){position:sticky!important;top:0;z-index:99!important}
-.admin-bar .elementor-location-header:has(.syl-hd){top:32px}
-@media(max-width:782px){.admin-bar .elementor-location-header:has(.syl-hd){top:46px}}
-@media(max-width:600px){.admin-bar .elementor-location-header:has(.syl-hd){top:0}}
+.elementor-location-header:has(.syl-hd),.e-con.e-parent:has(>.elementor-widget-html .syl-hd,>.e-con-inner>.elementor-widget-html .syl-hd),.elementor-top-section:has(.syl-hd){position:sticky!important;top:var(--wp-admin--admin-bar--height,0px);z-index:99!important}
+@media(max-width:600px){.elementor-location-header:has(.syl-hd),.e-con.e-parent:has(>.elementor-widget-html .syl-hd,>.e-con-inner>.elementor-widget-html .syl-hd),.elementor-top-section:has(.syl-hd){top:0}}
 </style>
 
 <script>
-document.querySelectorAll('.syl-hd').forEach(function (header) {
-  if (header.dataset.ready) return;
-  header.dataset.ready = '1';
-  var button = header.querySelector('.syl-hd-toggle');
-  function open(yes) { button.setAttribute('aria-expanded', yes ? 'true' : 'false'); }
-  button.addEventListener('click', function () { open(button.getAttribute('aria-expanded') !== 'true'); });
-  document.addEventListener('click', function (e) { if (!header.contains(e.target)) open(false); });
-  header.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { open(false); button.focus(); }
+document.querySelectorAll('.syl-hd').forEach(function (hd) {
+  if (hd.dataset.ready) return;
+  hd.dataset.ready = '1';
+  function all(s, from) { return [].slice.call((from || hd).querySelectorAll(s)); }
+  function make(tag, text) { var e = document.createElement(tag); if (text) e.textContent = text; return e; }
+  var toggle = hd.querySelector('.toggle'), heads = all('.item .head'), wide = matchMedia('(min-width:1025px)'), openedAt = 0, timer, filled;
+
+  /* ---- Panels ---- */
+  function show(head) {
+    clearTimeout(timer);
+    var busy = heads.some(function (h) { return h.getAttribute('aria-expanded') === 'true'; });
+    hd.classList.toggle('swap', wide.matches && busy && !!head); // Moving from one panel to the next is instant
+    heads.forEach(function (h) { h.setAttribute('aria-expanded', h === head); });
+    hd.classList.toggle('busy', wide.matches ? !!head : hd.classList.contains('menu'));
+    if (head) { openedAt = Date.now(); fill(); }
+    if (head && !wide.matches) setTimeout(function () { var nav = hd.querySelector('nav'); nav.scrollTo({ top: nav.scrollTop + head.getBoundingClientRect().top - nav.getBoundingClientRect().top, behavior: 'smooth' }); }, 430);
+  }
+  heads.forEach(function (head) {
+    head.setAttribute('role', 'button'); head.setAttribute('aria-expanded', 'false');
+    function press(e) {
+      e.preventDefault();
+      var open = head.getAttribute('aria-expanded') === 'true';
+      if (open && wide.matches && e.detail && Date.now() - openedAt < 600) return; // It has just opened by pointing at it
+      show(open ? null : head);
+    }
+    head.addEventListener('click', press);
+    head.addEventListener('keydown', function (e) { if (e.key === ' ') press(e); });
+    head.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && wide.matches) { clearTimeout(timer); if (head.getAttribute('aria-expanded') !== 'true') timer = setTimeout(function () { show(head); }, 110); } });
   });
-  header.querySelectorAll('.syl-hd-links a').forEach(function (link) {
-    if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  all('nav > .head, .name, .cta').forEach(function (a) { a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && wide.matches) { clearTimeout(timer); timer = setTimeout(show, 160); } }); });
+  hd.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && wide.matches) { clearTimeout(timer); timer = setTimeout(show, 280); } });
+  hd.addEventListener('pointerover', function (e) { if (e.target.closest('.drop')) clearTimeout(timer); });
+  hd.addEventListener('focusout', function (e) { if (wide.matches && e.relatedTarget && !hd.contains(e.relatedTarget)) show(); });
+  function menu(yes) { hd.classList.toggle('menu', yes); toggle.setAttribute('aria-expanded', yes); show(); }
+  toggle.addEventListener('click', function () { menu(!hd.classList.contains('menu')); });
+  document.addEventListener('click', function (e) { if (!hd.contains(e.target)) menu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var head = hd.querySelector('.head[aria-expanded=true]');
+    if (head) { show(); head.focus(); } else if (hd.classList.contains('menu')) { menu(false); toggle.focus(); }
   });
+  wide.addEventListener('change', function () { menu(false); });
+
+  /* ---- Photo and live listings: loaded the first time a panel opens ---- */
+  function fill() {
+    if (filled) return;
+    filled = true;
+    all('img[data-src]').forEach(function (i) { i.src = i.dataset.src; });
+    fetch('/buy-a-business/', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html'), now = hd.querySelector('.now'), colours = ['#1769b0', '#0c6b5f', '#f2a541'];
+      all('.syl-listing-card', doc).slice(0, 3).forEach(function (card, n) {
+        var link = card.querySelector('h3 a'), meta = card.querySelector('.syl-meta'), price = card.querySelector('.syl-price, .syl-facts dd'), li = make('li'), a = make('a'), door = make('i');
+        a.href = link.href; door.style.setProperty('--c', colours[n]);
+        a.append(door, make('b', link.textContent.trim()), make('strong', price ? price.textContent.trim() : ''), make('small', meta ? meta.textContent.trim() : ''));
+        li.append(a); now.querySelector('ul').append(li); now.hidden = false;
+      });
+      ['industry', 'city'].forEach(function (name) { // Leaves out an industry or city you have removed from the site
+        var known = all('.syl-filters select[name="' + name + '"] option', doc).map(function (o) { return o.value; });
+        if (known.length) all('.buy a[href*="?' + name + '="]').forEach(function (a) { if (known.indexOf(a.href.split('=')[1]) < 0) (a.parentNode.tagName === 'LI' ? a.parentNode : a).remove(); });
+      });
+    }).catch(function () {});
+  }
+
+  /* ---- Links to a tool or section of the home page ---- */
+  function jump(hash, smooth) {
+    var tool = /^#syl-t\d$/.test(hash) && document.querySelector('.syl-pg ' + hash), to = tool ? tool.closest('.tabs') : hash === '#how' ? document.querySelector('.syl-pg .how') : null;
+    if (!to) return false;
+    if (tool) tool.click();
+    window.scrollTo({ top: to.getBoundingClientRect().top + window.pageYOffset - hd.offsetHeight - (tool ? 40 : 0), behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+    return true;
+  }
+  all('a[href*="#"]').forEach(function (a) { a.addEventListener('click', function (e) { if (a.pathname === location.pathname) { menu(false); if (jump(a.hash, true)) { e.preventDefault(); history.replaceState(null, '', a.hash); } } }); });
+  if (location.hash) {
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function (n) { addEventListener(n, function () { moved = true; }, { once: true, passive: true }); });
+    [0, 700, 1600].forEach(function (ms) { addEventListener('load', function () { setTimeout(function () { if (!moved) jump(location.hash); }, ms); }); });
+  }
+
+  /* ---- Marks the page you are on ---- */
+  all('.head').forEach(function (a) { if (a.pathname === location.pathname && !a.hash) a.setAttribute('aria-current', 'page'); });
 });
 </script>
