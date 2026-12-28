@@ -3,7 +3,7 @@ Contributors: settleylyf
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ If you set SYL_ENCRYPTION_KEY in wp-config.php, do it before the first document 
 Copy any file from templates/ to your-theme/settle-y-lyf/ to change it.
 
 == Changelog ==
+
+= 2.0.3 =
+* The listing form no longer offers a valuation. A seller without a price ticks "I have not decided the price yet", and buyers see "On request" instead of "Valuation in progress".
 
 = 2.0.2 =
 * New header menu: visitors see List your business, Log in and Sign up; members see My dashboard and Log out. It is shown when your header has no menu yet. If you have your own menu, add the links with one button in Settings, Pages.

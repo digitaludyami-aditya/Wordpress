@@ -3,25 +3,22 @@
 
 <div class="syl-sl">
 
-  <!-- 1. TOP -->
+  <!-- 1. TOP: small, so the form comes first -->
   <section class="top">
     <div class="wrap top-grid">
       <div class="top-text">
         <h1>Sell your business without telling the whole market.</h1>
-        <p>Buyers see the industry, the city and figures in ranges. Your name opens only to a buyer you approve, after they sign an NDA.</p>
-        <p class="btns"><a class="btn" href="#list">Start my listing</a> <a class="btn line" href="/business-valuation/">See what it is worth</a></p>
+        <p>Fill in the steps below. Buyers see ranges only. Your name opens to a buyer you approve, after they sign an NDA.</p>
         <p class="fee" hidden></p>
       </div>
-      <div class="shop"><img src="https://images.pexels.com/photos/35704495/pexels-photo-35704495.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1000&h=900" alt="Shop owner sitting at his counter" width="1000" height="900" fetchpriority="high"><span class="door" aria-hidden="true"><b>SELL</b></span></div>
+      <div class="shop"><img src="https://images.pexels.com/photos/35704495/pexels-photo-35704495.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1000&h=520" alt="Shop owner sitting at his counter" width="1000" height="520" fetchpriority="high"><span class="door" aria-hidden="true"><b>SELL</b></span></div>
     </div>
   </section>
-  <div class="facts"><ul class="wrap"><li>You choose which buyers see your name</li><li>Our team checks the listing before it goes live</li><li>The buyer pays you directly</li></ul></div>
 
   <!-- 2. THE FORM: your own listing form appears here, in steps -->
   <section class="list" id="list">
     <div class="wrap">
-      <h2>List your business in a few short steps</h2>
-      <p class="lead">Keep last year’s sales and profit to hand. If you are not sure about the price, ask us for a valuation inside the form.</p>
+      <h2 class="quiet">Your listing</h2>
       <div class="desk">
         <!-- YOUR LISTING FORM: keep the next line exactly as it is -->
         <div class="slot">[syl_sell]</div>
@@ -46,6 +43,8 @@
     </div>
   </section>
 
+  <div class="facts"><ul class="wrap"><li>You choose which buyers see your name</li><li>Our team checks the listing before it goes live</li><li>The buyer pays you directly</li></ul></div>
+
   <!-- 3. AFTER THE FORM -->
   <section class="next">
     <div class="wrap">
@@ -64,7 +63,7 @@
       <h2>Questions sellers ask</h2>
       <div>
         <details open><summary>Who can see my name?</summary><p>Our team, and the buyers you approve once they have signed the NDA. Everyone else sees the industry, the city and ranges.</p></details>
-        <details><summary>What if I don’t know my price?</summary><p>Tick “I need a valuation before I set a price” in the form, or <a href="/business-valuation/">see a free price range</a> first.</p></details>
+        <details><summary>What if I don’t know my price?</summary><p>Tick “I have not decided the price yet” in the form. Buyers then see “On request” instead of a price.</p></details>
         <details><summary>What does it cost?</summary><p>The listing fee is shown before you pay, and you get a GST invoice. If we cannot list your business, the refund policy applies.</p></details>
         <details><summary>Can I change the listing later?</summary><p>Yes, from your dashboard. Our team checks changes to a live listing before they appear.</p></details>
         <details><summary>How do I get paid?</summary><p>The buyer pays you directly. The money for the sale does not pass through this website.</p></details>
@@ -89,7 +88,7 @@
 .syl-sl>section{position:relative;padding:96px 0;scroll-margin-top:40px}
 .syl-sl .wrap{position:relative;max-width:1188px;margin:0 auto;padding:0 24px}
 .syl-sl :is(h1,h2,h3){margin:0;font-family:inherit;font-weight:700;letter-spacing:-.02em;color:inherit;text-wrap:balance}
-.syl-sl h1{font-size:clamp(40px,4.5vw,68px);line-height:.98}
+.syl-sl h1{font-size:clamp(30px,3.3vw,46px);line-height:1.02}
 .syl-sl h2{font-size:clamp(32px,3.8vw,52px);line-height:1.04;color:var(--blue)}
 .syl-sl p{margin:14px 0 0}
 .syl-sl :is(ul,ol,dl,dd){margin:0;padding:0;list-style:none}
@@ -111,22 +110,23 @@
 
 /* 1. Top */
 .syl-sl>.top{padding:0;background:var(--night);color:#fff}
-.syl-sl .top-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;max-width:none;padding:0 0 0 max(24px,calc((100% - 1140px)/2))}
-.syl-sl .top-text{align-self:center;padding:64px 0}
-.syl-sl .top-text p{max-width:32em;font-size:20px;color:#c6d6e6}
-.syl-sl .top-text .fee{margin-top:18px;font-size:17px}
-.syl-sl .shop{position:relative;height:min(600px,calc(100vh - 160px));min-height:460px;background:var(--green);overflow:hidden}
-.syl-sl .shop img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.syl-sl .shop::before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:24px;background:linear-gradient(rgba(255,255,255,.22),rgba(0,0,0,.35)),var(--green);box-shadow:0 3px 10px rgba(0,0,0,.45)}
-.syl-sl .shop .door{transform:translateY(-88%)}
-.syl-sl .shop .door b{font-size:clamp(110px,15vw,210px)}
+.syl-sl .top-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;max-width:none;padding:0 0 0 max(24px,calc((100% - 1140px)/2))}
+.syl-sl .top-text{align-self:center;padding:24px 0}
+.syl-sl .top-text p{max-width:36em;margin-top:10px;font-size:18px;color:#c6d6e6}
+.syl-sl .top-text .fee{margin-top:6px;font-size:17px}
+.syl-sl .shop{position:relative;min-height:210px;background:var(--green);overflow:hidden}
+.syl-sl .shop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.syl-sl .shop::before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:14px;background:linear-gradient(rgba(255,255,255,.22),rgba(0,0,0,.35)),var(--green);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.syl-sl .shop .door{transform:translateY(-101%)}
+.syl-sl .shop .door b{padding-top:14px;font-size:min(12vw,150px)}
 .syl-sl .shop.shut .door{transform:none}
 .syl-sl .facts{background:var(--gold);color:#1c1300}
 .syl-sl .facts ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 32px;padding-top:20px;padding-bottom:17px;font-size:19px;font-weight:600;line-height:1.3}
 
 /* 2. Form */
-.syl-sl .lead{max-width:36em;font-size:20px;color:var(--soft)}
-.syl-sl .desk{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:36px}
+.syl-sl>.list{padding:32px 0 72px}
+.syl-sl .quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.syl-sl .desk{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px;align-items:start}
 .syl-sl .desk:not(:has(.side:not([hidden]))){grid-template-columns:minmax(0,1fr)}
 .syl-sl .wait{margin:0;padding:60px 24px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--soft)}
 .syl-sl .syl{max-width:none;margin:0;color:var(--text);font:400 18px/1.5 'Anek Latin',sans-serif}
@@ -225,8 +225,8 @@
 
 @media(max-width:1024px){
   .syl-sl>section{padding:72px 0}
-  .syl-sl .top-grid{gap:32px}
-  .syl-sl .shop{height:480px}
+  .syl-sl .top-grid{gap:28px}
+  .syl-sl>.list{padding:26px 0 56px}
   .syl-sl .desk{grid-template-columns:minmax(0,1fr)}
   .syl-sl .side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
   .syl-sl .side>.side-title{grid-column:1/-1}
@@ -238,13 +238,12 @@
   .syl-sl>section{padding:56px 0}
   .syl-sl .wrap{padding-left:20px;padding-right:20px}
   .syl-sl .top-grid{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
-  .syl-sl .top-text{padding:40px 20px 32px}
-  .syl-sl .top-text p{font-size:18px}
+  .syl-sl .top-text{padding:22px 20px 18px}
+  .syl-sl .top-text p{font-size:17px;line-height:1.45}
   .syl-sl .top-text .fee{font-size:16px}
-  .syl-sl .shop{height:270px;min-height:0}
-  .syl-sl .shop .door b{font-size:120px}
+  .syl-sl .shop{display:none}
+  .syl-sl>.list{padding:20px 0 48px}
   .syl-sl .facts ul{grid-template-columns:1fr;gap:6px;font-size:18px}
-  .syl-sl .desk{margin-top:26px}
   .syl-sl .bar button{padding:0;height:26px;font-size:0;border-radius:6px 6px 0 0}
   .syl-sl .count{display:block;margin:0 0 8px;font-weight:600;color:var(--green)}
   .syl-sl .syl .syl-form-section{padding:24px 18px 8px;margin:0}
@@ -299,6 +298,10 @@ function start() {
     say('To list your business, '); var link = make('a', '', 'talk to an advisor'); link.href = '/contact/'; $('.wait').append(link, '.');
     return;
   }
+
+  // No valuation is offered: a seller without a price simply says so
+  var open = $('[name="syl[need_valuation]"][type=checkbox]', sell), hint = $('#syl-syl-price-help', sell);
+  if (open) { var words = open.parentNode.lastChild; if (words.nodeType === 3) words.textContent = ' I have not decided the price yet'; if (hint) hint.textContent = 'Enter a price, or tick “I have not decided the price yet”.'; open.dispatchEvent(new Event('change', { bubbles: true })); }
 
   /* ---- One step at a time ---- */
   var form = $('form.syl-form', sell), parts = all('.syl-form-section', form), send = $('button[type=submit]', form), fee = $('.syl-fee', form), now = 0;

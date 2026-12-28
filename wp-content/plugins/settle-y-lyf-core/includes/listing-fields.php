@@ -128,10 +128,10 @@ function syl_listing_fields() {
 			'type'    => 'money',
 			'section' => 'money',
 			'public'  => true,
-			'help'    => __( 'Enter a price, or tick "I need a valuation before I set a price".', 'settle-y-lyf' ),
+			'help'    => __( 'Enter a price, or tick "I have not decided the price yet".', 'settle-y-lyf' ),
 		),
 		'need_valuation' => array(
-			'label'   => __( 'I need a valuation before I set a price', 'settle-y-lyf' ),
+			'label'   => __( 'I have not decided the price yet', 'settle-y-lyf' ),
 			'type'    => 'checkbox',
 			'section' => 'money',
 			'public'  => false,
@@ -490,7 +490,7 @@ function syl_collect_listing_input( $input ) {
 		}
 	}
 	if ( empty( $values['price'] ) && empty( $values['need_valuation'] ) ) {
-		$errors['price'] = __( 'Enter an asking price, or tick "I need a valuation".', 'settle-y-lyf' );
+		$errors['price'] = __( 'Enter an asking price, or tick "I have not decided the price yet".', 'settle-y-lyf' );
 	}
 	return array( $values, $errors );
 }
@@ -556,7 +556,7 @@ function syl_listing_display( $listing_id, $key ) {
 			if ( (int) $value > 0 ) {
 				return syl_money( $value, true );
 			}
-			return get_post_meta( $listing_id, '_syl_need_valuation', true ) ? __( 'Valuation in progress', 'settle-y-lyf' ) : __( 'On request', 'settle-y-lyf' );
+			return __( 'On request', 'settle-y-lyf' );
 		case 'revenue_band':
 			return syl_band_label( $value, 'revenue' );
 		case 'profit_band':

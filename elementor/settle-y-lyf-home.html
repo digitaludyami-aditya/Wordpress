@@ -4,13 +4,13 @@
 
 <div class="syl-pg">
 
-  <!-- 1. TOP: four shop shutters. Tap or point at one to open it -->
+  <!-- 1. TOP: three shop shutters. Tap or point at one to open it -->
   <section class="top">
     <div class="wrap top-grid">
       <div class="top-text">
-        <h1>Buy, sell, value and run your business, without the hassle.</h1>
+        <h1>Buy, sell and run your business, without the hassle.</h1>
         <p>A marketplace for businesses across India. Sellers stay anonymous until a buyer signs an NDA, and you deal with one named advisor from start to finish.</p>
-        <p class="btns"><a class="btn" href="#tools" data-tool="0">Get a free valuation</a> <a class="btn line" href="/buy-a-business/">Browse businesses</a></p>
+        <p class="btns"><a class="btn" href="/sell-your-business/">List my business</a> <a class="btn line" href="/buy-a-business/">Browse businesses</a></p>
       </div>
       <div class="street">
         <article class="shop on" style="--c:#1769b0">
@@ -24,11 +24,6 @@
           <button class="door" type="button" aria-label="Open: sell a business"><b>SELL</b></button>
         </article>
         <article class="shop" style="--c:#f2a541;--ink:#1c1300">
-          <img src="https://images.pexels.com/photos/31336016/pexels-photo-31336016.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=720&h=900" alt="Textile factory with blue machines" width="720" height="900">
-          <div class="shop-in"><h2>Value a business</h2><p>Move two sliders and see a price range. It is free and you don’t need an account.</p><a class="btn" href="#tools" data-tool="0">Get a free valuation</a></div>
-          <button class="door" type="button" aria-label="Open: value a business"><b>VALUE</b></button>
-        </article>
-        <article class="shop" style="--c:#dbe6ec;--ink:#0b3d6e">
           <img src="https://images.pexels.com/photos/8837769/pexels-photo-8837769.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=720&h=900" alt="Founder working on a laptop" width="720" height="900">
           <div class="shop-in"><h2>Start or run a company</h2><p>Pvt Ltd, LLP and OPC registration, MCA filings, GST, TDS and income tax.</p><a class="btn" href="/sign-up/?role=syl_founder">Tell us what you need</a></div>
           <button class="door" type="button" aria-label="Open: start or run a company"><b>RUN</b></button>
@@ -55,36 +50,17 @@
     <p class="wrap more"><a class="btn line" href="/buy-a-business/">See all businesses</a></p>
   </section>
 
-  <!-- 3. THREE FREE TOOLS -->
+  <!-- 3. TWO FREE TOOLS -->
   <section class="tools" id="tools">
     <div class="wrap">
-      <h2>Check the numbers before you talk to anyone</h2>
-      <p>Three free tools. You don’t need an account.</p>
+      <h2>Check for yourself before you talk to anyone</h2>
+      <p>Two free tools. You don’t need an account.</p>
       <div class="tabs" role="tablist" aria-label="Free tools">
-        <button type="button" role="tab" id="syl-t0" aria-controls="syl-p0" aria-selected="true">What is it worth?</button>
-        <button type="button" role="tab" id="syl-t1" aria-controls="syl-p1" aria-selected="false" tabindex="-1">Is it ready to sell?</button>
+        <button type="button" role="tab" id="syl-t1" aria-controls="syl-p1" aria-selected="true">Is it ready to sell?</button>
         <button type="button" role="tab" id="syl-t2" aria-controls="syl-p2" aria-selected="false" tabindex="-1">Can I afford it?</button>
       </div>
 
-      <div class="tool" role="tabpanel" id="syl-p0" aria-labelledby="syl-t0">
-        <div class="ask">
-          <label class="pick">Industry<select name="v-ind"></select></label>
-          <label class="slide"><span>Sales last year <output></output></span><input type="range" name="v-rev" min="0" max="100" step="0.5" value="43.5" data-from="1e6" data-to="1e9"></label>
-          <label class="slide"><span>Profit before tax last year <output></output></span><input type="range" name="v-mar" min="0" max="50" value="12"></label>
-          <fieldset><legend>Sales compared with the year before</legend>
-            <label><input type="radio" name="v-gro" value="-10"><span>Down 10%</span></label><label><input type="radio" name="v-gro" value="0" checked><span>Same</span></label><label><input type="radio" name="v-gro" value="15"><span>Up 15%</span></label>
-          </fieldset>
-        </div>
-        <div class="answer">
-          <p>Likely price range</p>
-          <p class="big" data-out="value" aria-live="polite">…</p>
-          <div class="scale" aria-hidden="true"><i></i><span>₹10 L</span><span>₹1 Cr</span><span>₹10 Cr</span><span>₹100 Cr</span></div>
-          <p class="fine" data-out="note">Indicative only. It is not a valuation report.</p>
-          <p class="btns"><a class="btn" href="/sell-your-business/">List my business</a> <a class="btn line" href="/business-valuation/">Enter exact figures</a></p>
-        </div>
-      </div>
-
-      <div class="tool" role="tabpanel" id="syl-p1" aria-labelledby="syl-t1" hidden>
+      <div class="tool" role="tabpanel" id="syl-p1" aria-labelledby="syl-t1">
         <div class="ask checks">
           <p>Tick what is already true for your business.</p>
           <label data-do="Ask your CA for signed accounts for the last 3 years."><input type="checkbox"><span>Accounts for the last 3 years are signed by a CA</span></label>
@@ -179,7 +155,7 @@
     <div class="wrap call-grid">
       <div>
         <h2>Talk to an advisor</h2>
-        <p>Leave your number and an advisor will call you back. Tell us whether you want to sell, buy, value or register a business.</p>
+        <p>Leave your number and an advisor will call you back. Tell us whether you want to sell, buy or register a business.</p>
         <p><strong>Settle Y Lyf Financial Services Pvt Ltd</strong></p>
         <p class="fine">Settle Y Lyf does not guarantee any listing, buyer or price. Shares of listed companies are not offered on this site.</p>
       </div>
@@ -233,7 +209,7 @@
 .syl-pg .top-text p{max-width:33em;font-size:20px;color:#c6d6e6}
 .syl-pg .street{display:flex;gap:8px;height:min(700px,calc(100vh - 96px));min-height:540px}
 .syl-pg .shop{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--blue);transition:flex-grow .85s var(--roll)}
-.syl-pg .shop.on{flex-grow:4.4}
+.syl-pg .shop.on{flex-grow:3.6}
 .syl-pg .shop::before{content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:22px;background:linear-gradient(rgba(255,255,255,.22),rgba(0,0,0,.35)),var(--c);box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .syl-pg .shop img{position:absolute;top:0;left:50%;width:max(100%,520px);height:100%;object-fit:cover;transform:translateX(-50%)}
 .syl-pg .shop-in{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:120px 28px 30px;background:linear-gradient(transparent,rgba(4,17,33,.9) 46%);visibility:hidden;opacity:0;transition:opacity .3s}
@@ -243,7 +219,7 @@
 .syl-pg .on .shop-in{visibility:visible;opacity:1;transition:opacity .45s .45s}
 .syl-pg .on>.door{transform:translateY(-101%);visibility:hidden;transition:transform .85s var(--roll),visibility 0s .85s}
 .syl-pg .peek>.door{transform:translateY(-46%)}
-.syl-pg .shop .door b{font-size:min(6.3vw,104px);font-stretch:75%;writing-mode:vertical-rl;transform:rotate(180deg)}
+.syl-pg .shop .door b{font-size:min(8vw,128px);font-stretch:75%;writing-mode:vertical-rl;transform:rotate(180deg)}
 .syl-pg:not(.js) .shop .door{display:none}
 @media(hover:hover){.syl-pg .shop:not(.on,.peek) .door:hover{transform:translateY(-5%)}}
 .syl-pg .facts{background:var(--gold);color:#1c1300}
@@ -301,7 +277,6 @@
 @keyframes syl-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .syl-pg .ask{display:grid;gap:26px;align-content:center;padding:40px}
 .syl-pg .ask label{display:block;font-size:18px;font-weight:600;line-height:1.4}
-.syl-pg .pick select{margin-top:6px}
 .syl-pg .slide span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .syl-pg output{flex:none;font-size:22px;font-weight:700;color:var(--sky);font-variant-numeric:tabular-nums}
 .syl-pg input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;padding:0;border:0;background:none;cursor:grab}
@@ -310,18 +285,9 @@
 .syl-pg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border:4px solid #fff;border-radius:50%;background:var(--sky);box-shadow:0 1px 6px rgba(6,29,56,.45);transition:transform .15s}
 .syl-pg input[type=range]::-moz-range-thumb{width:20px;height:20px;border:4px solid #fff;border-radius:50%;background:var(--sky);box-shadow:0 1px 6px rgba(6,29,56,.45)}
 .syl-pg input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
-.syl-pg fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}
-.syl-pg legend{margin-bottom:8px;padding:0;font-weight:600}
-.syl-pg fieldset input{position:absolute;opacity:0}
-.syl-pg fieldset span{display:block;padding:11px 18px 9px;border:1px solid #8696a3;border-radius:8px;font-weight:500;cursor:pointer}
-.syl-pg fieldset input:checked+span{border-color:var(--sky);background:var(--sky);color:#fff}
-.syl-pg fieldset input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 .syl-pg .answer{display:flex;flex-direction:column;justify-content:center;padding:40px;background:var(--night);color:#d5e2ee}
 .syl-pg .answer>p:first-child{margin:0;font-size:20px}
 .syl-pg .big{margin:6px 0 0;font-size:clamp(38px,4.4vw,62px);font-weight:700;line-height:1.02;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
-.syl-pg .scale{position:relative;display:flex;justify-content:space-between;margin-top:30px;padding-top:24px;font-size:15px;color:#a9bfd4}
-.syl-pg .scale::before,.syl-pg .scale i{content:"";position:absolute;top:0;left:0;width:100%;height:14px;border-radius:9px;background:rgba(255,255,255,.14)}
-.syl-pg .scale i{left:var(--a,40%);width:var(--b,20%);min-width:14px;background:var(--gold);transition:left .6s var(--roll),width .6s var(--roll)}
 .syl-pg .checks{gap:0}
 .syl-pg .checks p{margin:0 0 10px;color:var(--soft)}
 .syl-pg .checks label{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-weight:500;cursor:pointer}
@@ -438,7 +404,7 @@
   .syl-pg .top-grid{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
   .syl-pg .top-text{padding:52px 24px 36px}
   .syl-pg .street{height:440px;min-height:0}
-  .syl-pg .shop .door b{font-size:96px}
+  .syl-pg .shop .door b{font-size:120px}
   .syl-pg .facts ul{font-size:17px}
   .syl-pg .find{flex-wrap:wrap}
   .syl-pg .find input{flex-basis:100%}
@@ -460,7 +426,7 @@
   .syl-pg .top-grid{padding:0}
   .syl-pg .top-text{padding:40px 20px 28px}
   .syl-pg .top-text p{font-size:18px}
-  .syl-pg .street{flex-direction:column;gap:6px;height:620px}
+  .syl-pg .street{flex-direction:column;gap:6px;height:540px}
   .syl-pg .shop.on{flex-grow:4.6}
   .syl-pg .shop img{width:100%;height:max(100%,340px)}
   .syl-pg .shop::before{height:12px}
@@ -481,8 +447,6 @@
   .syl-pg .tool{grid-template-columns:minmax(0,1fr);border-radius:0 0 12px 12px}
   .syl-pg .ask,.syl-pg .answer{padding:26px 20px}
   .syl-pg .slide span{font-size:17px}
-  .syl-pg fieldset label{flex:1}
-  .syl-pg fieldset span{padding:11px 6px 9px;font-size:16px;text-align:center}
   .syl-pg .how-grid{display:flex;flex-direction:column;gap:0}
   .syl-pg .how .steps{display:contents}
   .syl-pg .step{order:2}
@@ -549,7 +513,7 @@ document.querySelectorAll('.syl-pg').forEach(function (page) {
     door.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') wait = setTimeout(function () { touched = true; open(shop); }, 140); });
     door.addEventListener('pointerleave', function () { clearTimeout(wait); });
   });
-  if (!calm) { // All four lift for a moment, then the first one opens
+  if (!calm) { // All of them lift for a moment, then the first one opens
     open(null);
     shops.forEach(function (s, i) { setTimeout(function () { if (!touched) s.classList.add('peek'); }, 350 + i * 130); });
     setTimeout(function () { if (!touched) open(shops[0]); }, 1700);
@@ -616,9 +580,8 @@ document.querySelectorAll('.syl-pg').forEach(function (page) {
   function pick(i, focus) { tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = !on; if (on && focus) t.focus(); }); }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { pick(i); });
-    t.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + 3) % 3, true); } });
+    t.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } });
   });
-  all('[data-tool]').forEach(function (a) { a.addEventListener('click', function () { pick(+a.dataset.tool); }); });
   function field(n) { return $('[name="' + n + '"]'); }
   function amount(n) { // Slider position to rupees, on a scale that works for small and large businesses
     var f = field(n), from = +f.dataset.from, v = from * Math.pow(f.dataset.to / from, f.value / 100), step = Math.pow(10, Math.floor(Math.log10(v)) - 1);
@@ -636,34 +599,7 @@ document.querySelectorAll('.syl-pg').forEach(function (page) {
     })(start);
   }
 
-  /* ---- Tool 1: price range, worked out by your Business valuation page ---- */
-  var industry = field('v-ind'), ask = 0, timer, known = {};
-  function place(v) { return Math.max(0, Math.min(100, (Math.log10(Math.max(v, 1)) - 6) / 3 * 100)); }
-  function value(now) {
-    var sales = amount('v-rev'), profit = Math.round(sales * field('v-mar').value / 100);
-    label('v-rev', rupees(sales)); label('v-mar', profit ? rupees(profit) : 'None, or a loss');
-    if (!industry.value) return;
-    var url = '/business-valuation/?syl_val=1&industry=' + encodeURIComponent(industry.value) + '&revenue=' + sales + '&profit=' + profit + '&growth=' + $('[name="v-gro"]:checked').value + '&assets=', mine = ++ask;
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      (known[url] ? Promise.resolve(known[url]) : read(url)).then(function (doc) {
-        known[url] = doc; if (mine !== ask) return;
-        var text = $('.syl-estimate__range', doc).textContent.trim(), nums = (text.match(/[\d.,]+\s*(Cr|L)?/g) || []).map(function (s) { return parseFloat(s.replace(/,/g, '')) * (/Cr/.test(s) ? 1e7 : /L/.test(s) ? 1e5 : 1); }), note = $('.syl-estimate .syl-disclaimer', doc);
-        if (note) out('note').textContent = note.textContent.trim();
-        if (nums.length < 2) { out('value').run = 0; out('value').textContent = text; return; }
-        count(out('value'), nums, function (n, done) { return done ? text : rupees(n[0]) + ' – ' + rupees(n[1]); });
-        var bar = $('.scale i'); bar.style.setProperty('--a', place(nums[0]) + '%'); bar.style.setProperty('--b', place(nums[1]) - place(nums[0]) + '%');
-      }).catch(function () { if (mine === ask) out('value').textContent = 'Use the full form'; });
-    }, now === true ? 0 : 300);
-  }
-  $('#syl-p0').addEventListener('input', value);
-  value();
-  firstDoc.then(function (doc) {
-    options(doc, 'industry').forEach(function (o) { industry.add(new Option(o.text, o.value, false, o.value === 'manufacturing')); });
-    near($('.tools'), '300px', function () { value(true); });
-  }).catch(function () { $('.pick').hidden = true; out('value').textContent = 'Use the full form'; });
-
-  /* ---- Tool 2: ready to sell ---- */
+  /* ---- Tool 1: ready to sell ---- */
   $('#syl-p1').addEventListener('change', function () {
     var boxes = all('.checks input'), n = boxes.filter(function (x) { return x.checked; }).length, left = boxes.filter(function (x) { return !x.checked; });
     $('.mini').style.setProperty('--up', n / 8 * 1.02);
@@ -673,7 +609,7 @@ document.querySelectorAll('.syl-pg').forEach(function (page) {
     $('.todo').replaceChildren.apply($('.todo'), left.slice(0, 3).map(function (x) { return make('li', '', x.parentNode.dataset.do); }));
   });
 
-  /* ---- Tool 3: can I afford it ---- */
+  /* ---- Tool 2: can I afford it ---- */
   function afford() {
     var price = amount('a-price'), profit = amount('a-profit'), share = +field('a-own').value, own = price * share / 100, loan = price - own, r = field('a-rate').value / 1200, years = +field('a-years').value, n = years * 12;
     var emi = loan ? loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : 0, left = profit / 12 - emi, back = 0, m = 0;
@@ -687,7 +623,7 @@ document.querySelectorAll('.syl-pg').forEach(function (page) {
     a.href = find.action + (cap ? '?price_max=' + cap.value : ''); a.textContent = cap ? 'See businesses up to ' + rupees(+cap.value) : 'See businesses';
   }
   $('#syl-p2').addEventListener('input', afford);
-  tabs[2].addEventListener('click', afford);
+  tabs[1].addEventListener('click', afford);
   afford();
 
   /* ---- How a sale works ---- */
