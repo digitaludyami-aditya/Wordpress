@@ -192,6 +192,8 @@ function syl_listing_query_args( $filters, $paged = 1, $per_page = 0 ) {
 				'date'     => 'DESC',
 			);
 	}
+	// Same price or date: keep a fixed order, so no listing repeats or goes missing from page to page.
+	$args['orderby']['ID'] = 'DESC';
 	return apply_filters( 'syl_listing_query_args', $args, $filters );
 }
 
