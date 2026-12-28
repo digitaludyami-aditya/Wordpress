@@ -3,13 +3,12 @@
 
 <div class="syl-by">
 
-  <!-- 1. TOP: small, so the listings come first. The row of trades is filled in from your industries -->
+  <!-- 1. BANNER -->
   <section class="top">
-    <div class="wrap">
-      <h1>Find a business to buy.</h1>
+    <div class="wrap"><div class="banner">
+      <h1>Find a business to buy</h1>
       <p>Names stay hidden until the owner approves you and you sign the NDA.</p>
-    </div>
-    <div class="street" hidden><div class="trades" role="group" aria-label="Trades"></div></div>
+    </div></div>
   </section>
 
   <!-- 2. LIVE LISTINGS: keep the next line with the square brackets exactly as it is -->
@@ -60,7 +59,7 @@
 .syl-by>section{position:relative;padding:96px 0;scroll-margin-top:60px}
 .syl-by .wrap{position:relative;max-width:1188px;margin:0 auto;padding:0 24px}
 .syl-by :is(h1,h2,h3){margin:0;font-family:inherit;font-weight:700;letter-spacing:-.02em;color:inherit;text-wrap:balance}
-.syl-by h1{font-size:clamp(32px,3.5vw,48px);line-height:1.02}
+.syl-by h1{font-size:clamp(30px,3.1vw,42px);line-height:1.05}
 .syl-by h2{font-size:clamp(32px,3.8vw,52px);line-height:1.04;color:var(--blue)}
 .syl-by p{margin:14px 0 0}
 .syl-by :is(ul,ol,dl,dd){margin:0;padding:0;list-style:none}
@@ -73,25 +72,16 @@
 .syl-by .btn.line{border-color:var(--blue);background:none;color:var(--blue)!important}
 .syl-by .btn.line:hover{background:var(--blue);color:#fff!important}
 
-/* 1. Top */
-.syl-by>.top{padding:30px 0 0;background:var(--night);color:#fff}
-.syl-by .top p{max-width:44em;margin-top:8px;color:#c6d6e6}
-.syl-by .street{margin-top:22px;overflow:hidden}
-.syl-by .trades{display:flex;gap:8px;padding:0 max(24px,calc((100% - 1140px)/2));overflow-x:auto;scrollbar-width:none}
-.syl-by .trades button{position:relative;flex:0 0 138px;height:92px;margin:0;padding:0;border:0;border-radius:0;background:#04111f center/cover;color:#fff;font:700 17px/1.02 'Anek Latin',sans-serif;white-space:normal;cursor:pointer;overflow:hidden}
-.syl-by .trades button:is(:hover,:focus){background:#04111f center/cover;color:#fff}
-.syl-by .trades button::before{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:7px;background:linear-gradient(rgba(255,255,255,.3),rgba(0,0,0,.3)),var(--c)}
-.syl-by .trades em{position:absolute;inset:0;display:grid;place-items:center;padding:14px 8px 10px;background:var(--c);color:var(--ink,#fff);font-style:normal;font-weight:800;font-stretch:78%;text-transform:uppercase;transition:transform .5s var(--roll)}
-.syl-by .trades em::after{content:"";position:absolute;inset:0;border-bottom:7px solid rgba(0,0,0,.35);background:var(--fine)}
-.syl-by .trades span{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 10px 9px;background:linear-gradient(transparent,rgba(4,17,33,.9));text-align:left;font-size:16px;line-height:1.05}
-.syl-by .trades button:hover em{transform:translateY(-10%)}
-.syl-by .trades [aria-pressed=true] em{transform:translateY(-101%)}
+/* 1. Banner */
+.syl-by>.top{padding:24px 0 0}
+.syl-by .banner{padding:34px 40px 30px;border-radius:12px;background:var(--night);color:#fff}
+.syl-by .banner p{margin-top:6px;color:#c6d6e6}
 
 /* 2. Search line */
-.syl-by>.list{padding:26px 0 72px}
+.syl-by>.list{padding:20px 0 72px}
 .syl-by .syl{max-width:none;margin:0;color:var(--text);font:400 18px/1.5 'Anek Latin',sans-serif}
 .syl-by .syl .syl-filters{margin:0 0 26px;padding:0;border:0;border-radius:0;background:none}
-.syl-by .fields{display:grid;grid-template-columns:1.5fr 1fr 1.5fr auto;gap:18px 20px;align-items:end;padding:18px 22px 20px;border-radius:12px;background:var(--paper)}
+.syl-by .fields{display:grid;grid-template-columns:1.1fr 1.1fr .8fr 1.25fr auto;gap:18px;align-items:end;padding:18px 22px 20px;border-radius:12px;background:var(--paper)}
 .syl-by .syl .syl-field{margin:0;min-width:0}
 .syl-by .syl .syl-field label,.syl-by .budget p{display:block;margin:0 0 5px;font-size:16px;font-weight:600;line-height:1.35;color:var(--text)}
 .syl-by .syl :is(input[type=search],select){width:100%;min-height:50px;margin:0;padding:11px 14px 9px;border:1px solid #8696a3;border-radius:8px;background-color:#fff;color:var(--text);font:400 18px/1.4 'Anek Latin',sans-serif}
@@ -212,9 +202,10 @@
 
 @media(max-width:1024px){
   .syl-by>section{padding:72px 0}
-  .syl-by>.top{padding:26px 0 0}
-  .syl-by>.list{padding:22px 0 56px}
+  .syl-by>.top{padding:20px 0 0}
+  .syl-by>.list{padding:18px 0 56px}
   .syl-by .fields{grid-template-columns:1fr 1fr}
+  .syl-by .f-q{grid-column:1/-1}
   .syl-by .budget{order:1}
   .syl-by .fields>button{order:1}
   .syl-by .extra{order:2}
@@ -223,21 +214,22 @@
 }
 @media(max-width:767px){
   .syl-by>section{padding:56px 0}
-  .syl-by>.top{padding:22px 0 0}
-  .syl-by>.list{padding:16px 0 48px}
+  .syl-by>.top{padding:14px 0 0}
+  .syl-by>.list{padding:14px 0 48px}
   .syl-by .wrap{padding-left:20px;padding-right:20px}
-  .syl-by .top p{font-size:17px;line-height:1.45}
-  .syl-by .street{margin-top:16px}
-  .syl-by .trades{padding:0 20px}
-  .syl-by .trades button{flex-basis:122px;height:80px;font-size:16px}
+  .syl-by .banner{margin:0 -8px;padding:22px 20px 18px}
+  .syl-by .banner p{font-size:17px;line-height:1.4}
   .syl-by .fields{grid-template-columns:minmax(0,1fr) auto;gap:14px 10px;margin:0 -8px;padding:14px 14px 16px}
-  .syl-by .fields:not(.open) :is(.budget,.f-city){display:none}
+  .syl-by .fields:not(.open) :is(.budget,.f-ind,.f-city){display:none}
   .syl-by .fields>button{order:0}
   .syl-by .fields>*{order:1}
-  .syl-by .fields>.f-q{order:0}
-  .syl-by .fields :is(.budget,.f-city,.extra){grid-column:1/-1}
+  .syl-by .fields>.f-q{order:0;grid-column:auto}
+  .syl-by .fields :is(.budget,.f-ind,.f-city,.extra){grid-column:1/-1}
   .syl-by .tally{flex:1 1 auto;font-size:24px}
   .syl-by .chips{order:3;flex:1 1 100%}
+  .syl-by .head{column-gap:10px}
+  .syl-by .sort{gap:0;font-size:0}
+  .syl-by .syl .sort select{font-size:17px}
   .syl-by .chips:empty{display:none}
   .syl-by .syl .syl-grid{grid-template-columns:minmax(0,1fr)}
   .syl-by .syl .syl-alert-box{padding:22px 20px}
@@ -300,7 +292,7 @@ function startBuy() {
 
   /* ---- Search line: the same fields, in one row ---- */
   var fields = make('div', 'fields'), more = make('button', '', 'More filters'), steps = field('price_max') ? [].slice.call(field('price_max').options, 1) : [];
-  [['q', 'f-q'], ['city', 'f-city']].forEach(function (x) { if (box(x[0])) { box(x[0]).classList.add(x[1]); fields.append(box(x[0])); } });
+  [['q', 'f-q'], ['industry', 'f-ind'], ['city', 'f-city']].forEach(function (x) { if (box(x[0])) { box(x[0]).classList.add(x[1]); fields.append(box(x[0])); } });
   var low, high, budget;
   if (steps.length) {
     budget = make('div', 'budget'); budget.innerHTML = '<p><span>Budget</span><output></output></p><div class="range"><input type="range" aria-label="Lowest price"><input type="range" aria-label="Highest price"></div>';
@@ -309,27 +301,17 @@ function startBuy() {
   }
   more.setAttribute('aria-expanded', 'false'); fields.append(more);
   ['revenue_min', 'profit_min', 'deal_type'].forEach(function (n) { if (box(n)) { box(n).classList.add('extra'); fields.append(box(n)); } });
-  var kept = make('div'); kept.hidden = true; // Still sent with the search, but set by the trades and the slider
-  ['industry', 'price_min', 'price_max'].forEach(function (n) { if (box(n)) kept.append(box(n)); });
+  var kept = make('div'); kept.hidden = true; // Still sent with the search, but set by the slider
+  ['price_min', 'price_max'].forEach(function (n) { if (box(n)) kept.append(box(n)); });
   form.replaceChildren(fields, kept);
   function openMore(yes) { fields.classList.toggle('open', yes); more.setAttribute('aria-expanded', yes); more.textContent = yes ? 'Fewer filters' : innerWidth < 768 ? 'Filters' : 'More filters'; }
   more.addEventListener('click', function () { openMore(!fields.classList.contains('open')); });
   openMore(innerWidth >= 768 && ['revenue_min', 'profit_min', 'deal_type'].some(chosen));
 
-  /* ---- A shutter for every trade ---- */
-  var tones = [['#1769b0'], ['#0c6b5f'], ['#f2a541', '#1c1300'], ['#0b3d6e'], ['#dbe6ec', '#0b3d6e']], tone = {}, row = $('.trades');
-  var photos = { manufacturing: 31112251, 'food-and-restaurants': 14833624, 'hospitality-and-travel': 28047760, 'healthcare-and-pharma': 13119976, retail: 39050182, 'logistics-and-transport': 10834810, 'it-and-software': 36706825, 'education-and-training': 35551059 };
+  // Every industry has its own shutter colour on the cards
+  var tones = [['#1769b0'], ['#0c6b5f'], ['#f2a541', '#1c1300'], ['#0b3d6e'], ['#dbe6ec', '#0b3d6e']], tone = {};
   function paint(e, t) { e.style.setProperty('--c', t[0]); if (t[1]) e.style.setProperty('--ink', t[1]); }
-  if (field('industry')) {
-    [].forEach.call(field('industry').options, function (op, i) {
-      var b = make('button'), name = op.value ? op.text : 'All trades';
-      tone[op.text] = tones[i % tones.length]; paint(b, tone[op.text]); b.dataset.slug = op.value;
-      b.append(make('span', '', name)); var em = make('em', '', name); em.setAttribute('aria-hidden', 'true'); b.append(em);
-      b.addEventListener('click', function () { field('industry').value = op.value; go(); });
-      row.append(b);
-    });
-    $('.street').hidden = false;
-  }
+  if (field('industry')) [].forEach.call(field('industry').options, function (op, i) { tone[op.text] = tones[i % tones.length]; });
 
   /* ---- Line above the results ---- */
   var head = make('div', 'head'), tally = make('p', 'tally'), chips = make('div', 'chips'), sorter = make('label', 'sort', 'Sort'), out = make('div', 'out');
@@ -365,13 +347,7 @@ function startBuy() {
     }).catch(function () { if (mine === turn) location.href = url; });
   }
   function label(v) { return steps[v - 1].text; }
-  function sync() { // Shows the current choices on the shutters, the slider and the chips
-    var now = field('industry') ? field('industry').value : '';
-    all('button', row).forEach(function (b) {
-      var on = b.dataset.slug === now, was = b.getAttribute('aria-pressed') === 'true'; b.setAttribute('aria-pressed', on);
-      if (on && photos[now]) b.style.backgroundImage = 'url("https://images.pexels.com/photos/' + photos[now] + '/pexels-photo-' + photos[now] + '.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=200")';
-      if (on && !was) row.scrollTo({ left: b.offsetLeft - row.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' });
-    });
+  function sync() { // Shows the current choices on the slider and the chips
     var price = '';
     if (budget) {
       var at = function (n, none) { var i = steps.findIndex(function (s) { return s.value === field(n).value; }); return i < 0 ? none : i + 1; }, a = at('price_min', 0), b = at('price_max', steps.length + 1), end = steps.length + 1;
