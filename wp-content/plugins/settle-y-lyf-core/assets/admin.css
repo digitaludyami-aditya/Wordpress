@@ -1,4 +1,4 @@
-/* Settle Y Lyf Core – admin screens. */
+/* Business Deal Karo Core – admin screens. */
 .syl-admin .syl-admin-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
 .syl-admin .syl-admin-card, .syl-card-admin { background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 14px 16px; }
 .syl-admin .syl-admin-card h3, .syl-card-admin h2, .syl-card-admin h3 { margin-top: 0; }

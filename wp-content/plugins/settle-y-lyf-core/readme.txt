@@ -1,9 +1,9 @@
-=== Settle Y Lyf Core ===
+=== Business Deal Karo Core ===
 Contributors: settleylyf
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.5
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,10 +25,10 @@ Business-for-sale marketplace: anonymous listings, NDA e-sign, private deal room
 
 1. Install WooCommerce and a payment gateway such as Razorpay for WooCommerce (optional: without WooCommerce, listing is free).
 2. Upload and activate this plugin. It creates its pages: Buy a business, Sell your business, Business valuation, My dashboard (/dashboard/), Sign up, Log in and Contact.
-3. Settle Y Lyf → Settings → Company: company details and grievance officer.
+3. Business Deal Karo → Settings → Company: company details and grievance officer.
 4. Settings → Payments: click "Create the missing products", then set prices and GST in WooCommerce.
 5. WooCommerce → Settings → Site visibility: choose Live, or visitors cannot reach the checkout.
-6. Users → Add New: give each advisor the role "Settle Y Lyf staff".
+6. Users → Add New: give each advisor the role "Business Deal Karo staff".
 7. Design the pages in Elementor with the Shortcode widget and the shortcodes below.
 
 Do not enable Cash on Delivery for these products: orders in "Processing" are treated as paid.
@@ -51,6 +51,10 @@ If you set SYL_ENCRYPTION_KEY in wp-config.php, do it before the first document 
 Copy any file from templates/ to your-theme/settle-y-lyf/ to change it.
 
 == Changelog ==
+
+= 2.1.0 =
+* New business name, Business Deal Karo, on the site, in emails and in wp-admin.
+* The business name and the registered company name are now two settings (Settings, Company). The NDA and company details use the registered name.
 
 = 2.0.5 =
 * New design for the page of a single business: a simple banner, the main figures, the steps to the full details, what opens after the NDA, and similar businesses. On phones the price and the next step stay in view.

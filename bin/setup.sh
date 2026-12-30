@@ -1,7 +1,7 @@
 #!/bin/sh
 # One-time setup for the local Docker stack (see docker-compose.yml):
 # installs WordPress, Hello Elementor, Elementor, WooCommerce and Razorpay for WooCommerce,
-# activates Settle Y Lyf Core and creates its pages and WooCommerce products.
+# activates Business Deal Karo Core and creates its pages and WooCommerce products.
 # Set SEED=1 to add demo staff, members and listings (never on the live site).
 set -e
 
@@ -18,7 +18,7 @@ done
 if ! wp core is-installed 2>/dev/null; then
 	wp core install \
 		--url="$URL" \
-		--title="Settle Y Lyf" \
+		--title="Business Deal Karo" \
 		--admin_user=admin \
 		--admin_password=admin \
 		--admin_email=admin@example.com \
@@ -52,5 +52,5 @@ fi
 
 echo ""
 echo "Done. Open $URL  (admin: $URL/wp-admin  user: admin  password: admin)"
-echo "Next: WooCommerce → Settings → Payments → Razorpay (add your keys), then Settle Y Lyf → Settings."
+echo "Next: WooCommerce → Settings → Payments → Razorpay (add your keys), then Business Deal Karo → Settings."
 echo "Change the admin password before putting this anywhere public."

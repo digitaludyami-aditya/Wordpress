@@ -42,7 +42,7 @@ $who = function ( $id ) use ( $nda, $listing_id ) {
 	if ( (int) $id === syl_listing_seller( $listing_id ) ) {
 		return __( 'Seller', 'settle-y-lyf' );
 	}
-	return syl_user_name( $id ) . ' (' . syl_setting( 'company_name' ) . ')';
+	return syl_user_name( $id ) . ' (' . syl_setting( 'brand_name' ) . ')';
 };
 ?>
 <div class="syl-dash-head">

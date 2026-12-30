@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name:       Settle Y Lyf Core
- * Description:       Business-for-sale marketplace for Settle Y Lyf: anonymised listings, NDA-gated details, deal rooms with documents, messages and offers, buyer alerts, role-based sign-up and dashboards, valuation estimator and a leads CRM. Payments run through WooCommerce; SMS, OTP and WhatsApp through the plugins you choose.
- * Version:           2.0.5
+ * Plugin Name:       Business Deal Karo Core
+ * Description:       Business-for-sale marketplace for Business Deal Karo: anonymised listings, NDA-gated details, deal rooms with documents, messages and offers, buyer alerts, role-based sign-up and dashboards, valuation estimator and a leads CRM. Payments run through WooCommerce; SMS, OTP and WhatsApp through the plugins you choose.
+ * Version:           2.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
- * Author:            Settle Y Lyf Financial Services Pvt Ltd
+ * Author:            Business Deal Karo
  * License:           GPL-2.0-or-later
  * Text Domain:       settle-y-lyf
  *
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SYL_VERSION', '2.0.5' );
+define( 'SYL_VERSION', '2.1.0' );
 define( 'SYL_DB_VERSION', '2' );
 define( 'SYL_FILE', __FILE__ );
 define( 'SYL_PATH', plugin_dir_path( __FILE__ ) );

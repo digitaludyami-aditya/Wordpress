@@ -1,8 +1,8 @@
-# Local development stack for the Settle Y Lyf business marketplace.
+# Local development stack for the Business Deal Karo business marketplace.
 #
 #   docker compose up -d                          # start WordPress + MariaDB on http://localhost:8080
 #   docker compose run --rm cli                   # install WordPress, Hello Elementor, Elementor,
-#                                                 # WooCommerce, Razorpay and Settle Y Lyf Core
+#                                                 # WooCommerce, Razorpay and Business Deal Karo Core
 #   docker compose run --rm -e SEED=1 cli         # same, plus demo staff, members and listings
 #
 # The plugin is mounted from this repository, so edits show up immediately.

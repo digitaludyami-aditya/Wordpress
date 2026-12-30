@@ -1,6 +1,6 @@
-# Settle Y Lyf Core
+# Business Deal Karo Core
 
-One WordPress plugin that runs the Settle Y Lyf business-for-sale marketplace: sellers list a business anonymously, staff approve it, buyers sign an NDA to see the full details, and both sides work in a private deal room. Buyers and sellers pay each other directly for the business. The site only charges for the listing fee, the featured upgrade and the valuation report, through WooCommerce and Razorpay.
+One WordPress plugin that runs the Business Deal Karo business-for-sale marketplace: sellers list a business anonymously, staff approve it, buyers sign an NDA to see the full details, and both sides work in a private deal room. Buyers and sellers pay each other directly for the business. The site only charges for the listing fee, the featured upgrade and the valuation report, through WooCommerce and Razorpay.
 
 The plugin works with any theme. It was built and tested with **Hello Elementor + Elementor (Pro)**, so every page can be designed in Elementor with the plugin's shortcodes.
 
@@ -17,19 +17,19 @@ Everything that a store plugin already does well (payments, GST invoices, OTP, W
 **Sign up and list a business: how a visitor does it**
 1. They press **List your business** in the header (or **Sign up**, then pick Seller).
 2. They describe the business. A guest creates the account in the same form.
-3. The listing waits "In review" in their dashboard. You get an email and a number beside **Settle Y Lyf** in wp-admin.
-4. You open **Settle Y Lyf → Listings**, read it and press **Publish**. It is now on the site, without the business name. The seller gets an email.
+3. The listing waits "In review" in their dashboard. You get an email and a number beside **Business Deal Karo** in wp-admin.
+4. You open **Business Deal Karo → Listings**, read it and press **Publish**. It is now on the site, without the business name. The seller gets an email.
 
 **Header menu**
-- The plugin makes a menu called "Settle Y Lyf menu". Visitors see List your business, Log in and Sign up. Members see My dashboard and Log out. It is shown when your header has no menu yet, and never replaces a menu you chose.
-- If you have your own menu, go to Settle Y Lyf → Settings → Pages and press **Add these links to my menu**.
-- If you built your header in Elementor Pro, add the Nav Menu widget and choose "Settle Y Lyf menu".
+- The plugin makes a menu called "Business Deal Karo menu". Visitors see List your business, Log in and Sign up. Members see My dashboard and Log out. It is shown when your header has no menu yet, and never replaces a menu you chose.
+- If you have your own menu, go to Business Deal Karo → Settings → Pages and press **Add these links to my menu**.
+- If you built your header in Elementor Pro, add the Nav Menu widget and choose "Business Deal Karo menu".
 
 **Accounts and roles**
 - One sign-up form. The person picks a role: Seller, Buyer or investor, Startup or company, or Partner (CA, CS, lawyer, valuer, broker). Only the questions for that role are shown. People can add another role later from their profile.
 - Works with OTP and Google sign-in plugins: anyone who signs up through another plugin is asked to pick a role on their first visit.
 - Every new account is assigned to a staff member (in turn, or always to one person) and gets a welcome email naming their advisor. The same event can send a WhatsApp message through your WhatsApp plugin.
-- Members never see wp-admin. Staff (role "Settle Y Lyf staff") get wp-admin for listings and leads but not for site settings.
+- Members never see wp-admin. Staff (role "Business Deal Karo staff") get wp-admin for listings and leads but not for site settings.
 
 **Listings**
 - Sellers list a business from the "Sell your business" page; a guest creates their account in the same form. The seller must tick three statements: they own the business or are authorised to sell it, it is not a listed company, and the details are true. The confirmation is stored with the date, time and IP address, and staff see it when they review the listing.
@@ -47,7 +47,7 @@ Everything that a store plugin already does well (payments, GST invoices, OTP, W
 - Save listings, save searches, and get an email when a new listing matches a saved search.
 - Valuation estimator that shows a range marked "indicative only", with a button to buy the full report prepared by an IBBI-registered valuer.
 
-**Leads CRM (wp-admin → Settle Y Lyf → Leads)**
+**Leads CRM (wp-admin → Business Deal Karo → Leads)**
 - Every sign-up, contact form, valuation request, Elementor form and API lead becomes a lead. Each lead records the page it came from and its UTM source, medium and campaign.
 - Statuses: New, Contacted, Qualified, Not qualified, Signed up, Closed. Notes, follow-up dates with a daily reminder email, filters, and export to a spreadsheet (CSV that opens in Excel).
 
@@ -64,7 +64,7 @@ Everything that a store plugin already does well (payments, GST invoices, OTP, W
 
 Every plugin below is on WordPress.org. Each was checked on 19 December 2026: it exists, it is maintained, and it works with WordPress 7.x. You need one plugin from each row. The first one is the recommendation.
 
-How they connect to Settle Y Lyf Core:
+How they connect to Business Deal Karo Core:
 - Payments and invoices work on WooCommerce orders. The plugin only waits for an order to be paid.
 - OTP and Google sign-in create normal WordPress users. The plugin then asks those people to pick a role.
 - WhatsApp and SMS plugins listen to the plugin's events (see [Events](#events-for-whatsapp-sms-and-automation)).
@@ -74,7 +74,7 @@ How they connect to Settle Y Lyf Core:
 | **Shop engine** | WooCommerce (`woocommerce`) | Required for paid listings and reports. Without it, listing is free. |
 | **Payment gateway** | Razorpay for WooCommerce (`woo-razorpay`) · Cashfree for WooCommerce (`cashfree`) · PayU India (`payu-india`) · PhonePe Payment Solutions (`phonepe-payment-solutions`) | Any WooCommerce gateway works. |
 | **GST invoices** | PDF Invoices & Packing Slips for WooCommerce (`woocommerce-pdf-invoices-packing-slips`) · GST Invoice for WooCommerce (`woo-gst`) · WebPlanex: GST Invoice India (`webplanex-gst-invoice-india`) | Set the 18% GST rate in WooCommerce → Settings → Tax. The plugin's products are already marked taxable. |
-| **OTP sign-up / SMS** | OTP Login With Phone Number (`login-with-phone-number`) · OTP Login & Register WooCommerce (`mobile-login-woocommerce`) · miniOrange OTP Verification (`miniorange-otp-verification`) · WSMS, formerly WP SMS (`wp-sms`) | Paste the plugin's sign-up shortcode into Settle Y Lyf → Settings → Sign-up and integrations. |
+| **OTP sign-up / SMS** | OTP Login With Phone Number (`login-with-phone-number`) · OTP Login & Register WooCommerce (`mobile-login-woocommerce`) · miniOrange OTP Verification (`miniorange-otp-verification`) · WSMS, formerly WP SMS (`wp-sms`) | Paste the plugin's sign-up shortcode into Business Deal Karo → Settings → Sign-up and integrations. |
 | **WhatsApp messages** (welcome message, alerts) | Bit Flows (`bit-pi`) · Uncanny Automator (`uncanny-automator`) · WANotifier (`notifier`) | Use the "WordPress action hook" trigger with `syl_event_account_created`, and so on. You need a WhatsApp Business API account (Meta, or a provider such as Interakt, AiSensy or Gupshup). |
 | **WhatsApp chat button** | Click to Chat (`click-to-chat-for-whatsapp`) · Joinchat (`creame-whatsapp-me`) · WP Chat App (`wp-whatsapp`) | |
 | **Google sign-in** | Nextend Social Login (`nextend-facebook-connect`) · miniOrange Social Login (`miniorange-login-openid`) · Log in with Google (`login-with-google`) | Put its button shortcode in Settings → Sign-up and integrations. |
@@ -91,13 +91,13 @@ How they connect to Settle Y Lyf Core:
 
 ### Compatibility test
 
-Each plugin above was installed and activated, one at a time, next to Settle Y Lyf Core, WooCommerce 11.4.1, Razorpay 4.9.1, Elementor 4.4.3 and Hello Elementor 3.5.2 on WordPress 7.2 with MariaDB 10.11. With it active, these checks ran:
+Each plugin above was installed and activated, one at a time, next to Business Deal Karo Core, WooCommerce 11.4.1, Razorpay 4.9.1, Elementor 4.4.3 and Hello Elementor 3.5.2 on WordPress 7.2 with MariaDB 10.11. With it active, these checks ran:
 - the home, listings, listing, sign-up and valuation pages
 - the contact form, which creates a lead and sends email
 - a seller logging in and opening the dashboard
-- the PHP error log, checked for errors from Settle Y Lyf Core and for fatal errors
+- the PHP error log, checked for errors from Business Deal Karo Core and for fatal errors
 
-All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerce` and `webplanex-gst-invoice-india`) log PHP warnings from their own code before they are set up; these do not affect Settle Y Lyf Core. Results are in [`docs/compatibility.md`](docs/compatibility.md). This test proves the plugins run together without errors. It cannot send real SMS or WhatsApp messages or take real payments, because those need your accounts with the providers. Test those once on your site after adding your keys.
+All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerce` and `webplanex-gst-invoice-india`) log PHP warnings from their own code before they are set up; these do not affect Business Deal Karo Core. Results are in [`docs/compatibility.md`](docs/compatibility.md). This test proves the plugins run together without errors. It cannot send real SMS or WhatsApp messages or take real payments, because those need your accounts with the providers. Test those once on your site after adding your keys.
 
 ---
 
@@ -105,7 +105,7 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
 
 1. **Theme and builder.** Install and activate Hello Elementor, Elementor and Elementor Pro.
 2. **WooCommerce.** Install WooCommerce and Razorpay for WooCommerce, or another gateway. Install and activate WooCommerce *before* Elementor if you use WP-CLI. Skip WooCommerce's set-up wizard or fill it in for India and INR.
-3. **Settle Y Lyf Core.** Go to Plugins → Add New Plugin → Upload Plugin, choose `settle-y-lyf-core.zip`, then Activate. This creates the pages, roles, database tables, and the default industries and cities.
+3. **Business Deal Karo Core.** Go to Plugins → Add New Plugin → Upload Plugin, choose `settle-y-lyf-core.zip`, then Activate. This creates the pages, roles, database tables, and the default industries and cities.
 
    | Page | Address | Shortcode on it |
    |---|---|---|
@@ -118,16 +118,16 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
    | Contact | `/contact/` | `[syl_lead_form type="enquiry" title="Talk to an advisor"]` |
 
    The dashboard is at `/dashboard/` because WooCommerce uses `/my-account/` for orders and invoices. You can redesign these pages in Elementor; keep the shortcode on each.
-4. **Settle Y Lyf → Settings → Company.** Fill in the company name, CIN, GSTIN, registered office, phone, WhatsApp, email and grievance officer. These appear in the footer block `[syl_company_details]` and on the privacy tab.
+4. **Business Deal Karo → Settings → Company.** Fill in the company name, CIN, GSTIN, registered office, phone, WhatsApp, email and grievance officer. These appear in the footer block `[syl_company_details]` and on the privacy tab.
 5. **Settings → Payments.** Click **Create the missing products**. It creates the listing fee (₹4,999), the featured upgrade (₹2,999) and the valuation report (₹9,999) as virtual, hidden, taxable WooCommerce products, and selects them. Change the prices in WooCommerce → Products. To keep listing free, set "Listing fee product" to None.
 6. **WooCommerce → Settings → Payments → Razorpay.** Add your Key ID and Key Secret.
-7. **WooCommerce → Settings → Site visibility → Live.** A new WooCommerce store starts in "Coming soon" mode, which hides the checkout from visitors. Settle Y Lyf shows a warning in wp-admin until the store is live.
-8. **Staff.** Go to Users → Add New and give each advisor the role **Settle Y Lyf staff** with their phone number. In Settings → Marketplace, choose how new accounts are assigned and who approves NDA requests.
+7. **WooCommerce → Settings → Site visibility → Live.** A new WooCommerce store starts in "Coming soon" mode, which hides the checkout from visitors. Business Deal Karo shows a warning in wp-admin until the store is live.
+8. **Staff.** Go to Users → Add New and give each advisor the role **Business Deal Karo staff** with their phone number. In Settings → Marketplace, choose how new accounts are assigned and who approves NDA requests.
 9. **Sign-up and integrations.** Paste your OTP plugin's sign-up shortcode and your Google button shortcode. Note the API key for lead ads. Optionally set a webhook URL.
 10. **Legal.** Go to Settings → Legal and paste your lawyer-approved NDA text (it may use placeholders), and set the WordPress privacy policy page (Settings → Privacy).
 11. **Home page.** Import the ready-made page `elementor/settle-y-lyf-home.json` as an Administrator (Elementor needs that to keep the page's custom HTML):
     1. Elementor → Templates → Saved Templates → **Import Templates**. Choose the file, then **Import Now** → **Continue** → **Import Without Enabling**.
-    2. Pages → Add New, name it "Home", then **Edit with Elementor**. Click the folder icon → **Templates** → **Insert** next to "Settle Y Lyf – Home".
+    2. Pages → Add New, name it "Home", then **Edit with Elementor**. Click the folder icon → **Templates** → **Insert** next to "Business Deal Karo – Home".
     3. In Page Settings, turn on **Hide Title** and set Page Layout to **Elementor Full Width**. Publish.
     4. WordPress Settings → Reading → **A static page** → Homepage: Home.
 
@@ -137,9 +137,9 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
 12. **Header.** Import the ready-made header `elementor/settle-y-lyf-header.json` as an Administrator. It needs Elementor Pro and version 2.0.2 or newer of this plugin, which makes the menu it shows.
     1. Elementor → Theme Builder → **Import icon** (top right). Choose the file. If Elementor asks about unfiltered file uploads, choose **Import Without Enabling**.
     2. On the new header, click **Edit Conditions** → **Add Condition** → **Entire Site** → **Save & Close**. If another header is already set to Entire Site, remove that condition from it.
-    3. To use your logo, open the header, delete the name "Settle Y Lyf" and drag the **Site Logo** widget to the same place.
+    3. To use your logo, open the header, delete the name "Business Deal Karo" and drag the **Site Logo** widget to the same place.
 
-    The links come from Appearance → Menus → "Settle Y Lyf menu". Tablets and phones show the menu button with "List your business" beside it. In the editor that second button looks grey on the desktop view because it is hidden there. The header stays at the top while people scroll; the note in the "Header styles" widget says how to switch that off.
+    The links come from Appearance → Menus → "Business Deal Karo menu". Tablets and phones show the menu button with "List your business" beside it. In the editor that second button looks grey on the desktop view because it is hidden there. The header stays at the top while people scroll; the note in the "Header styles" widget says how to switch that off.
 
     **Without importing:** paste all of `elementor/settle-y-lyf-header.html` into one HTML widget in a Theme Builder header. This version matches the home page HTML and has a simple menu: every word links straight to its page. On phones the menu rolls down. For a white bar, change `class="syl-hd"` to `class="syl-hd white"`. It needs no menu widget, but its links are typed in the code, so changes under Appearance → Menus do not reach it. Members see My dashboard; Log out is inside the dashboard.
 

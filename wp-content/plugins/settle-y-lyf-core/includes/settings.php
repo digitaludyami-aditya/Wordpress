@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings: Settle Y Lyf → Settings.
+ * Settings: Business Deal Karo → Settings.
  *
  * @package SettleYLyf
  */
@@ -27,7 +27,8 @@ function syl_settings_schema() {
 		'company'      => array(
 			__( 'Company', 'settle-y-lyf' ),
 			array(
-				'company_name'      => array( 'text', __( 'Company name', 'settle-y-lyf' ) ),
+				'brand_name'        => array( 'text', __( 'Business name (shown on the site and in emails)', 'settle-y-lyf' ) ),
+				'company_name'      => array( 'text', __( 'Registered company name (used in the NDA and company details)', 'settle-y-lyf' ) ),
 				'company_cin'       => array( 'text', __( 'CIN', 'settle-y-lyf' ) ),
 				'company_gstin'     => array( 'text', __( 'GSTIN', 'settle-y-lyf' ) ),
 				'company_address'   => array( 'textarea', __( 'Registered office', 'settle-y-lyf' ) ),
@@ -233,7 +234,7 @@ function syl_render_settings_page() {
 	$tab = isset( $schema[ $tab ] ) || in_array( $tab, array( 'pages', 'events' ), true ) ? $tab : 'company';
 	?>
 	<div class="wrap syl-admin">
-		<h1><?php esc_html_e( 'Settle Y Lyf settings', 'settle-y-lyf' ); ?></h1>
+		<h1><?php esc_html_e( 'Business Deal Karo settings', 'settle-y-lyf' ); ?></h1>
 		<nav class="nav-tab-wrapper">
 			<?php foreach ( $schema as $key => $def ) : ?>
 				<a class="nav-tab <?php echo $tab === $key ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=syl-settings&tab=' . $key ) ); ?>"><?php echo esc_html( $def[0] ); ?></a>

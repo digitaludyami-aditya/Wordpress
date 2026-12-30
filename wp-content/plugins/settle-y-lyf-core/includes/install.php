@@ -260,7 +260,7 @@ function syl_install_roles() {
 		$staff[ $cap ] = true;
 	}
 	remove_role( 'syl_staff' );
-	add_role( 'syl_staff', __( 'Settle Y Lyf staff', 'settle-y-lyf' ), $staff );
+	add_role( 'syl_staff', __( 'Business Deal Karo staff', 'settle-y-lyf' ), $staff );
 
 	$admin = get_role( 'administrator' );
 	if ( $admin ) {

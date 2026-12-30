@@ -59,7 +59,7 @@ add_action( 'admin_post_syl_erase_request', 'syl_handle_erase_request' );
  */
 function syl_register_exporters( $exporters ) {
 	$exporters['settle-y-lyf'] = array(
-		'exporter_friendly_name' => __( 'Settle Y Lyf marketplace', 'settle-y-lyf' ),
+		'exporter_friendly_name' => __( 'Business Deal Karo marketplace', 'settle-y-lyf' ),
 		'callback'               => 'syl_privacy_export',
 	);
 	return $exporters;
@@ -74,7 +74,7 @@ add_filter( 'wp_privacy_personal_data_exporters', 'syl_register_exporters' );
  */
 function syl_register_erasers( $erasers ) {
 	$erasers['settle-y-lyf'] = array(
-		'eraser_friendly_name' => __( 'Settle Y Lyf marketplace', 'settle-y-lyf' ),
+		'eraser_friendly_name' => __( 'Business Deal Karo marketplace', 'settle-y-lyf' ),
 		'callback'             => 'syl_privacy_erase',
 	);
 	return $erasers;
@@ -277,7 +277,7 @@ function syl_privacy_policy_content() {
 		. '<p>' . __( 'We use this to match buyers and sellers, assign you an advisor and contact you about your request. We send WhatsApp, SMS and marketing emails only if you agree, and you can withdraw that consent at any time from your dashboard.', 'settle-y-lyf' ) . '</p>'
 		. '<p>' . __( 'Financial documents you upload are encrypted. Only our staff, the seller, and buyers whose NDA the seller approved can open deal-room documents. When you sign an NDA we store the date, time, IP address, browser and the exact text you signed.', 'settle-y-lyf' ) . '</p>'
 		. '<p>' . __( 'You can download or erase your data from your dashboard (Privacy). Records of signed agreements may be kept as the law allows. Our grievance officer\'s contact details are shown in the footer.', 'settle-y-lyf' ) . '</p>';
-	wp_add_privacy_policy_content( __( 'Settle Y Lyf marketplace', 'settle-y-lyf' ), wp_kses_post( $text ) );
+	wp_add_privacy_policy_content( __( 'Business Deal Karo marketplace', 'settle-y-lyf' ), wp_kses_post( $text ) );
 }
 add_action( 'admin_init', 'syl_privacy_policy_content' );
 

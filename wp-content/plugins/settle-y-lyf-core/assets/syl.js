@@ -1,5 +1,5 @@
 /*
- * Settle Y Lyf Core – small front-end helpers. No dependencies.
+ * Business Deal Karo Core – small front-end helpers. No dependencies.
  * 1. Keeps campaign tags (UTM, gclid, fbclid) for 90 days so every lead records where it came from,
  *    even when pages are served from a cache.
  * 2. Fills hidden "page" fields with the current page.

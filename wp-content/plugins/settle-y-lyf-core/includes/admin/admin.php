@@ -16,7 +16,7 @@ function syl_admin_menu() {
 	$bubble  = function ( $count ) {
 		return $count ? ' <span class="awaiting-mod">' . (int) $count . '</span>' : '';
 	};
-	add_menu_page( __( 'Settle Y Lyf', 'settle-y-lyf' ), __( 'Settle Y Lyf', 'settle-y-lyf' ) . $bubble( $pending + $ndas ), 'syl_manage_leads', 'syl', 'syl_render_overview', 'dashicons-businessperson', 26 );
+	add_menu_page( __( 'Business Deal Karo', 'settle-y-lyf' ), __( 'Business Deal Karo', 'settle-y-lyf' ) . $bubble( $pending + $ndas ), 'syl_manage_leads', 'syl', 'syl_render_overview', 'dashicons-businessperson', 26 );
 	add_submenu_page( 'syl', __( 'Overview', 'settle-y-lyf' ), __( 'Overview', 'settle-y-lyf' ), 'syl_manage_leads', 'syl', 'syl_render_overview' );
 	add_submenu_page( 'syl', __( 'Leads', 'settle-y-lyf' ), __( 'Leads', 'settle-y-lyf' ), 'syl_manage_leads', 'syl-leads', 'syl_render_leads_page' );
 	add_submenu_page( 'syl', __( 'NDA requests', 'settle-y-lyf' ), __( 'NDA requests', 'settle-y-lyf' ) . $bubble( $ndas ), 'syl_manage_leads', 'syl-ndas', 'syl_render_ndas_page' );
@@ -27,7 +27,7 @@ function syl_admin_menu() {
 add_action( 'admin_menu', 'syl_admin_menu' );
 
 /**
- * Keep the Settle Y Lyf menu open on taxonomy screens.
+ * Keep the Business Deal Karo menu open on taxonomy screens.
  *
  * @param string $parent Parent file.
  * @return string
@@ -80,7 +80,7 @@ function syl_render_overview() {
 	);
 	?>
 	<div class="wrap syl-admin">
-		<h1><?php esc_html_e( 'Settle Y Lyf', 'settle-y-lyf' ); ?></h1>
+		<h1><?php esc_html_e( 'Business Deal Karo', 'settle-y-lyf' ); ?></h1>
 		<div class="syl-admin-cards">
 			<?php foreach ( $cards as $card ) : ?>
 				<a class="syl-admin-card" href="<?php echo esc_url( $card[2] ); ?>"><strong><?php echo esc_html( number_format_i18n( $card[0] ) ); ?></strong><span><?php echo esc_html( $card[1] ); ?></span></a>
@@ -437,16 +437,16 @@ function syl_admin_notices() {
 		return;
 	}
 	if ( ! function_exists( 'sodium_crypto_secretbox' ) ) {
-		echo '<div class="notice notice-error"><p>' . esc_html__( 'Settle Y Lyf: the PHP sodium extension is missing, so documents cannot be encrypted. Ask your host to enable it.', 'settle-y-lyf' ) . '</p></div>';
+		echo '<div class="notice notice-error"><p>' . esc_html__( 'Business Deal Karo: the PHP sodium extension is missing, so documents cannot be encrypted. Ask your host to enable it.', 'settle-y-lyf' ) . '</p></div>';
 	}
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	$ours   = $screen && ( false !== strpos( $screen->id, 'syl' ) || 'dashboard' === $screen->id );
 	if ( $ours && syl_wc_active() && 'yes' === get_option( 'woocommerce_coming_soon' ) && count( syl_wc_missing_products() ) < 3 ) {
-		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Settle Y Lyf: WooCommerce is in "Coming soon" mode, so visitors cannot reach the checkout to pay the listing fee or buy a valuation report.', 'settle-y-lyf' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=site-visibility' ) ) . '">' . esc_html__( 'When you are ready, set Site visibility to Live.', 'settle-y-lyf' ) . '</a></p></div>';
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Business Deal Karo: WooCommerce is in "Coming soon" mode, so visitors cannot reach the checkout to pay the listing fee or buy a valuation report.', 'settle-y-lyf' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=site-visibility' ) ) . '">' . esc_html__( 'When you are ready, set Site visibility to Live.', 'settle-y-lyf' ) . '</a></p></div>';
 	}
 	$server = isset( $_SERVER['SERVER_SOFTWARE'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) ) : '';
 	if ( false !== strpos( $server, 'nginx' ) && ! defined( 'SYL_PRIVATE_DIR' ) && ! get_option( 'syl_nginx_notice_dismissed' ) ) {
-		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Settle Y Lyf: your server runs Nginx, which ignores .htaccess. Documents are encrypted, but also add "location ~* /wp-content/uploads/syl-private/ { deny all; }" or define SYL_PRIVATE_DIR outside the web root in wp-config.php.', 'settle-y-lyf' ) . '</p></div>';
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Business Deal Karo: your server runs Nginx, which ignores .htaccess. Documents are encrypted, but also add "location ~* /wp-content/uploads/syl-private/ { deny all; }" or define SYL_PRIVATE_DIR outside the web root in wp-config.php.', 'settle-y-lyf' ) . '</p></div>';
 	}
 }
 add_action( 'admin_notices', 'syl_admin_notices' );

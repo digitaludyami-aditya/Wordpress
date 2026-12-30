@@ -92,7 +92,7 @@
 							"widgetType": "heading",
 							"settings": {
 								"_title": "Name (swap for Site Logo)",
-								"title": "Settle Y Lyf",
+								"title": "Business Deal Karo",
 								"header_size": "div",
 								"link": {
 									"url": "/",
@@ -320,6 +320,6 @@
 	],
 	"page_settings": [],
 	"version": "0.4",
-	"title": "Settle Y Lyf – Header",
+	"title": "Business Deal Karo – Header",
 	"type": "header"
 }

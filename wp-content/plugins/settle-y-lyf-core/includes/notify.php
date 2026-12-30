@@ -36,7 +36,7 @@ function syl_event_list() {
 		'offer_rejected'        => __( 'An offer was rejected or withdrawn.', 'settle-y-lyf' ),
 		'search_alert'          => __( 'A new listing matched a buyer\'s saved search.', 'settle-y-lyf' ),
 		'valuation_requested'   => __( 'A full valuation report was requested or paid for.', 'settle-y-lyf' ),
-		'payment_received'      => __( 'A WooCommerce order for a Settle Y Lyf product was paid.', 'settle-y-lyf' ),
+		'payment_received'      => __( 'A WooCommerce order for a Business Deal Karo product was paid.', 'settle-y-lyf' ),
 		'follow_ups_due'        => __( 'Daily: a staff member has lead follow-ups due today.', 'settle-y-lyf' ),
 	);
 }
@@ -54,7 +54,7 @@ function syl_event( $event, $payload = array(), $emails = array() ) {
 			'event'        => $event,
 			'time'         => gmdate( 'c' ),
 			'site'         => home_url( '/' ),
-			'company_name' => syl_setting( 'company_name' ),
+			'company_name' => syl_setting( 'brand_name' ),
 		),
 		$payload
 	);
@@ -136,7 +136,7 @@ function syl_staff_emails( $advisor_id = 0 ) {
  * @return bool
  */
 function syl_mail( $to, $subject, $body ) {
-	$company = syl_setting( 'company_name' );
+	$company = syl_setting( 'brand_name' );
 	$color   = sanitize_hex_color( syl_setting( 'color_primary' ) );
 	$color   = $color ? $color : '#0b3d6e';
 	$html    = wpautop( make_clickable( wp_kses_post( $body ) ) );
@@ -166,7 +166,7 @@ function syl_advisor_details( $advisor_id ) {
 	$user = $advisor_id ? get_userdata( $advisor_id ) : false;
 	if ( ! $user ) {
 		return array(
-			'name'          => syl_setting( 'company_name' ),
+			'name'          => syl_setting( 'brand_name' ),
 			'email'         => syl_setting( 'company_email' ) ? syl_setting( 'company_email' ) : get_option( 'admin_email' ),
 			'phone'         => syl_setting( 'company_phone' ),
 			'whatsapp_link' => syl_whatsapp_link( syl_setting( 'company_whatsapp' ) ? syl_setting( 'company_whatsapp' ) : syl_setting( 'company_phone' ) ),

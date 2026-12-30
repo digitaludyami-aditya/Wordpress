@@ -1,4 +1,4 @@
-<!-- Settle Y Lyf "Sell your business" page: paste all of this into one Elementor HTML widget. The listing form is inside it. -->
+<!-- Business Deal Karo "Sell your business" page: paste all of this into one Elementor HTML widget. The listing form is inside it. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
 
 <div class="syl-sl">
@@ -295,7 +295,7 @@ function start() {
     if (!w.textContent.trim()) { var row = w.closest('.e-con, .elementor-section'); w.remove(); if (row && !row.contains(page) && !row.querySelector('.elementor-widget')) row.remove(); }
   });
   if (!sell) {
-    if (document.body.classList.contains('admin-bar')) return say('The form did not load here. Check that the Settle Y Lyf Core plugin is active, then add a Shortcode widget with the syl_sell shortcode below this code.');
+    if (document.body.classList.contains('admin-bar')) return say('The form did not load here. Check that the Business Deal Karo Core plugin is active, then add a Shortcode widget with the syl_sell shortcode below this code.');
     say('To list your business, '); var link = make('a', '', 'talk to an advisor'); link.href = '/contact/'; $('.wait').append(link, '.');
     return;
   }

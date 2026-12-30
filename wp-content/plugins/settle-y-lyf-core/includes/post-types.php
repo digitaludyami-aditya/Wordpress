@@ -114,7 +114,7 @@ function syl_is_listing_context() {
  * @return string
  */
 function syl_mask_author( $name ) {
-	return syl_is_listing_context() ? syl_setting( 'company_name' ) : $name;
+	return syl_is_listing_context() ? syl_setting( 'brand_name' ) : $name;
 }
 add_filter( 'the_author', 'syl_mask_author', 99 );
 add_filter( 'get_the_author_display_name', 'syl_mask_author', 99 );
@@ -139,7 +139,7 @@ add_filter( 'author_link', 'syl_mask_author_link', 99 );
  */
 function syl_mask_oembed( $data, $post ) {
 	if ( $post && 'business_listing' === $post->post_type ) {
-		$data['author_name'] = syl_setting( 'company_name' );
+		$data['author_name'] = syl_setting( 'brand_name' );
 		$data['author_url']  = home_url( '/' );
 	}
 	return $data;

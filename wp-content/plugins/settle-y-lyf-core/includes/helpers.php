@@ -15,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
 function syl_default_settings() {
 	return array(
 		// Company (used in the footer block, emails and the NDA).
+		'brand_name'        => 'Business Deal Karo', // Shown to visitors and in emails.
 		'company_name'      => 'Settle Y Lyf Financial Services Pvt Ltd',
 		'company_cin'       => '',
 		'company_gstin'     => '',
@@ -313,7 +314,7 @@ function syl_user_has_role( $role, $user_id = 0 ) {
 }
 
 /**
- * Whether a user is Settle Y Lyf staff (or an administrator).
+ * Whether a user is Business Deal Karo staff (or an administrator).
  *
  * @param int $user_id User ID (current by default).
  * @return bool

@@ -419,7 +419,7 @@ function syl_send_welcome( $user_id ) {
 	$user    = get_userdata( $user_id );
 	$advisor = syl_user_advisor( $user_id );
 	$adv     = syl_advisor_details( $advisor );
-	$company = syl_setting( 'company_name' );
+	$company = syl_setting( 'brand_name' );
 	$roles   = syl_user_member_roles( $user_id );
 	$labels  = array_intersect_key( syl_member_roles(), array_flip( $roles ) );
 
@@ -832,7 +832,7 @@ function syl_user_profile_fields( $user ) {
 	);
 	$advisor = (int) get_user_meta( $user->ID, 'syl_advisor', true );
 	?>
-	<h2><?php esc_html_e( 'Settle Y Lyf', 'settle-y-lyf' ); ?></h2>
+	<h2><?php esc_html_e( 'Business Deal Karo', 'settle-y-lyf' ); ?></h2>
 	<table class="form-table" role="presentation">
 		<tr>
 			<th><label for="syl_phone"><?php esc_html_e( 'Mobile', 'settle-y-lyf' ); ?></label></th>

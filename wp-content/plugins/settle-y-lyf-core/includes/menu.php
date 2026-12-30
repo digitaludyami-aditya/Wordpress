@@ -132,7 +132,7 @@ function syl_menu_add( $menu_id, $keys ) {
  */
 function syl_install_menu() {
 	$menu = wp_get_nav_menu_object( (int) get_option( 'syl_menu_id' ) );
-	$name = __( 'Settle Y Lyf menu', 'settle-y-lyf' );
+	$name = __( 'Business Deal Karo menu', 'settle-y-lyf' );
 	$menu = $menu ? $menu : wp_get_nav_menu_object( $name );
 	if ( $menu ) {
 		$menu_id = (int) $menu->term_id;
@@ -290,7 +290,7 @@ function syl_render_menu_card() {
 		<?php elseif ( syl_header_location() ) : ?>
 			<p><?php esc_html_e( 'Your header has no menu, so visitors cannot find the sign-up or listing pages.', 'settle-y-lyf' ); ?></p>
 		<?php else : ?>
-			<p><?php esc_html_e( 'Your theme has no menu place in its header. Use the menu "Settle Y Lyf menu" in your header builder.', 'settle-y-lyf' ); ?></p>
+			<p><?php esc_html_e( 'Your theme has no menu place in its header. Use the menu "Business Deal Karo menu" in your header builder.', 'settle-y-lyf' ); ?></p>
 		<?php endif; ?>
 		<?php if ( ( $menu && $missing ) || ( ! $menu && ( syl_header_location() || ! $ours ) ) ) : ?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -299,7 +299,7 @@ function syl_render_menu_card() {
 				<?php submit_button( $menu ? __( 'Add these links to my menu', 'settle-y-lyf' ) : __( 'Add the menu', 'settle-y-lyf' ), 'primary', 'submit', false ); ?>
 			</form>
 		<?php endif; ?>
-		<p class="description"><?php esc_html_e( 'If you built your header in Elementor, add the Nav Menu widget to it and choose "Settle Y Lyf menu". You can edit the menu under Appearance → Menus.', 'settle-y-lyf' ); ?></p>
+		<p class="description"><?php esc_html_e( 'If you built your header in Elementor, add the Nav Menu widget to it and choose "Business Deal Karo menu". You can edit the menu under Appearance → Menus.', 'settle-y-lyf' ); ?></p>
 	</div>
 	<?php
 }
@@ -322,3 +322,19 @@ function syl_handle_menu() {
 	exit;
 }
 add_action( 'admin_post_syl_menu', 'syl_handle_menu' );
+
+/**
+ * Once, after the change of business name: rename the plugin's menu and the staff role.
+ */
+function syl_rename_brand() {
+	if ( 'Business Deal Karo' === get_option( 'syl_brand_applied' ) ) {
+		return;
+	}
+	$menu = wp_get_nav_menu_object( (int) get_option( 'syl_menu_id' ) );
+	if ( $menu && 'Settle Y Lyf menu' === $menu->name ) {
+		wp_update_term( $menu->term_id, 'nav_menu', array( 'name' => __( 'Business Deal Karo menu', 'settle-y-lyf' ) ) );
+	}
+	syl_install_roles();
+	update_option( 'syl_brand_applied', 'Business Deal Karo' );
+}
+add_action( 'admin_init', 'syl_rename_brand' );

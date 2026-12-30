@@ -2696,7 +2696,7 @@
 					"isInner": false,
 					"widgetType": "heading",
 					"settings": {
-						"title": "Settle Y Lyf in numbers",
+						"title": "Business Deal Karo in numbers",
 						"header_size": "h2",
 						"title_color": "#0b3d6e",
 						"typography_typography": "custom",
@@ -3692,7 +3692,7 @@
 									"isInner": false,
 									"widgetType": "text-editor",
 									"settings": {
-										"editor": "<p>Settle Y Lyf does not guarantee any listing, buyer or price. Shares of listed companies are not offered on this site.</p>",
+										"editor": "<p>Business Deal Karo does not guarantee any listing, buyer or price. Shares of listed companies are not offered on this site.</p>",
 										"text_color": "#b4c9dd",
 										"typography_typography": "custom",
 										"typography_font_family": "Mukta",
@@ -3774,6 +3774,6 @@
 		"template": "elementor_header_footer"
 	},
 	"version": "0.4",
-	"title": "Settle Y Lyf – Home",
+	"title": "Business Deal Karo – Home",
 	"type": "page"
 }

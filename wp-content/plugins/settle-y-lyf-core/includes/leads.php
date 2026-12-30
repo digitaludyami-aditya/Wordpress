@@ -439,9 +439,9 @@ function syl_consent_fields( $privacy_required = true ) {
 	$privacy_url = get_privacy_policy_url();
 	$privacy     = $privacy_url
 		/* translators: %s: privacy policy URL */
-		? sprintf( __( 'I agree to the <a href="%s" target="_blank" rel="noopener">privacy policy</a> and to Settle Y Lyf contacting me about this request.', 'settle-y-lyf' ), esc_url( $privacy_url ) )
-		: __( 'I agree to the privacy policy and to Settle Y Lyf contacting me about this request.', 'settle-y-lyf' );
-	$privacy = str_replace( 'Settle Y Lyf', esc_html( syl_setting( 'company_name' ) ), $privacy );
+		? sprintf( __( 'I agree to the <a href="%s" target="_blank" rel="noopener">privacy policy</a> and to Business Deal Karo contacting me about this request.', 'settle-y-lyf' ), esc_url( $privacy_url ) )
+		: __( 'I agree to the privacy policy and to Business Deal Karo contacting me about this request.', 'settle-y-lyf' );
+	$privacy = str_replace( 'Business Deal Karo', esc_html( syl_setting( 'brand_name' ) ), $privacy );
 
 	$html  = '<div class="syl-consents">';
 	$html .= '<label class="syl-check"><input type="checkbox" name="syl_consent[privacy]" value="1"' . ( $privacy_required ? ' required' : '' ) . '> ' . wp_kses( $privacy, array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) ) ) . '</label>';

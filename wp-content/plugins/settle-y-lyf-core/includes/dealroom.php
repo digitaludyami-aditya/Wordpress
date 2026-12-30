@@ -716,7 +716,7 @@ function syl_dealroom_role_label( $role ) {
 	$labels = array(
 		'buyer'  => __( 'The buyer', 'settle-y-lyf' ),
 		'seller' => __( 'The seller', 'settle-y-lyf' ),
-		'staff'  => syl_setting( 'company_name' ),
+		'staff'  => syl_setting( 'brand_name' ),
 	);
 	return isset( $labels[ $role ] ) ? $labels[ $role ] : $role;
 }

@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Settle Y Lyf commands.
+ * Business Deal Karo commands.
  */
 class SYL_CLI {
 
