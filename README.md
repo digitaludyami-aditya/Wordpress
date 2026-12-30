@@ -155,6 +155,10 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
 
 ---
 
+## The other pages of the site
+
+**Settings → Pages → Add these pages** creates Services, Deal support, Compliance, Start a company, Pricing, Guides and About us, plus drafts of Privacy policy, Terms of use, Disclaimer and Refunds. Pages that already exist are not replaced; only a Contact page that still has the plugin's original content gets the new layout. The text is ordinary WordPress content. Have a lawyer check the four drafts before publishing them; the footer links to them once they are published. Put the company address, phone, CIN, GSTIN and grievance officer in Settings → Company: the pages and the footer show them.
+
 ## Shortcodes for Elementor
 
 Use Elementor's **Shortcode** widget.
@@ -168,7 +172,9 @@ Use Elementor's **Shortcode** widget.
 | `[syl_cities count="12" counts="yes" empty="yes"]` | City tiles ("Businesses for sale in Pune"). |
 | `[syl_stats]` | Live numbers: businesses for sale, registered buyers, NDAs signed. Deals closed and businesses valued are added if you enter them in Settings. |
 | `[syl_valuation_estimator]` | The valuation estimator with the button to buy the full report. |
-| `[syl_pricing]` | Cards with the current prices of the listing fee, featured upgrade and valuation report. |
+| `[syl_pricing]` | Cards with the current prices of the listing fee and featured upgrade. |
+| `[syl_footer]` | Links and company details for the bottom of a page. Can also be shown on every page: Settings → Look. |
+| `[syl_due_dates]` | The next GST, TDS, income tax and company filing dates, with filter buttons. |
 | `[syl_lead_form type="enquiry" title="" intro="" button="" fields="city,message" redirect=""]` | Call-back form that creates a lead. `type` is stored on the lead, for example `seller`, `buyer` or `startup`. |
 | `[syl_register role=""]` | Sign-up. `role="syl_seller"` (or `syl_buyer`, `syl_founder`, `syl_partner`) preselects a role. |
 | `[syl_login]` | Log-in form. |

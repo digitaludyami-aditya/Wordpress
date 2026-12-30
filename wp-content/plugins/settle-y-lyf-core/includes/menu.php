@@ -19,7 +19,6 @@ define( 'SYL_LOGOUT_ITEM', '#syl-logout' );
 function syl_menu_definitions() {
 	return array(
 		'listings'  => array( __( 'Buy a business', 'settle-y-lyf' ), false, '' ),
-		'valuation' => array( __( 'Valuation', 'settle-y-lyf' ), false, '' ),
 		'contact'   => array( __( 'Contact', 'settle-y-lyf' ), false, '' ),
 		'login'     => array( __( 'Log in', 'settle-y-lyf' ), true, '' ),
 		'register'  => array( __( 'Sign up', 'settle-y-lyf' ), true, '' ),

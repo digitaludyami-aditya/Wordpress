@@ -214,7 +214,31 @@
 		}
 	}
 
+	// Due dates: show one kind.
+	function setupDates(root) {
+		Array.prototype.forEach.call(root.querySelectorAll('.syl-dates'), function (box) {
+			var pick = box.querySelector('.syl-dates__pick');
+			pick.hidden = false;
+			pick.addEventListener('click', function (event) {
+				var kind = event.target.getAttribute('data-kind');
+				if (kind === null) {
+					return;
+				}
+				var shown = 0;
+				Array.prototype.forEach.call(pick.children, function (button) {
+					button.setAttribute('aria-pressed', button === event.target ? 'true' : 'false');
+				});
+				Array.prototype.forEach.call(box.querySelectorAll('li'), function (row) {
+					var fits = !kind || row.getAttribute('data-kind') === kind;
+					row.hidden = !fits || shown >= (kind ? 6 : 8);
+					shown += row.hidden ? 0 : 1;
+				});
+			});
+		});
+	}
+
 	function init() {
+		setupDates(document);
 		trackCampaign();
 		setupSingle(document);
 		fillPageFields(document);

@@ -41,6 +41,7 @@ function syl_default_settings() {
 		// Look.
 		'color_primary'     => '#0b3d6e',
 		'color_accent'      => '#f2a541',
+		'auto_footer'       => 0,
 		// Integrations.
 		'phone_meta_keys'   => 'billing_phone, phone_number, phone, mobile, digits_phone, mo_phone_number',
 		'social_shortcode'  => '',

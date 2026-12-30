@@ -101,6 +101,7 @@ function syl_settings_schema() {
 			array(
 				'color_primary' => array( 'color', __( 'Main colour (deep blue or green)', 'settle-y-lyf' ) ),
 				'color_accent'  => array( 'color', __( 'Accent colour', 'settle-y-lyf' ) ),
+				'auto_footer'   => array( 'checkbox', __( 'Show the plugin’s footer on every page (switch off if you built a footer in Elementor)', 'settle-y-lyf' ) ),
 			),
 		),
 		'legal'        => array(
@@ -259,6 +260,7 @@ function syl_render_settings_page() {
 			<p><code>POST <?php echo esc_html( rest_url( 'syl/v1/leads' ) ); ?></code></p>
 			<p><?php esc_html_e( 'Header X-SYL-Key with the API key. JSON fields: name (or first_name, last_name), email, phone, city, type, source, message, utm_source, utm_medium, utm_campaign. Any other fields are kept with the lead.', 'settle-y-lyf' ); ?></p>
 		<?php elseif ( 'pages' === $tab ) : ?>
+			<?php syl_render_site_pages_card(); ?>
 			<?php syl_render_menu_card(); ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'syl_settings' ); ?>

@@ -383,7 +383,7 @@ function syl_shortcode_company( $atts = array() ) {
 }
 
 /**
- * [syl_pricing] Prices of the listing fee, featured upgrade and valuation report from WooCommerce
+ * [syl_pricing] Prices of the listing fee and featured upgrade from WooCommerce
  * (prices shown before payment, including GST as configured in WooCommerce).
  *
  * @return string
@@ -396,7 +396,6 @@ function syl_shortcode_pricing() {
 	$items = array(
 		'product_listing'   => array( __( 'List your business', 'settle-y-lyf' ), __( 'Anonymous listing, staff review, NDA-gated details and deal room.', 'settle-y-lyf' ), syl_page_url( 'sell' ) ),
 		'product_featured'  => array( __( 'Featured listing', 'settle-y-lyf' ), sprintf( /* translators: %d: days */ __( 'Shown first in search for %d days.', 'settle-y-lyf' ), (int) syl_setting( 'featured_days', 30 ) ), syl_dashboard_url( 'listings' ) ),
-		'product_valuation' => array( __( 'Full valuation report', 'settle-y-lyf' ), __( 'Prepared by an IBBI-registered valuer.', 'settle-y-lyf' ), syl_checkout_url( 'product_valuation' ) ),
 	);
 	$html = '<div class="syl syl-pricing">';
 	foreach ( $items as $setting => $item ) {
