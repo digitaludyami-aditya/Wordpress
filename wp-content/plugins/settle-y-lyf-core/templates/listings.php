@@ -114,6 +114,11 @@ $base = remove_query_arg( array( 'pg', 'syl_notice' ) );
 				?>
 			</nav>
 		<?php endif; ?>
+	<?php elseif ( ! wp_count_posts( 'business_listing' )->publish ) : ?>
+		<div class="syl-card syl-empty first">
+			<p><?php esc_html_e( 'No businesses are listed yet. Yours could be the first.', 'settle-y-lyf' ); ?></p>
+			<a class="syl-btn" href="<?php echo esc_url( syl_page_url( 'sell' ) ); ?>"><?php esc_html_e( 'List your business', 'settle-y-lyf' ); ?></a>
+		</div>
 	<?php else : ?>
 		<div class="syl-card syl-empty">
 			<p><?php esc_html_e( 'No businesses match these filters right now.', 'settle-y-lyf' ); ?></p>

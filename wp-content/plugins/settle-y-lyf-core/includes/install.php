@@ -336,6 +336,9 @@ function syl_page_definitions() {
 function syl_install_pages() {
 	$pages = (array) get_option( 'syl_pages', array() );
 	foreach ( syl_page_definitions() as $key => $def ) {
+		if ( 'valuation' === $key ) {
+			continue; // Optional: make a page with the shortcode and choose it in Settings → Pages.
+		}
 		if ( ! empty( $pages[ $key ] ) && get_post( $pages[ $key ] ) && 'trash' !== get_post_status( $pages[ $key ] ) ) {
 			continue;
 		}

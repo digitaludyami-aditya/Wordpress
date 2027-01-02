@@ -232,7 +232,7 @@ function syl_site_pages() {
 	$pages['pricing'] = array(
 		'Pricing',
 		'publish',
-		syl_block_banner( 'Clear fees, before you pay', 'Searching and signing up are free. Sellers pay to list. Other work is quoted first.' )
+		syl_block_banner( 'Clear fees, before you pay', 'Searching and signing up are free. Any fee is shown before you pay it.' )
 		. $p( 'h2', 'Listing a business' )
 		. $p( 'code', '[syl_pricing]' )
 		. $p( 'h2', 'Buyers' )
@@ -715,6 +715,23 @@ function syl_shortcode_footer() {
 	}
 	return $html . '</div><p class="syl-footer__end">' . esc_html( sprintf( /* translators: 1: year, 2: business name */ __( '© %1$s %2$s. We do not guarantee any listing, buyer or price.', 'settle-y-lyf' ), wp_date( 'Y' ), syl_setting( 'brand_name' ) ) ) . '</p></div>';
 }
+
+/**
+ * The header on every page, when switched on. Skipped on a page that has the same header pasted into it.
+ */
+function syl_print_header() {
+	if ( ! syl_setting( 'auto_header' ) || is_admin() ) {
+		return;
+	}
+	$post = is_singular() ? get_post() : null;
+	if ( $post && false !== strpos( $post->post_content . get_post_meta( $post->ID, '_elementor_data', true ), 'syl-hd-menu' ) ) {
+		return;
+	}
+	echo '<style>#site-header,.site-header,header.wp-block-template-part{display:none}.syl-header-auto{position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:99}@media(max-width:600px){.syl-header-auto{top:0}}</style><header class="syl-header-auto">';
+	readfile( SYL_PATH . 'templates/site-header.html' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- a file of this plugin.
+	echo '</header>';
+}
+add_action( 'wp_body_open', 'syl_print_header', 5 );
 
 /**
  * The footer on every page, when switched on.

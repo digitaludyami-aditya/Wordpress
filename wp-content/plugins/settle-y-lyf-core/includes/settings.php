@@ -101,6 +101,7 @@ function syl_settings_schema() {
 			array(
 				'color_primary' => array( 'color', __( 'Main colour (deep blue or green)', 'settle-y-lyf' ) ),
 				'color_accent'  => array( 'color', __( 'Accent colour', 'settle-y-lyf' ) ),
+				'auto_header'   => array( 'checkbox', __( 'Show the plugin’s header on every page (switch off if you built a header in the Elementor Theme Builder)', 'settle-y-lyf' ) ),
 				'auto_footer'   => array( 'checkbox', __( 'Show the plugin’s footer on every page (switch off if you built a footer in Elementor)', 'settle-y-lyf' ) ),
 			),
 		),

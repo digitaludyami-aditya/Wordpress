@@ -410,7 +410,7 @@ function startBuy() {
       foot.append(pick);
       if (watch) watch.observe(card);
     });
-    var none = $('.syl-empty', out);
+    var none = $('.syl-empty:not(.first)', out);
     if (none) { $('p', none).textContent = 'Nothing matches these filters right now.'; var b = make('button', 'btn line', 'Clear all filters'); b.addEventListener('click', wipe); none.append(b); }
     mark();
   }

@@ -3,7 +3,7 @@ Contributors: settleylyf
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,11 @@ If you set SYL_ENCRYPTION_KEY in wp-config.php, do it before the first document 
 Copy any file from templates/ to your-theme/settle-y-lyf/ to change it.
 
 == Changelog ==
+
+= 2.3.0 =
+* The header can be shown on every page without Elementor Pro (Settings, Look).
+* A new site no longer gets a Business valuation page.
+* The price list says so when listing is free.
 
 = 2.2.0 =
 * One button in Settings, Pages adds the other pages of the site: Services, Deal support, Compliance, Start a company, Pricing, Guides, About us, and drafts of Privacy policy, Terms, Disclaimer and Refunds.

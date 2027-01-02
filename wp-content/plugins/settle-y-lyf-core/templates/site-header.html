@@ -1,0 +1,121 @@
+<!-- Business Deal Karo header: paste all of this into one Elementor HTML widget -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+
+<!-- For a white bar, change class="syl-hd" to class="syl-hd white" -->
+<div class="syl-hd">
+  <div class="bar">
+
+    <!-- LOGO: to use your logo, replace the words Business Deal Karo with
+         <img src="PASTE-YOUR-LOGO-ADDRESS-HERE" alt="Business Deal Karo"> -->
+    <a class="name" href="/">Business <span>Deal Karo</span></a>
+
+    <!-- MENU: change the words or the addresses here -->
+    <div class="sheet"><nav id="syl-hd-menu" aria-label="Main menu">
+      <a href="/buy-a-business/">Buy a business</a>
+      <a href="/sell-your-business/">Sell a business</a>
+      <a href="/services/">Services</a>
+      <a href="/contact/">Contact</a>
+      <a class="guest first" href="/log-in/">Log in</a>
+      <a class="guest" href="/sign-up/">Sign up</a>
+      <a class="member first" href="/dashboard/">My dashboard</a>
+    </nav></div>
+
+    <a class="cta" href="/sell-your-business/">List your business</a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="syl-hd-menu" aria-label="Menu"><i></i></button>
+  </div>
+</div>
+
+<style>
+/* Colours: change them once here */
+.syl-hd{--bar:#061d38;--on:#fff;--gold:#f2a541;--roll:cubic-bezier(.65,0,.15,1);position:relative;background:var(--bar);color:var(--on);font:500 18px/24px 'Anek Latin',Mukta,sans-serif}
+.syl-hd.white{--bar:#fff;--on:#0b3d6e}
+.syl-hd *,.syl-hd *::before,.syl-hd *::after{box-sizing:border-box}
+.syl-hd::after{content:"";display:block;height:8px;background:linear-gradient(rgba(255,255,255,.3),rgba(0,0,0,.25)),#1769b0}
+.syl-hd a{color:inherit;text-decoration:none;white-space:nowrap}
+.syl-hd :is(a,button):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.syl-hd .bar{display:flex;align-items:center;max-width:1188px;height:72px;margin:0 auto;padding:0 24px}
+.syl-hd .name{margin-right:22px;padding-top:4px;font-size:29px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.syl-hd .name img{display:block;width:auto;height:auto;max-width:200px;max-height:48px}
+.syl-hd .sheet{flex:1;height:100%}
+.syl-hd nav{display:flex;height:100%}
+.syl-hd nav a{position:relative;display:flex;align-items:center;padding:4px 12px 0}
+.syl-hd nav a::before{content:"";position:absolute;left:12px;right:12px;bottom:0;height:5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--roll)}
+.syl-hd nav a:is(:hover,[aria-current])::before{transform:none}
+.syl-hd .first{margin-left:auto}
+.syl-hd .cta{flex:none;margin-left:10px;padding:12px 20px 9px;border-radius:8px;background:var(--gold);color:#1c1300;font-weight:600;transition:background .2s}
+.syl-hd .cta:hover{background:#ffc171;color:#1c1300}
+.syl-hd .toggle{display:none}
+
+/* Visitors see Log in and Sign up. Members see My dashboard. */
+.syl-hd nav .member,.logged-in .syl-hd nav .guest{display:none}
+.logged-in .syl-hd nav .member{display:flex}
+
+@media(min-width:1025px) and (max-width:1180px){
+  .syl-hd{font-size:17px}
+  .syl-hd .name{margin-right:8px;font-size:23px}
+  .syl-hd nav a{padding-left:9px;padding-right:9px}
+  .syl-hd nav a::before{left:9px;right:9px}
+  .syl-hd .cta{padding-left:16px;padding-right:16px}
+}
+/* Tablet and phone: the menu rolls down */
+@media(max-width:1024px){
+  .syl-hd .bar{height:62px}
+  .syl-hd::after{height:6px}
+  .syl-hd .name{margin-right:auto}
+  .syl-hd .sheet{position:absolute;top:100%;left:0;right:0;height:calc(100vh - 68px);visibility:hidden;overflow:hidden;pointer-events:none;transition:visibility 0s .45s}
+  .syl-hd nav{display:block;height:auto;max-height:100%;background:#fff;color:#0b3d6e;overflow-y:auto;border-bottom:12px solid #1769b0;box-shadow:0 20px 40px rgba(4,17,33,.35);transform:translateY(-110%);transition:transform .45s var(--roll)}
+  .syl-hd.menu .sheet{visibility:visible;transition:none}
+  .syl-hd.menu nav{pointer-events:auto;transform:none}
+  .syl-hd nav a{padding:17px 24px 13px;border-bottom:1px solid #d2dce2;font-size:21px;font-weight:600;line-height:26px}
+  .syl-hd nav a::before{left:0;right:auto;top:0;height:auto;width:6px}
+  .syl-hd .first{margin-left:0}
+  .syl-hd .toggle{position:relative;display:block;flex:none;width:46px;height:46px;margin:0 -8px 0 8px;padding:0;border:0;border-radius:8px;background:none;color:var(--on);cursor:pointer}
+  .syl-hd .toggle:is(:hover,:focus){background:rgba(127,160,190,.22);color:var(--on)}
+  .syl-hd .toggle i,.syl-hd .toggle i::before,.syl-hd .toggle i::after{content:"";position:absolute;left:11px;top:22px;width:24px;height:3px;border-radius:2px;background:var(--on);transition:transform .3s var(--roll)}
+  .syl-hd .toggle i::before{left:0;top:-8px}
+  .syl-hd .toggle i::after{left:0;top:8px}
+  .syl-hd .toggle[aria-expanded=true] i{background:transparent}
+  .syl-hd .toggle[aria-expanded=true] i::before{transform:translateY(8px) rotate(45deg)}
+  .syl-hd .toggle[aria-expanded=true] i::after{transform:translateY(-8px) rotate(-45deg)}
+}
+@media(max-width:767px){
+  .syl-hd .bar{padding:0 16px}
+  .syl-hd .name{font-size:21px;line-height:.98}
+  .syl-hd .name span{display:block}
+  .syl-hd .name img{max-width:118px;max-height:44px}
+  .syl-hd .cta{margin-left:6px;padding:11px 11px 8px;font-size:15px;line-height:20px}
+  .syl-hd nav a{padding-left:20px}
+}
+@media(max-width:359px){
+  .syl-hd .bar{padding:0 12px}
+  .syl-hd .name{font-size:19px}
+  .syl-hd .name img{max-width:96px}
+  .syl-hd .cta{padding:10px 8px 7px;font-size:14px}
+  .syl-hd .toggle{margin-left:2px}
+}
+@media(prefers-reduced-motion:reduce){.syl-hd *,.syl-hd *::before,.syl-hd *::after{transition:none!important}}
+
+/* Full width inside Elementor */
+.e-con:has(.syl-hd){padding:0!important}
+.e-con>.e-con-inner:has(.syl-hd){max-width:none!important;padding:0!important}
+.elementor-widget-html:has(.syl-hd){flex:1 1 100%!important;align-self:stretch!important;width:100%!important;max-width:100%!important;min-width:0}
+.elementor-section:has(.syl-hd)>.elementor-container{max-width:none!important}
+.elementor-section:has(.syl-hd) .elementor-widget-wrap{padding:0!important}
+
+/* Header stays at the top while scrolling. Delete this part to switch it off. */
+.elementor-location-header:has(.syl-hd),.e-con.e-parent:has(>.elementor-widget-html .syl-hd,>.e-con-inner>.elementor-widget-html .syl-hd),.elementor-top-section:has(.syl-hd){position:sticky!important;top:var(--wp-admin--admin-bar--height,0px);z-index:99!important}
+@media(max-width:600px){.elementor-location-header:has(.syl-hd),.e-con.e-parent:has(>.elementor-widget-html .syl-hd,>.e-con-inner>.elementor-widget-html .syl-hd),.elementor-top-section:has(.syl-hd){top:0}}
+</style>
+
+<script>
+document.querySelectorAll('.syl-hd').forEach(function (hd) {
+  if (hd.dataset.ready) return;
+  hd.dataset.ready = '1';
+  var toggle = hd.querySelector('.toggle');
+  function menu(open) { hd.classList.toggle('menu', open); toggle.setAttribute('aria-expanded', open); }
+  toggle.addEventListener('click', function () { menu(!hd.classList.contains('menu')); });
+  document.addEventListener('click', function (e) { if (!hd.contains(e.target)) menu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hd.classList.contains('menu')) { menu(false); toggle.focus(); } });
+  hd.querySelectorAll('nav a').forEach(function (a) { if (a.pathname === location.pathname) a.setAttribute('aria-current', 'page'); });
+});
+</script>

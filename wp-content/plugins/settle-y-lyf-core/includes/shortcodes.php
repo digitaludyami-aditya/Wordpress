@@ -401,6 +401,9 @@ function syl_shortcode_pricing() {
 	foreach ( $items as $setting => $item ) {
 		$product = syl_wc_product( $setting );
 		if ( ! $product ) {
+			if ( 'product_listing' === $setting ) {
+				$html .= '<div class="syl-card syl-price"><h3>' . esc_html( $item[0] ) . '</h3><p class="syl-price__amount">' . esc_html__( 'No fee at the moment', 'settle-y-lyf' ) . '</p><p>' . esc_html( $item[1] ) . '</p><a class="syl-btn" href="' . esc_url( $item[2] ) . '">' . esc_html__( 'Get started', 'settle-y-lyf' ) . '</a></div>';
+			}
 			continue;
 		}
 		$html .= '<div class="syl-card syl-price"><h3>' . esc_html( $item[0] ) . '</h3><p class="syl-price__amount">' . wp_kses_post( $product->get_price_html() ) . '</p><p>' . esc_html( $item[1] ) . '</p>';

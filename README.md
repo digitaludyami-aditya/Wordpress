@@ -111,7 +111,6 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
    |---|---|---|
    | Buy a business | `/buy-a-business/` | `[syl_listings]` |
    | Sell your business | `/sell-your-business/` | `[syl_sell]` |
-   | Business valuation | `/business-valuation/` | `[syl_valuation_estimator]` |
    | My dashboard | `/dashboard/` | `[syl_dashboard]` |
    | Sign up | `/sign-up/` | `[syl_register]` |
    | Log in | `/log-in/` | `[syl_login]` |
@@ -134,7 +133,7 @@ All 47 plugins passed on 19 December 2026. Two of them (`mobile-login-woocommerc
     Three sections are hidden until you have real content: numbers, testimonials and partner firms. Open the section in the Structure panel and switch off Hide under Advanced → Responsive. The page uses standard Elementor widgets and this plugin's shortcodes, and was tested on Elementor 3.28 and 4.4.
 
     **Without importing:** paste all of `elementor/settle-y-lyf-home.html` into one HTML widget on the Home page, as an Administrator, with Page Layout set to "Elementor Full Width". This version has its own design: animated shop shutters, live listings with industry filters, and two tools (ready to sell, can I afford it). Listings, industries and cities are read from the Buy a business page and the call-back form from the Contact page, so keep those published at `/buy-a-business/` and `/contact/`. The words are typed in the code. The photos are free Pexels photos loaded from pexels.com; replace the `images.pexels.com` addresses with your own Media Library photos when you have them.
-12. **Header.** Import the ready-made header `elementor/settle-y-lyf-header.json` as an Administrator. It needs Elementor Pro and version 2.0.2 or newer of this plugin, which makes the menu it shows.
+12. **Header.** Without Elementor Pro: switch on **Settings → Look → Show the plugin’s header on every page**. That is all; listings get it too. With Elementor Pro you can import the ready-made header instead (then leave that setting off). Import the ready-made header `elementor/settle-y-lyf-header.json` as an Administrator. It needs Elementor Pro and version 2.0.2 or newer of this plugin, which makes the menu it shows.
     1. Elementor → Theme Builder → **Import icon** (top right). Choose the file. If Elementor asks about unfiltered file uploads, choose **Import Without Enabling**.
     2. On the new header, click **Edit Conditions** → **Add Condition** → **Entire Site** → **Save & Close**. If another header is already set to Entire Site, remove that condition from it.
     3. To use your logo, open the header, delete the name "Business Deal Karo" and drag the **Site Logo** widget to the same place.
