@@ -174,7 +174,7 @@ function syl_handle_nda_request() {
 	if ( ! $user_id ) {
 		syl_redirect( syl_login_url( $back ) );
 	}
-	if ( 'business_listing' !== get_post_type( $listing_id ) || 'publish' !== get_post_status( $listing_id ) || 'sold' === syl_sale_status( $listing_id ) || syl_is_sample( $listing_id ) ) {
+	if ( 'business_listing' !== get_post_type( $listing_id ) || 'publish' !== get_post_status( $listing_id ) || 'sold' === syl_sale_status( $listing_id ) ) {
 		syl_redirect( $back, 'denied' );
 	}
 	if ( syl_listing_seller( $listing_id ) === $user_id ) {

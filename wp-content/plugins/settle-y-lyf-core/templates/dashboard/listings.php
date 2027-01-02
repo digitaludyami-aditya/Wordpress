@@ -37,12 +37,13 @@ $listings = syl_seller_listings( $user_id );
 				<?php
 				echo esc_html(
 					sprintf(
-						/* translators: 1: price, 2: views, 3: requests, 4: waiting */
-						__( 'Asking %1$s · %2$d views · %3$d buyer requests (%4$d waiting for you)', 'settle-y-lyf' ),
+						/* translators: 1: price, 2: views, 3: requests, 4: waiting, 5: interested people */
+						__( 'Asking %1$s · %2$d views · %5$d people interested · %3$d NDA requests (%4$d waiting for you)', 'settle-y-lyf' ),
 						syl_listing_display( $post->ID, 'price' ),
 						(int) get_post_meta( $post->ID, '_syl_views', true ),
 						count( $ndas ),
-						$pending
+						$pending,
+						syl_interest_count( $post->ID )
 					)
 				);
 				?>

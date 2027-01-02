@@ -3,7 +3,7 @@ Contributors: settleylyf
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,11 @@ If you set SYL_ENCRYPTION_KEY in wp-config.php, do it before the first document 
 Copy any file from templates/ to your-theme/settle-y-lyf/ to change it.
 
 == Changelog ==
+
+= 2.5.0 =
+* "I’m interested" on every card and listing: visitors leave their number without an account, and staff get a lead with the business attached. Sellers are told, without the buyer’s name.
+* Listings show how many people are interested.
+* Samples work like real listings. Untick "Sample" in the editor after replacing one with a real business.
 
 = 2.4.0 =
 * Add nine sample listings, each marked “Sample”, and remove them again with one button above the list of listings.

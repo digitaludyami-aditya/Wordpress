@@ -36,7 +36,9 @@ $facts      = array(
 $saved      = $user_id && in_array( $listing_id, syl_saved_listing_ids( $user_id ), true );
 $industry   = syl_listing_display( $listing_id, 'industry' );
 $is_sample  = syl_is_sample( $listing_id );
-$is_buyer   = ! $is_owner && ! $is_staff && ! $is_sample && 'sold' !== $sale;
+$is_buyer   = ! $is_owner && ! $is_staff && 'sold' !== $sale;
+$can_ask    = 'sold' !== $sale && 'publish' === $status && ( ! $is_owner || $is_staff ); // Staff see the form too, to try it.
+$interest   = syl_interest_text( $listing_id );
 
 // Where the buyer is on the way to the full details: 0 ask, 1 waiting for the owner, 2 sign, 4 done. -1 hides the steps.
 $steps  = array(
@@ -96,6 +98,16 @@ $similar = syl_similar_listings( $listing_id, 3 );
 					<span class="syl-badge syl-badge--accent"><?php esc_html_e( 'Featured', 'settle-y-lyf' ); ?></span>
 				<?php endif; ?>
 			</p>
+			<?php if ( $can_ask || $interest ) : ?>
+				<p class="syl-single__ask">
+					<?php if ( $can_ask ) : ?>
+						<a class="syl-btn syl-btn--accent" href="#interest"><?php esc_html_e( 'I’m interested', 'settle-y-lyf' ); ?></a>
+					<?php endif; ?>
+					<?php if ( $interest ) : ?>
+						<span><?php echo esc_html( $interest ); ?></span>
+					<?php endif; ?>
+				</p>
+			<?php endif; ?>
 		</div>
 		<div class="syl-single__shop<?php echo $can_see ? ' is-open' : ''; ?>">
 			<?php if ( has_post_thumbnail( $listing_id ) ) : ?>
@@ -196,6 +208,11 @@ $similar = syl_similar_listings( $listing_id, 3 );
 		</div>
 
 		<aside class="syl-single__side">
+			<?php if ( $can_ask ) : ?>
+				<div class="syl-card syl-interest" id="interest">
+					<?php echo syl_interest_form( $listing_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the function. ?>
+				</div>
+			<?php endif; ?>
 			<div class="syl-card syl-gate" id="syl-gate">
 				<?php if ( $place >= 0 ) : ?>
 					<ol class="syl-single__steps">
@@ -204,29 +221,21 @@ $similar = syl_similar_listings( $listing_id, 3 );
 						<?php endforeach; ?>
 					</ol>
 				<?php endif; ?>
-				<?php if ( $is_sample && ! $is_staff ) : ?>
-					<h3><?php esc_html_e( 'How it works on a real listing', 'settle-y-lyf' ); ?></h3>
-					<ol class="syl-single__steps">
-						<?php foreach ( $steps as $step ) : ?>
-							<li><?php echo esc_html( $step ); ?></li>
-						<?php endforeach; ?>
-					</ol>
-					<a class="syl-btn syl-btn--accent syl-btn--block" href="<?php echo esc_url( syl_page_url( 'sell' ) ); ?>"><?php esc_html_e( 'List your business', 'settle-y-lyf' ); ?></a>
+				<?php if ( $is_staff ) : ?>
+					<h3><?php esc_html_e( 'Staff view', 'settle-y-lyf' ); ?></h3>
+					<p><?php esc_html_e( 'You can see the confidential details.', 'settle-y-lyf' ); ?></p>
+					<a class="syl-btn" href="<?php echo esc_url( get_edit_post_link( $listing_id ) ); ?>"><?php esc_html_e( 'Edit listing', 'settle-y-lyf' ); ?></a>
 				<?php elseif ( $is_owner ) : ?>
 					<h3><?php esc_html_e( 'This is your listing', 'settle-y-lyf' ); ?></h3>
 					<p><?php echo esc_html( syl_listing_state( get_post( $listing_id ) )[0] ); ?></p>
 					<a class="syl-btn" href="<?php echo esc_url( syl_dashboard_url( 'listings' ) ); ?>"><?php esc_html_e( 'Manage in dashboard', 'settle-y-lyf' ); ?></a>
-				<?php elseif ( $is_staff ) : ?>
-					<h3><?php esc_html_e( 'Staff view', 'settle-y-lyf' ); ?></h3>
-					<p><?php esc_html_e( 'You can see the confidential details.', 'settle-y-lyf' ); ?></p>
-					<a class="syl-btn" href="<?php echo esc_url( get_edit_post_link( $listing_id ) ); ?>"><?php esc_html_e( 'Edit listing', 'settle-y-lyf' ); ?></a>
 				<?php elseif ( 'sold' === $sale ) : ?>
 					<h3><?php esc_html_e( 'This business has been sold', 'settle-y-lyf' ); ?></h3>
 					<a class="syl-btn" href="<?php echo esc_url( syl_page_url( 'listings' ) ); ?>"><?php esc_html_e( 'See similar businesses', 'settle-y-lyf' ); ?></a>
 				<?php elseif ( ! $user_id ) : ?>
 					<h3><?php esc_html_e( 'Want the full details?', 'settle-y-lyf' ); ?></h3>
 					<p><?php esc_html_e( 'The business name, exact financials and documents are shared after you sign an NDA and the seller approves.', 'settle-y-lyf' ); ?></p>
-					<a class="syl-btn syl-btn--accent syl-btn--block" href="<?php echo esc_url( syl_register_url( get_permalink( $listing_id ), 'buyer' ) ); ?>"><?php esc_html_e( 'Request details (NDA)', 'settle-y-lyf' ); ?></a>
+					<a class="syl-btn syl-btn--block" href="<?php echo esc_url( syl_register_url( get_permalink( $listing_id ), 'buyer' ) ); ?>"><?php esc_html_e( 'Request details (NDA)', 'settle-y-lyf' ); ?></a>
 					<p class="syl-small"><?php esc_html_e( 'Already have an account?', 'settle-y-lyf' ); ?> <a href="<?php echo esc_url( syl_login_url( get_permalink( $listing_id ) ) ); ?>"><?php esc_html_e( 'Log in', 'settle-y-lyf' ); ?></a></p>
 				<?php elseif ( ! $nda ) : ?>
 					<h3><?php esc_html_e( 'Request details (NDA)', 'settle-y-lyf' ); ?></h3>
@@ -237,7 +246,7 @@ $similar = syl_similar_listings( $listing_id, 3 );
 						<input type="hidden" name="syl_listing_id" value="<?php echo (int) $listing_id; ?>">
 						<label for="syl-nda-msg"><?php esc_html_e( 'Message to the seller (optional)', 'settle-y-lyf' ); ?></label>
 						<textarea id="syl-nda-msg" name="syl_message" rows="3" maxlength="1000" placeholder="<?php esc_attr_e( 'Your background, budget and timeline', 'settle-y-lyf' ); ?>"></textarea>
-						<button type="submit" class="syl-btn syl-btn--accent syl-btn--block"><?php esc_html_e( 'Request details (NDA)', 'settle-y-lyf' ); ?></button>
+						<button type="submit" class="syl-btn syl-btn--block"><?php esc_html_e( 'Request details (NDA)', 'settle-y-lyf' ); ?></button>
 					</form>
 				<?php elseif ( 'requested' === $nda->status ) : ?>
 					<h3><?php esc_html_e( 'Request sent', 'settle-y-lyf' ); ?></h3>
@@ -256,22 +265,6 @@ $similar = syl_similar_listings( $listing_id, 3 );
 				<?php endif; ?>
 			</div>
 
-			<?php if ( $is_buyer ) : ?>
-				<div class="syl-card syl-single__call">
-					<?php
-					echo syl_shortcode_lead_form( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						array(
-							'type'    => 'listing_enquiry',
-							'title'   => __( 'Prefer to talk?', 'settle-y-lyf' ),
-							'intro'   => __( 'An advisor will call you about this business.', 'settle-y-lyf' ),
-							'button'  => __( 'Call me back', 'settle-y-lyf' ),
-							'listing' => $listing_id,
-							'fields'  => 'message',
-						)
-					);
-					?>
-				</div>
-			<?php endif; ?>
 		</aside>
 	</div>
 
@@ -286,10 +279,10 @@ $similar = syl_similar_listings( $listing_id, 3 );
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $is_buyer && in_array( $place, array( 0, 2 ), true ) ) : ?>
+	<?php if ( $can_ask ) : ?>
 		<p class="syl-single__bar" hidden>
 			<strong><?php echo esc_html( syl_listing_display( $listing_id, 'price' ) ); ?></strong>
-			<a class="syl-btn syl-btn--accent" href="#syl-gate"><?php echo 2 === $place ? esc_html__( 'Sign the NDA', 'settle-y-lyf' ) : esc_html__( 'Ask for the details', 'settle-y-lyf' ); ?></a>
+			<a class="syl-btn syl-btn--accent" href="<?php echo 2 === $place ? '#syl-gate' : '#interest'; ?>"><?php echo 2 === $place ? esc_html__( 'Sign the NDA', 'settle-y-lyf' ) : esc_html__( 'I’m interested', 'settle-y-lyf' ); ?></a>
 		</p>
 	<?php endif; ?>
 </div>

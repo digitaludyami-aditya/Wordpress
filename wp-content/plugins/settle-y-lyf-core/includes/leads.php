@@ -324,12 +324,15 @@ function syl_create_lead( $args ) {
 				esc_html( trim( $row['source'] . ' ' . $row['utm_source'] . ' ' . $row['utm_campaign'] ) ),
 				__( 'Page', 'settle-y-lyf' ),
 				esc_url( $row['page_url'] ),
-				esc_html( $row['message'] ),
+				esc_html( trim( ( $row['listing_id'] ? syl_listing_ref( $row['listing_id'] ) . ' ' . get_the_title( $row['listing_id'] ) . "\n\n" : '' ) . $row['message'] ) ),
 				$payload['admin_url']
 			),
 		);
 	}
-	syl_event( 'lead_created', $payload, $emails );
+	if ( 'listing_enquiry' === $row['type'] && $row['listing_id'] ) {
+		$emails[] = syl_interest_seller_email( $row['listing_id'] );
+	}
+	syl_event( 'lead_created', $payload, array_filter( $emails ) );
 	return $lead_id;
 }
 
@@ -530,7 +533,7 @@ function syl_handle_lead_form() {
 	);
 
 	$redirect = isset( $_POST['syl_redirect'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['syl_redirect'] ) ), $back ) : $back;
-	syl_redirect( $redirect, 'lead_sent' );
+	syl_redirect( $redirect, $listing && 'listing_enquiry' === $type ? 'interest_sent' : 'lead_sent' );
 }
 add_action( 'admin_post_syl_lead', 'syl_handle_lead_form' );
 add_action( 'admin_post_nopriv_syl_lead', 'syl_handle_lead_form' );

@@ -43,7 +43,7 @@ $logged = $user->exists();
 			<div class="syl-field"><label for="<?php echo esc_attr( $uid ); ?>-city"><?php esc_html_e( 'City', 'settle-y-lyf' ); ?></label><input type="text" id="<?php echo esc_attr( $uid ); ?>-city" name="syl_city" autocomplete="address-level2" maxlength="80"></div>
 		<?php endif; ?>
 		<?php if ( in_array( 'message', $atts['fields'], true ) ) : ?>
-			<div class="syl-field"><label for="<?php echo esc_attr( $uid ); ?>-msg"><?php esc_html_e( 'How can we help?', 'settle-y-lyf' ); ?></label><textarea id="<?php echo esc_attr( $uid ); ?>-msg" name="syl_message" rows="3" maxlength="2000"></textarea></div>
+			<div class="syl-field"><label for="<?php echo esc_attr( $uid ); ?>-msg"><?php echo 'listing_enquiry' === $atts['type'] ? esc_html__( 'Message (optional)', 'settle-y-lyf' ) : esc_html__( 'How can we help?', 'settle-y-lyf' ); ?></label><textarea id="<?php echo esc_attr( $uid ); ?>-msg" name="syl_message" rows="3" maxlength="2000"></textarea></div>
 		<?php endif; ?>
 		<?php if ( $logged ) : ?>
 			<input type="hidden" name="syl_consent[privacy]" value="1">

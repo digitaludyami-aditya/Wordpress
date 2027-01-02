@@ -179,6 +179,11 @@ function syl_meta_review( $post ) {
 		<?php endif; ?>
 	</p>
 	<p><?php echo esc_html( sprintf( /* translators: %d: views */ __( 'Views: %d', 'settle-y-lyf' ), (int) get_post_meta( $post->ID, '_syl_views', true ) ) ); ?></p>
+	<?php if ( syl_is_sample( $post->ID ) ) : ?>
+		<input type="hidden" name="syl_admin[sample_shown]" value="1">
+		<p><label><input type="checkbox" name="syl_admin[sample]" value="1" checked> <strong><?php esc_html_e( 'Sample (invented business)', 'settle-y-lyf' ); ?></strong></label><br>
+		<small><?php esc_html_e( 'To make it a real listing: replace the headline, text, figures and photo with a real business, then untick this and update. It stays a sample while it has its first headline.', 'settle-y-lyf' ); ?></small></p>
+	<?php endif; ?>
 	<p class="description"><?php esc_html_e( 'Check the headline, overview and photo do not reveal the business. Publish to approve.', 'settle-y-lyf' ); ?></p>
 	<?php
 }
@@ -235,9 +240,29 @@ function syl_meta_docs( $post ) {
  * @param WP_Post $post Post.
  */
 function syl_meta_interest( $post ) {
-	$ndas = syl_query_ndas( array( 'listing_id' => $post->ID ) );
-	if ( ! $ndas ) {
+	$ndas  = syl_query_ndas( array( 'listing_id' => $post->ID ) );
+	$leads = syl_listing_leads( $post->ID );
+	if ( ! $ndas && ! $leads ) {
 		echo '<p>' . esc_html__( 'No requests yet.', 'settle-y-lyf' ) . '</p>';
+		return;
+	}
+	if ( $leads ) {
+		$lead_statuses = syl_lead_statuses();
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Interested', 'settle-y-lyf' ) . '</th><th>' . esc_html__( 'Contact', 'settle-y-lyf' ) . '</th><th>' . esc_html__( 'Status', 'settle-y-lyf' ) . '</th><th>' . esc_html__( 'Date', 'settle-y-lyf' ) . '</th></tr></thead><tbody>';
+		foreach ( $leads as $lead ) {
+			printf(
+				'<tr><td><a href="%1$s">%2$s</a><br><small>%3$s</small></td><td>%4$s</td><td>%5$s</td><td>%6$s</td></tr>',
+				esc_url( admin_url( 'admin.php?page=syl-leads&lead=' . $lead->id ) ),
+				esc_html( $lead->name ),
+				esc_html( wp_trim_words( $lead->message, 20 ) ),
+				esc_html( implode( ' · ', array_filter( array( $lead->phone, $lead->email ) ) ) ),
+				esc_html( isset( $lead_statuses[ $lead->status ] ) ? $lead_statuses[ $lead->status ] : $lead->status ),
+				esc_html( syl_date( $lead->created_at ) )
+			);
+		}
+		echo '</tbody></table>';
+	}
+	if ( ! $ndas ) {
 		return;
 	}
 	$statuses = syl_nda_statuses();
@@ -282,6 +307,9 @@ function syl_save_listing_admin( $post_id, $post ) {
 	$admin = isset( $_POST['syl_admin'] ) ? (array) wp_unslash( $_POST['syl_admin'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked below.
 	if ( ! empty( $admin['sale_status'] ) && array_key_exists( $admin['sale_status'], syl_sale_statuses() ) ) {
 		syl_set_sale_status( $post_id, sanitize_key( $admin['sale_status'] ) );
+	}
+	if ( ! empty( $admin['sample_shown'] ) && empty( $admin['sample'] ) ) {
+		syl_sample_to_real( $post_id );
 	}
 	$featured = ! empty( $admin['featured'] );
 	$was      = (int) get_post_meta( $post_id, '_syl_featured', true );
@@ -349,7 +377,7 @@ function syl_listing_column( $column, $post_id ) {
 			echo $seller ? esc_html( syl_user_name( $seller ) ) : '—';
 			break;
 		case 'syl_ndas':
-			echo (int) count( syl_query_ndas( array( 'listing_id' => $post_id ), 1000 ) );
+			echo (int) syl_interest_count( $post_id );
 			break;
 	}
 }

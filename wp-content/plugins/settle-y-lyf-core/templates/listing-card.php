@@ -45,5 +45,8 @@ $deal_type = syl_listing_display( $listing_id, 'deal_type' );
 			<?php endforeach; ?>
 		</dl>
 		<p class="syl-small syl-listing-card__foot"><span class="syl-ref"><?php echo esc_html( syl_listing_ref( $listing_id ) ); ?></span><?php echo $deal_type ? ' · ' . esc_html( $deal_type ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped. ?></p>
+		<?php if ( 'sold' !== $sale ) : ?>
+			<a class="syl-btn syl-btn--accent syl-btn--block syl-listing-card__go" href="<?php echo esc_url( get_permalink( $listing_id ) . '#interest' ); ?>"><?php esc_html_e( 'I’m interested', 'settle-y-lyf' ); ?></a>
+		<?php endif; ?>
 	</div>
 </article>

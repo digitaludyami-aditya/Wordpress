@@ -598,6 +598,7 @@ function syl_notice_messages() {
 			'updated'         => array( 'success', __( 'Your listing was updated.', 'settle-y-lyf' ) ),
 			'status'          => array( 'success', __( 'Listing status updated.', 'settle-y-lyf' ) ),
 			'lead_sent'       => array( 'success', __( 'Thank you. An advisor will contact you within one working day.', 'settle-y-lyf' ) ),
+			'interest_sent'   => array( 'success', __( 'Thank you. We have your interest in this business, and an advisor will contact you within one working day.', 'settle-y-lyf' ) ),
 			'lead_error'      => array( 'error', __( 'Please fill in your name, a valid email or mobile number, and tick the consent box.', 'settle-y-lyf' ) ),
 			'slow_down'       => array( 'error', __( 'You sent a request moments ago. Please wait a minute before sending another.', 'settle-y-lyf' ) ),
 			'nda_requested'   => array( 'success', __( 'Your request was sent. You will get an email as soon as it is approved, and then you can sign the NDA.', 'settle-y-lyf' ) ),

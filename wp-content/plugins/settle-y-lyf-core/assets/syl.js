@@ -206,7 +206,7 @@
 			});
 		}
 		var bar = root.querySelector('.syl-single__bar');
-		var gate = document.getElementById('syl-gate');
+		var gate = bar ? document.querySelector(bar.querySelector('a').getAttribute('href')) : null;
 		if (bar && gate && 'IntersectionObserver' in window) {
 			new IntersectionObserver(function (entries) {
 				bar.hidden = entries[0].isIntersecting;

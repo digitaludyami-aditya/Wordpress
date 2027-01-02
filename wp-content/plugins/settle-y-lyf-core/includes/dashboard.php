@@ -99,11 +99,11 @@ function syl_seller_stats( $user_id ) {
 		'offers'   => 0,
 	);
 	foreach ( $ids as $id ) {
-		$stats['views'] += (int) get_post_meta( $id, '_syl_views', true );
+		$stats['views']    += (int) get_post_meta( $id, '_syl_views', true );
+		$stats['requests'] += syl_interest_count( $id );
 	}
 	if ( $ids ) {
 		foreach ( syl_query_ndas( array( 'listing_id' => array_map( 'intval', $ids ) ), 1000 ) as $nda ) {
-			$stats['requests']++;
 			if ( 'requested' === $nda->status ) {
 				$stats['pending']++;
 			}

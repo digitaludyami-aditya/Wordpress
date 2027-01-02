@@ -1,8 +1,8 @@
 <?php
 /**
  * Sample listings: a few invented businesses to see how the site looks when it is full.
- * Each is marked "Sample" everywhere, cannot be asked about, stays out of search engines and
- * statistics, sends no emails, and goes away with one button.
+ * Each is marked "Sample" everywhere and works like a real one (interest form, NDA, deal room), but stays
+ * out of search engines and statistics, sends no alerts, and goes away with one button.
  *
  * @package SettleYLyf
  */
@@ -148,6 +148,28 @@ function syl_add_samples() {
 }
 
 /**
+ * A sample that was rewritten for a real business becomes an ordinary listing. Not while it still has the
+ * headline it came with: an invented business must never be shown as a real one.
+ *
+ * @param int $listing_id Listing.
+ * @return bool
+ */
+function syl_sample_to_real( $listing_id ) {
+	$title = get_post_field( 'post_title', $listing_id );
+	if ( ! syl_is_sample( $listing_id ) || in_array( $title, wp_list_pluck( syl_sample_listings(), 'title' ), true ) ) {
+		return false;
+	}
+	delete_post_meta( $listing_id, '_syl_sample' );
+	delete_post_meta( $listing_id, '_syl_alerts_sent' );
+	$photo = get_post_thumbnail_id( $listing_id );
+	if ( $photo ) {
+		delete_post_meta( $photo, '_syl_sample' ); // Keep it when the other samples are removed.
+	}
+	delete_transient( 'syl_stats' );
+	return true;
+}
+
+/**
  * Delete every sample and its photo. Real listings are never touched.
  *
  * @return int How many listings were deleted.
@@ -157,7 +179,10 @@ function syl_remove_samples() {
 	foreach ( syl_sample_ids( 'attachment' ) as $id ) {
 		wp_delete_attachment( $id, true );
 	}
+	global $wpdb;
 	foreach ( syl_sample_ids() as $id ) {
+		// NDA requests on a sample were only tries. People who left their number stay in Leads.
+		$wpdb->delete( syl_table( 'ndas' ), array( 'listing_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$gone += wp_delete_post( $id, true ) ? 1 : 0;
 	}
 	delete_transient( 'syl_stats' );
