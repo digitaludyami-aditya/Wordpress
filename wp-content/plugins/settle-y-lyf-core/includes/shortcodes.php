@@ -201,7 +201,7 @@ function syl_shortcode_stats() {
 	$stats = get_transient( 'syl_stats' );
 	if ( false === $stats ) {
 		global $wpdb;
-		$listings = (int) wp_count_posts( 'business_listing' )->publish;
+		$listings = max( 0, (int) wp_count_posts( 'business_listing' )->publish - count( syl_sample_ids() ) );
 		$buyers   = count_users();
 		$buyers   = isset( $buyers['avail_roles']['syl_buyer'] ) ? (int) $buyers['avail_roles']['syl_buyer'] : 0;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery

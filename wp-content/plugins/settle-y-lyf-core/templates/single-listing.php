@@ -35,7 +35,8 @@ $facts      = array(
 );
 $saved      = $user_id && in_array( $listing_id, syl_saved_listing_ids( $user_id ), true );
 $industry   = syl_listing_display( $listing_id, 'industry' );
-$is_buyer   = ! $is_owner && ! $is_staff && 'sold' !== $sale;
+$is_sample  = syl_is_sample( $listing_id );
+$is_buyer   = ! $is_owner && ! $is_staff && ! $is_sample && 'sold' !== $sale;
 
 // Where the buyer is on the way to the full details: 0 ask, 1 waiting for the owner, 2 sign, 4 done. -1 hides the steps.
 $steps  = array(
@@ -63,6 +64,10 @@ $similar = syl_similar_listings( $listing_id, 3 );
 		<div class="syl-notice syl-notice--info"><?php esc_html_e( 'Preview: this listing is not public yet. It goes live after our team approves it.', 'settle-y-lyf' ); ?></div>
 	<?php endif; ?>
 
+	<?php if ( $is_sample ) : ?>
+		<div class="syl-notice syl-notice--info"><?php esc_html_e( 'This is a sample to show how a listing looks. The business is invented and not for sale.', 'settle-y-lyf' ); ?></div>
+	<?php endif; ?>
+
 	<div class="syl-single__tools">
 		<a class="syl-link" href="<?php echo esc_url( syl_page_url( 'listings' ) ); ?>"><?php esc_html_e( 'All businesses', 'settle-y-lyf' ); ?></a>
 		<?php if ( 'publish' === $status ) : ?>
@@ -79,6 +84,9 @@ $similar = syl_similar_listings( $listing_id, 3 );
 			<h1><?php echo esc_html( get_the_title( $listing_id ) ); ?></h1>
 			<p class="syl-single__tags">
 				<span class="syl-ref"><?php echo esc_html( syl_listing_ref( $listing_id ) ); ?></span>
+				<?php if ( syl_is_sample( $listing_id ) ) : ?>
+					<span class="syl-badge"><?php esc_html_e( 'Sample', 'settle-y-lyf' ); ?></span>
+				<?php endif; ?>
 				<?php if ( 'under_offer' === $sale ) : ?>
 					<span class="syl-badge"><?php esc_html_e( 'Under offer', 'settle-y-lyf' ); ?></span>
 				<?php elseif ( 'sold' === $sale ) : ?>
@@ -196,7 +204,15 @@ $similar = syl_similar_listings( $listing_id, 3 );
 						<?php endforeach; ?>
 					</ol>
 				<?php endif; ?>
-				<?php if ( $is_owner ) : ?>
+				<?php if ( $is_sample && ! $is_staff ) : ?>
+					<h3><?php esc_html_e( 'How it works on a real listing', 'settle-y-lyf' ); ?></h3>
+					<ol class="syl-single__steps">
+						<?php foreach ( $steps as $step ) : ?>
+							<li><?php echo esc_html( $step ); ?></li>
+						<?php endforeach; ?>
+					</ol>
+					<a class="syl-btn syl-btn--accent syl-btn--block" href="<?php echo esc_url( syl_page_url( 'sell' ) ); ?>"><?php esc_html_e( 'List your business', 'settle-y-lyf' ); ?></a>
+				<?php elseif ( $is_owner ) : ?>
 					<h3><?php esc_html_e( 'This is your listing', 'settle-y-lyf' ); ?></h3>
 					<p><?php echo esc_html( syl_listing_state( get_post( $listing_id ) )[0] ); ?></p>
 					<a class="syl-btn" href="<?php echo esc_url( syl_dashboard_url( 'listings' ) ); ?>"><?php esc_html_e( 'Manage in dashboard', 'settle-y-lyf' ); ?></a>

@@ -24,6 +24,9 @@ $deal_type = syl_listing_display( $listing_id, 'deal_type' );
 	<a class="syl-cover" href="<?php echo esc_url( get_permalink( $listing_id ) ); ?>" tabindex="-1" aria-hidden="true">
 		<?php echo syl_listing_cover( $listing_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in function. ?>
 		<span class="syl-badges">
+			<?php if ( syl_is_sample( $listing_id ) ) : ?>
+				<span class="syl-badge"><?php esc_html_e( 'Sample', 'settle-y-lyf' ); ?></span>
+			<?php endif; ?>
 			<?php if ( $featured ) : ?>
 				<span class="syl-badge syl-badge--accent"><?php esc_html_e( 'Featured', 'settle-y-lyf' ); ?></span>
 			<?php endif; ?>
